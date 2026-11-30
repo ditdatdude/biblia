@@ -303,7 +303,13 @@ function testPage(){
     + `<button class="chip${P.qi===n?' on':''}${testComplete()?' ans':''}" onclick="goQ(${n})">Done</button>`;
   return `<div class="chips"><button class="link" onclick="setView('read')">${d.ref} ↗</button>${chips}</div><div class="narrow">${P.qi >= n ? doneHTML() : testHTML()}<p class="meta" style="margin-top:32px;border-top:1px solid #eee;padding-top:12px"><button class="link" onclick="goSec('progress')">Progress →</button></p></div>`;
 }
+let showTxt = false;
+function toggleTxt(){ showTxt = !showTxt; render(); }
 function testHTML(){
+  const b = testBody(); if(!P.queue || !P.queue.length) return b;
+  return b + `<p style="margin-top:18px"><button class="link" onclick="toggleTxt()">${showTxt ? 'Hide the text' : 'Show the text'}</button></p>` + (showTxt ? `<div class="passage" style="border-top:1px solid #eee;padding-top:8px"><p class="meta">${D().ref}</p>${passageHTML()}</div>` : '');
+}
+function testBody(){
   ensureQ(); const n = P.queue.length;
   if(!n) return `<p>No questions match your settings. Change them in Settings.</p>`;
   P.qi = Math.max(0, Math.min(n-1, P.qi));
