@@ -1299,7 +1299,7 @@ function doneHTML(){
   qs.forEach(x => { const it = item(x.id); if(answered(x.id)){ nAns++; if(P.qa[it.id] === it.a) right++; } });
   const h = D().hook;
   if(!testComplete()) return `<h2>Summary so far</h2><p>${nAns} of ${qs.length} answered, ${right} right the first time. Answer the rest to finish this reading; use the numbers above to jump to a question.</p>`;
-  return `<h2>Done with this reading</h2><p>${right} of ${qs.length} right the first time.</p><p class="meta">${sessLine()}</p>
+  return `<h2>Done with this reading</h2><p>${right} of ${qs.length} right the first time.</p>
     <h3 class="sec">Remember</h3><p>${h.line}</p><p><em>${h.ref}</em> — ${h.text}</p>
     <p class="meta">Wrong answers come back for review on their own.</p>`;
 }
