@@ -40,8 +40,8 @@
   .narrow { max-width:680px; } .narrow h3 { font:700 12px system-ui,sans-serif; text-transform:uppercase; letter-spacing:.06em; color:#888; margin:18px 0 4px; }
   .sec { font:700 12px system-ui,sans-serif; text-transform:uppercase; letter-spacing:.06em; color:#888; margin:24px 0 6px; }
   @media (max-width:680px) { .learn { grid-template-columns:1fr; gap:14px; } .side { flex-direction:row; overflow-x:auto; border-right:0; border-bottom:1px solid #eee; padding:0 0 8px; position:static; } .side .grp { display:none; } .side button { white-space:nowrap; } }
-  .menuwrap { position:relative; } .menu { display:none; position:absolute; left:0; top:28px; background:#fff; border:1px solid #ddd; border-radius:8px; box-shadow:0 6px 24px rgba(0,0,0,.14); min-width:210px; z-index:30; overflow:auto; max-height:75vh; } .menu.on { display:block; }
-  .menu button { display:flex; justify-content:space-between; gap:18px; width:100%; text-align:left; padding:11px 16px; background:#fff; border:0; border-bottom:1px solid #f0f0f0; font:15px system-ui,sans-serif; color:#222; cursor:pointer; } .menu button:last-child { border-bottom:0; } .menu button:hover { background:#f5f8f7; } .menu button.on { font-weight:700; } .menu .sub { color:#888; font-size:12px; font-weight:400; align-self:center; }
+  .menuwrap { position:relative; } .menu { display:none; position:absolute; left:0; top:28px; background:#fff; border:1px solid #ddd; border-radius:8px; box-shadow:0 6px 24px rgba(0,0,0,.14); min-width:210px; width:max-content; max-width:95vw; z-index:30; overflow:auto; max-height:75vh; } .menu.on { display:block; }
+  .menu button { white-space:nowrap; display:flex; justify-content:space-between; gap:18px; width:100%; text-align:left; padding:11px 16px; background:#fff; border:0; border-bottom:1px solid #f0f0f0; font:15px system-ui,sans-serif; color:#222; cursor:pointer; } .menu button:last-child { border-bottom:0; } .menu button:hover { background:#f5f8f7; } .menu button.on { font-weight:700; } .menu .sub { color:#888; font-size:12px; font-weight:400; align-self:center; }
   .hidden { display:none; }
 </style>
 </head>
@@ -376,7 +376,7 @@ function paneHTML(){
   if(P.sec === 'settings') return `<div class="narrow">${settingsHTML()}</div>`;
   return `<div class="narrow">${P.sec === 'network' ? (D().rd ? networkNew(D()) : networkHTML()) : P.sec === 'text' ? textHTML() : P.sec === 'peak' ? peakHTML() : D().helps[P.sec]}</div>`;
 }
-function menuHTML(){ return DAYS.map((x,i) => `<button class="${i+1===P.day?'on':''}" onclick="pickDay(${i+1})">${x.ref}<span class="sub">Day ${i+1}${x.rd ? ' \u00b7 ' + STEPS[x.step] : ' \u00b7 pilot'}${P.doneDays.includes(i+1)?' \u00b7 finished':''}</span></button>`).join(''); }
+function menuHTML(){ return DAYS.map((x,i) => `<button class="${i+1===P.day?'on':''}" onclick="pickDay(${i+1})">${x.ref}<span class="sub">Day ${i+1}${x.rd ? ' \u00b7 ' + STEPS[x.rd.step] : ' \u00b7 pilot'}${P.doneDays.includes(i+1)?' \u00b7 finished':''}</span></button>`).join(''); }
 function toggleMenu(e){ e.stopPropagation(); $('#menu').classList.toggle('on'); }
 function closeMenu(){ const m = $('#menu'); if(m) m.classList.remove('on'); }
 function pickDay(n){ if(n === P.day) setView('read'); else gotoDay(n); }
