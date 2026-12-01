@@ -25,6 +25,8 @@
   .two { display:flex; gap:10px; margin:10px 0; } .two input { flex:1; }
   .model { margin-top:14px; padding:12px 14px; background:#f5f8f7; border-radius:8px; font-size:16px; } .model label { display:block; margin:3px 0; font:14px system-ui,sans-serif; }
   .act { position:fixed; left:0; right:0; bottom:0; padding:10px 20px 12px; background:linear-gradient(rgba(255,255,255,0),#fff 30%); display:none; } .act.on { display:block; }
+  .titlerow { display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; } .titlerow .link { font:14px system-ui,sans-serif; } .storybox { margin:8px 0 14px; font-size:16px; }
+  .act .notes { flex:1; min-width:0; align-self:center; font:12px/1.5 system-ui,sans-serif; color:#888; text-align:left; } .act .notes a { color:#2f5d62; }
   .act .in { max-width:920px; margin:0 auto; display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap; }
   .btn { font:600 15px system-ui,sans-serif; padding:8px 18px; border-radius:8px; border:1px solid #2f5d62; background:#2f5d62; color:#fff; cursor:pointer; } .btn.ghost { background:#fff; color:#2f5d62; }
   .tags span { font:12px system-ui,sans-serif; background:#f0f0f0; border-radius:4px; padding:2px 7px; margin:0 4px 4px 0; display:inline-block; }
@@ -99,42 +101,22 @@ const PILOT = [
 }
 ];
 
+// Notes moved out of the Test (2026-12-01): scenes, peak and summary now live on the notes pages.
+const PILOT_NOTES = {"g37_scenes": "Five scenes:<br>• v. 2-11: Jacob's household, where the dreams are told (the setting; Joseph speaks).<br>• v. 12-17: the road to Shechem and Dothan (new place; Jacob and Joseph, then a stranger).<br>• v. 18-24: the plot at Dothan (the brothers speak among themselves; Reuben breaks in).<br>• v. 25-28: the meal and the sale (new time; new characters, the traders).<br>• v. 29-36: the cover-up and Egypt (Reuben returns; the scene moves to Jacob; the last verse shifts to Egypt).<br>The turn is Judah's proposal and the sale (v. 26-28).", "g37_pk": "The peak is the sale, v. 25-28 (draft; peaks are debated).<br>• Pace: the story slows to a quiet meal (v. 25), then races through three actions in v. 28 (drew up, sold, brought).<br>• Speech: Judah's proposal (v. 26-27) is the one speech in the scene, and it decides Joseph's fate.<br>• Crowded stage: the brothers, Judah, the Ishmeelites and the Midianites all appear within four verses.<br>• Repetition: the Ishmeelites are named three times (v. 25, 27, 28), and \"Joseph\" three times in v. 28.<br>Before the peak is the build-up (v. 2-24); after it is the aftermath (v. 29-36).", "g37_model": "Jacob loves Joseph most, and his brothers hate him for his coat and his dreams. Jacob sends Joseph to Shechem, and he finds his brothers at Dothan. They plot to kill him but throw him into a pit instead. On Judah's proposal they sell him to traders for twenty pieces of silver. They deceive Jacob with the blood-stained coat, and Joseph is sold in Egypt to Potiphar.", "g38_scenes": "Five scenes:<br>• v. 1-5: Judah leaves his brothers and starts a family (new place, Adullam; the story now follows Judah, not Joseph).<br>• v. 6-11: Tamar's husbands die and Shelah is withheld (new characters: Tamar, Er, Onan; Judah speaks).<br>• v. 12-23: Tamar's plan and the pledge (time passes; new place, the road to Timnath; Tamar acts).<br>• v. 24-26: the discovery and the verdict (three months later; Judah and Tamar speak).<br>• v. 27-30: the birth (the scene moves to the delivery; the midwife speaks).<br>The turn is v. 26, where Judah admits he was wrong.", "g38_pk": "The peak is the discovery and verdict, v. 24-26 (draft; peaks are debated).<br>• Speech: the earlier scenes are mostly narrated; here three speeches come in three verses (Judah's order, Tamar's message, Judah's verdict).<br>• Reversal: \"Let her be burnt\" (v. 24) becomes \"She hath been more righteous than I\" (v. 26).<br>• Repetition: the pledge (signet, bracelets, staff) is named again (v. 18 and v. 25), and the verbs of recognizing pile up (\"Discern\", \"acknowledged\").<br>• Pace: months pass in a phrase (v. 24), then the story slows to a single moment.<br>Before the peak is the build-up (v. 1-23); after it is the aftermath (v. 27-30).", "g38_model": "Judah leaves his brothers, marries a Canaanite woman and has three sons. Er and Onan die, and Judah withholds his third son from their widow Tamar. Tamar disguises herself and takes Judah's signet, bracelets and staff as a pledge, and she conceives. When she is condemned she shows the pledge, and Judah admits she is more righteous than he. She bears the twins Pharez and Zarah."};
+PILOT.forEach((d,i) => { const g = i ? 'g38' : 'g37'; d.helps.text += '<h3>The scenes</h3><p>' + PILOT_NOTES[g+'_scenes'] + '</p><h3>In brief</h3><p>' + PILOT_NOTES[g+'_model'] + '</p>'; d.helps.peak = '<h3>Where is the peak (draft)</h3><p>' + PILOT_NOTES[g+'_pk'] + '</p>' + d.helps.peak; });
+
 const ITEMS = [
   // ---- day 1: Genesis 37 ----
-  {id:'g37-out', day:1, t:'scene', lvl:'medium', label:'Network: where this sits', tr:'any', ref:'the book outline', q:"Where does Genesis 37 sit in the outline of Genesis 37-50, and what comes next?", a:"It is the opening conflict: Joseph is hated, sold and taken to Egypt. Next is the interlude about Judah and Tamar (ch. 38), then Joseph's rise in Egypt (ch. 39-41)."},
-  {id:'g37-net', day:1, t:'scene', lvl:'medium', label:'Network: the people', tr:'any', ref:'people and connections', q:"Name the people in Genesis 37 and how each relates to Joseph. Which one should you watch as the story goes on, and why?", a:"Jacob is his father; the brothers hate him; Reuben tries to rescue him; Judah proposes the sale; Ishmeelites and Midianites carry him off; Potiphar buys him. Watch Judah: he proposes the sale here, and the next chapter follows him.", mark:"Reuben (v. 21-22) and Judah (v. 26-27) are the two brothers who speak in the plot."},
-  {id:'g37-s0', day:1, t:'scene', lvl:'medium', label:'Structure: find the scenes', tr:'any', ref:'the whole passage', q:"Read for changes of place, characters, speaker and time. Where does Genesis 37 break into scenes, and what changes at each break?", a:"Five scenes:<br>• v. 2-11: Jacob's household, where the dreams are told (the setting; Joseph speaks).<br>• v. 12-17: the road to Shechem and Dothan (new place; Jacob and Joseph, then a stranger).<br>• v. 18-24: the plot at Dothan (the brothers speak among themselves; Reuben breaks in).<br>• v. 25-28: the meal and the sale (new time; new characters, the traders).<br>• v. 29-36: the cover-up and Egypt (Reuben returns; the scene moves to Jacob; the last verse shifts to Egypt).<br>The turn is Judah's proposal and the sale (v. 26-28)."},
-  {id:'g37-pk', day:1, t:'scene', lvl:'medium', label:'Peak: the sale', tr:'any', ref:'the whole passage', q:"Where does the tension in Genesis 37 build to its peak, and what marks it? Look for a change of pace, direct speech, repetition and a crowded stage.", a:"The peak is the sale, v. 25-28 (draft; peaks are debated).<br>• Pace: the story slows to a quiet meal (v. 25), then races through three actions in v. 28 (drew up, sold, brought).<br>• Speech: Judah's proposal (v. 26-27) is the one speech in the scene, and it decides Joseph's fate.<br>• Crowded stage: the brothers, Judah, the Ishmeelites and the Midianites all appear within four verses.<br>• Repetition: the Ishmeelites are named three times (v. 25, 27, 28), and \"Joseph\" three times in v. 28.<br>Before the peak is the build-up (v. 2-24); after it is the aftermath (v. 29-36)."},
-  {id:'g37-s1', day:1, t:'scene', lvl:'medium', label:'Scene 1: the dreams', tr:'any', ref:'v. 2-11', q:"Scene 1 (v. 2-11): where is this, who is acting or speaking, and what happens?", a:"At home in Canaan, with Jacob and his sons. Jacob loves Joseph most and gives him a coat of many colours; Joseph tells two dreams in which his family bows to him, and his brothers hate him.", mark:"A new section opens at v. 2 (\"the generations of Jacob\"); the setting is home and Joseph speaks."},
-  {id:'g37-s2', day:1, t:'scene', lvl:'medium', label:'Scene 2: sent to Dothan', tr:'any', ref:'v. 12-17', q:"Scene 2 (v. 12-17): where is this, who is acting or speaking, and what happens?", a:"On the road from Hebron to Shechem, then Dothan. Jacob sends Joseph to check on his brothers; a man tells him they have gone to Dothan, and Joseph finds them there.", mark:"A new place (Shechem, then Dothan), a journey, and a new speaker, the stranger."},
-  {id:'g37-s3', day:1, t:'scene', lvl:'medium', label:'Scene 3: the plot', tr:'any', ref:'v. 18-24', q:"Scene 3 (v. 18-24): where is this, who is acting or speaking, and what happens?", a:"At Dothan, with the brothers and Reuben. They conspire to kill him and say a beast devoured him; Reuben says shed no blood and tells them to throw him into the pit, meaning to bring him back to his father. They strip him of his coat and throw him into the empty pit.", mark:"Joseph is now among the brothers; they speak among themselves, and Reuben breaks in."},
-  {id:'g37-s4', day:1, t:'scene', lvl:'medium', label:'Scene 4: the sale', tr:'any', ref:'v. 25-28', q:"Scene 4 (v. 25-28): where is this, who is acting or speaking, and what happens?", a:"Beside the pit, while the brothers eat. Ishmeelites pass on the way to Egypt; Judah proposes selling Joseph instead of killing him, and the brothers agree. Midianite merchants draw him out, and he is sold for twenty pieces of silver and taken to Egypt.", mark:"A new time (they sit down to eat) and new characters, the traders; Judah speaks for the first time."},
-  {id:'g37-s5', day:1, t:'scene', lvl:'medium', label:'Scene 5: the cover-up', tr:'any', ref:'v. 29-36', q:"Scene 5 (v. 29-36): where is this, who is acting or speaking, and what happens?", a:"At the pit, then at home with Jacob. Reuben finds the pit empty; the brothers dip the coat in goat's blood and show Jacob, who mourns for many days and refuses comfort. In Egypt, Joseph is sold to Potiphar.", mark:"Reuben returns, the scene moves to Jacob, and the last verse shifts to Egypt."},
-  {id:'g37-retell', day:1, t:'retell', lvl:'medium', label:'Summary of Genesis 37', tr:'any', heading:'Now summarize Genesis 37 in one sentence per scene, and make the peak clear.', scaffold:'Scenes: v. 2-11 · 12-17 · 18-24 · 25-28 · 29-36', model:"Jacob loves Joseph most, and his brothers hate him for his coat and his dreams. Jacob sends Joseph to Shechem, and he finds his brothers at Dothan. They plot to kill him but throw him into a pit instead. On Judah's proposal they sell him to traders for twenty pieces of silver. They deceive Jacob with the blood-stained coat, and Joseph is sold in Egypt to Potiphar."},
   {id:'g37-coat', day:1, t:'mc', lvl:'easy', label:'What was dipped in blood', tr:'any', q:"What did Joseph's brothers dip in blood to deceive their father?", o:["Joseph's coat of many colours","A sheaf of grain","A silver cup","A lamb's fleece"], a:0, f:["Correct (v. 31-32): they killed a kid of the goats and dipped the coat in the blood.","Sheaves belong to Joseph's first dream (v. 7), not the deception.","The silver cup belongs to a later scene (Gen 44), not this chapter.","No lamb appears here. The blood is from a kid of the goats (v. 31)."]},
   {id:'g37-proposer', day:1, t:'mc', lvl:'medium', label:'Who proposed the sale', tr:'any', q:"Who proposed selling Joseph to the Ishmeelites?", o:["Reuben","Judah","Simeon","Levi"], a:1, f:["Reuben spoke earlier (v. 21-22) to save Joseph, not to sell him.","Correct (v. 26-27): \"What profit is it if we slay our brother...? Come, and let us sell him.\"","Simeon is not mentioned in this chapter.","Levi is not mentioned in this chapter."]},
   {id:'g37-price', day:1, t:'mc', lvl:'medium', label:'The price of the sale', tr:'any', q:"For how much was Joseph sold?", o:["Ten pieces of silver","Twenty pieces of silver","Thirty pieces of silver","Fifty shekels of gold"], a:1, f:["Not ten. See v. 28.","Correct (v. 28): twenty pieces of silver.","Tempting, but thirty pieces is the price Judas is paid in Matthew 26:15, not the price here.","No gold is mentioned."]},
   {id:'g37-traders', day:1, t:'mc', lvl:'hard', label:'Who drew him out, who bought him', tr:'any', q:"According to v. 28, who drew Joseph up out of the pit, and to whom was he sold?", o:["Midianites drew him up and sold him to the Ishmeelites","Ishmeelites drew him up and sold him to the Midianites","Reuben drew him up and sold him to the Midianites","His brothers drew him up and gave him to Potiphar"], a:0, f:["Correct (v. 28). Note that v. 36 says the Midianites sold him in Egypt; the chapter names the traders both ways, a wrinkle readers have long noticed.","Reversed: v. 28 has the Midianites drawing him up and selling to the Ishmeelites.","Reuben was away; he returned and found the pit empty (v. 29).","Potiphar buys him only at the end (v. 36)."]},
   {id:'g37-motive', day:1, t:'mc', lvl:'hard', label:'Reuben versus Judah', tr:'any', q:"How do Reuben's and Judah's interventions differ?", o:["Reuben meant to rescue Joseph and return him to his father; Judah argued there was no profit in killing him and proposed a sale","Reuben proposed the sale; Judah wanted to return Joseph to his father","Both meant to rescue Joseph and return him to Jacob","Neither spoke; the Midianites made the decisions"], a:0, f:["Correct. Reuben's aim is stated in v. 22 (\"to deliver him to his father again\"). Judah's argument in v. 26-27 is about profit and not being guilty of blood.","Reversed. Judah, not Reuben, makes the sale proposal.","No: only Reuben's aim is stated as rescue. Judah's argument is about profit.","Both speak (v. 21-22, 26-27); the Midianites only act in v. 28."]},
-  {id:'g37-cloze', day:1, t:'cloze', lvl:'medium', label:'Verse 20 fill-in (beast / dreams)', tr:'KJV only', heading:'Genesis 37:20', text:'"Come now therefore, and let us slay him, and cast him into some pit, and we will say, Some evil {1} hath devoured him: and we shall see what will become of his {2}."', answers:['beast','dreams'], hints:['what kind of "evil" creature','what they mocked Joseph for (starts with "d")']},
-  {id:'g37-kw', day:1, t:'kw', lvl:'hard', label:'Keyword: "know now"', tr:'any', title:'"Know now" (v. 32)', q:"The brothers say, \"know now whether it be thy son's coat or no.\" Keep this phrase in mind for chapter 38, where the KJV has Tamar say \"Discern, I pray thee, whose are these.\" What is the shared idea, and why might it matter?", a:"Both scenes ask someone to identify a piece of evidence (a coat, then a signet, bracelets and staff), and the person who deceived is then confronted with a deception of their own. The KJV uses two English phrases, but I believe the Hebrew verb is the same in both places (verify against the Hebrew). This is the kind of repeated word that English translations can hide."},
   // ---- day 2: Genesis 38 ----
-  {id:'g38-out', day:2, t:'scene', lvl:'medium', label:'Network: where this sits', tr:'any', ref:'the book outline', q:"Where does Genesis 38 sit in the outline of Genesis 37-50, and why does it feel interrupted?", a:"It is an interlude between Joseph's sale (ch. 37) and his rise in Egypt (ch. 39-41). The story leaves Joseph and follows Judah, the brother who proposed the sale. Ask what it adds."},
-  {id:'g38-net', day:2, t:'scene', lvl:'medium', label:'Network: the people', tr:'any', ref:'people and connections', q:"Who are the people in Genesis 38 and how are they related to Judah? Which earlier scene does the chapter connect to, and where does the line lead later?", a:"Judah's sons are Er, Onan and Shelah; Tamar is his daughter-in-law; Hirah is his friend; Pharez and Zarah are his twin sons by Tamar. It connects back to ch. 37, where an object is shown and must be identified (37:32), and forward to Judah in ch. 44 (unchecked) and, through Pharez, to Ruth 4:18-22 and Matthew 1:3 (verify)."},
-  {id:'g38-s0', day:2, t:'scene', lvl:'medium', label:'Structure: find the scenes', tr:'any', ref:'the whole passage', q:"Read for changes of place, characters, speaker and time. Where does Genesis 38 break into scenes, and what changes at each break?", a:"Five scenes:<br>• v. 1-5: Judah leaves his brothers and starts a family (new place, Adullam; the story now follows Judah, not Joseph).<br>• v. 6-11: Tamar's husbands die and Shelah is withheld (new characters: Tamar, Er, Onan; Judah speaks).<br>• v. 12-23: Tamar's plan and the pledge (time passes; new place, the road to Timnath; Tamar acts).<br>• v. 24-26: the discovery and the verdict (three months later; Judah and Tamar speak).<br>• v. 27-30: the birth (the scene moves to the delivery; the midwife speaks).<br>The turn is v. 26, where Judah admits he was wrong."},
-  {id:'g38-pk', day:2, t:'scene', lvl:'medium', label:'Peak: the verdict', tr:'any', ref:'the whole passage', q:"Where does the tension in Genesis 38 build to its peak, and what marks it? Look for a change of pace, direct speech, repetition and a reversal.", a:"The peak is the discovery and verdict, v. 24-26 (draft; peaks are debated).<br>• Speech: the earlier scenes are mostly narrated; here three speeches come in three verses (Judah's order, Tamar's message, Judah's verdict).<br>• Reversal: \"Let her be burnt\" (v. 24) becomes \"She hath been more righteous than I\" (v. 26).<br>• Repetition: the pledge (signet, bracelets, staff) is named again (v. 18 and v. 25), and the verbs of recognizing pile up (\"Discern\", \"acknowledged\").<br>• Pace: months pass in a phrase (v. 24), then the story slows to a single moment.<br>Before the peak is the build-up (v. 1-23); after it is the aftermath (v. 27-30)."},
-  {id:'g38-s1', day:2, t:'scene', lvl:'medium', label:'Scene 1: Judah settles', tr:'any', ref:'v. 1-5', q:"Scene 1 (v. 1-5): where is this, who is acting or speaking, and what happens?", a:"Near Adullam, in Judah's household. Judah leaves his brothers, marries a Canaanite woman, Shuah's daughter, and has three sons: Er, Onan and Shelah.", mark:"The story leaves Joseph and follows Judah (\"at that time\", v. 1)."},
-  {id:'g38-s2', day:2, t:'scene', lvl:'medium', label:'Scene 2: two sons die', tr:'any', ref:'v. 6-11', q:"Scene 2 (v. 6-11): where is this, who is acting or speaking, and what happens?", a:"In Judah's household. Er, Tamar's husband, is wicked and the LORD slays him; Onan refuses to give his brother offspring and is slain too. Judah tells Tamar to remain a widow in her father's house until Shelah is grown, fearing he will die also.", mark:"New characters (Tamar, Er, Onan), and Judah speaks to Onan and Tamar."},
-  {id:'g38-s3', day:2, t:'scene', lvl:'medium', label:'Scene 3: the pledge', tr:'any', ref:'v. 12-23', q:"Scene 3 (v. 12-23): where is this, who is acting or speaking, and what happens?", a:"On the road to Timnath. Tamar sees that Shelah is grown but she has not been given to him, so she covers herself with a veil and sits by the road. Judah takes her for a prostitute, promises a kid and leaves his signet, bracelets and staff as a pledge, and she conceives. He sends the kid, but she cannot be found, and he lets her keep the pledge to avoid shame.", mark:"Time passes (Judah's wife has died, v. 12), the place changes to the road to Timnath, and Tamar acts."},
-  {id:'g38-s4', day:2, t:'scene', lvl:'medium', label:'Scene 4: the verdict', tr:'any', ref:'v. 24-26', q:"Scene 4 (v. 24-26): where is this, who is acting or speaking, and what happens?", a:"Three months later, where Judah is. He hears that Tamar is pregnant and orders her burnt; she sends him the signet, bracelets and staff with the words \"Discern, I pray thee, whose are these.\" Judah admits she is more righteous than he, because he did not give her to Shelah.", mark:"A time jump (\"about three months after\") and a change of speaker: Tamar's message answers Judah's order."},
-  {id:'g38-s5', day:2, t:'scene', lvl:'medium', label:'Scene 5: the twins', tr:'any', ref:'v. 27-30', q:"Scene 5 (v. 27-30): where is this, who is acting or speaking, and what happens?", a:"At the birth. Tamar bears twins; one puts out a hand and the midwife ties a scarlet thread on it, but his brother comes out first. He is named Pharez, and the one with the thread Zarah.", mark:"The scene moves to the delivery, and the midwife speaks."},
-  {id:'g38-retell', day:2, t:'retell', lvl:'medium', label:'Summary of Genesis 38', tr:'any', heading:'Now summarize Genesis 38 in one sentence per scene, and make the peak clear.', scaffold:'Scenes: v. 1-5 · 6-11 · 12-23 · 24-26 · 27-30', model:"Judah leaves his brothers, marries a Canaanite woman and has three sons. Er and Onan die, and Judah withholds his third son from their widow Tamar. Tamar disguises herself and takes Judah's signet, bracelets and staff as a pledge, and she conceives. When she is condemned she shows the pledge, and Judah admits she is more righteous than he. She bears the twins Pharez and Zarah."},
   {id:'g38-pledge', day:2, t:'mc', lvl:'medium', label:'What Tamar took as a pledge', tr:'any', q:"What did Tamar take from Judah as a pledge?", o:["His signet, bracelets and staff","His coat of many colours","A kid from the flock","Twenty pieces of silver"], a:0, f:["Correct (v. 18): \"Thy signet, and thy bracelets, and thy staff.\"","That is Joseph's coat from chapter 37, not Judah's pledge.","The kid was Judah's promised payment (v. 17), not the pledge.","Twenty pieces of silver was the price of Joseph (37:28)."]},
   {id:'g38-shelah', day:2, t:'mc', lvl:'medium', label:'Why Shelah was withheld', tr:'any', q:"Why did Judah keep Tamar from his son Shelah?", o:["He feared Shelah would die as his brothers had","Tamar had refused to marry again","Shelah had moved to Timnath","The LORD had forbidden it"], a:0, f:["Correct (v. 11): \"Lest peradventure he die also, as his brethren did.\" Verse 14 shows Tamar saw that Shelah was grown and she was not given to him.","Nothing in the chapter says Tamar refused.","Timnath is where Judah goes to shear sheep (v. 12-13), not where Shelah lives.","Nothing in the chapter says the LORD forbade it."]},
   {id:'g38-righteous', day:2, t:'mc', lvl:'hard', label:'Why "more righteous"', tr:'any', q:"On what ground does Judah say Tamar is more righteous than he?", o:["Because he had not given her to his son Shelah","Because she bore twins","Because she was not guilty of what she was accused of","Because Er had been wicked"], a:0, f:["Correct (v. 26): \"because that I gave her not to Shelah my son.\" His verdict is about his own failure, not her innocence.","The twins are mentioned only after the verdict (v. 27 onward).","She did what Judah accused her of; his verdict concerns his own fault, not her innocence.","Er's wickedness is v. 7; it is not the ground of Judah's verdict."]},
   {id:'g38-echo', day:2, t:'mc', lvl:'hard', label:'Which scene "Discern" echoes', tr:'any', q:"Which earlier scene does Tamar's \"Discern, I pray thee, whose are these\" echo?", o:["The brothers showing Jacob the coat: \"know now whether it be thy son's coat\"","Reuben finding the pit empty","Joseph telling his dreams","The sale to the Ishmeelites"], a:0, f:["Correct (37:32): an object is shown and must be identified, and the deceiver of chapter 37 is now the one exposed.","Reuben's discovery is v. 29 of chapter 37; no object is identified there.","The dreams are chapter 37:5-11; no object is identified there.","The sale is 37:25-28; no object is identified there."]},
-  {id:'g38-cloze', day:2, t:'cloze', lvl:'medium', label:'Verse 26 fill-in (acknowledged / righteous)', tr:'KJV only', heading:'Genesis 38:26', text:'"And Judah {1} them, and said, She hath been more {2} than I; because that I gave her not to Shelah my son."', answers:['acknowledged','righteous'], hints:['the verb for admitting the items were his','Judah\'s word for Tamar (starts with "r")']},
-  {id:'g38-kw', day:2, t:'kw', lvl:'hard', label:'Keyword: three words for "recognize"', tr:'any', title:'Three words for "recognize"', q:"In 37:32 the brothers say \"know now\"; in 38:25 Tamar says \"Discern\"; in 38:26 Judah \"acknowledged\" the items. What happens across these three moments, and who is doing the recognizing each time?", a:"Each time someone is shown an object and must identify it. In chapter 37 the brothers show Jacob the coat, and he is deceived. In chapter 38 Tamar shows Judah his own pledge, and he is forced to see the truth about himself. The deceiver of chapter 37 is now exposed by evidence. The KJV uses three English words; I believe the Hebrew uses the same verb root in all three (verify against the Hebrew)."}
 ];
 
 // ---- round-1 sequence: KJV text and notes for every reading (generated from the project's reading list; all notes and questions are drafts) ----
@@ -146,28 +128,12 @@ function mkDay(r){
   return {ref:r.ref, esv:r.gw, bw:r.v, rd:r, type:r.type, why:esc(r.w), paras:r.paras, hook:r.hook,
     story:'<p>' + esc(r.story) + '</p>', watch:esc(r.watch),
     helps:{
-      text:'<h3>Edges of the passage</h3><p><strong>Opens</strong> ' + esc(r.a) + '. <strong>Ends</strong> ' + esc(r.b) + '.</p>' + (r.x ? '<p class="meta">' + esc(r.x) + '</p>' : ''),
-      peak:'<h3>Why is this here?</h3><p>' + esc(r.nt) + '</p>',
+      text:'<h3>In brief</h3><p>' + esc(r.model) + '</p><h3>Edges of the passage</h3><p><strong>Opens</strong> ' + esc(r.a) + '. <strong>Ends</strong> ' + esc(r.b) + '.</p>' + (r.x ? '<p class="meta">' + esc(r.x) + '</p>' : ''),
+      peak:'<h3>Where is the peak (draft)</h3><p>' + esc(r.pk) + ' Peaks are debated.</p><h3>Why is this here?</h3><p>' + esc(r.nt) + '</p>',
       church:'<h3>Church voice</h3><p style="color:#8a6d1a">A short public-domain quote goes here (for example from Matthew Henry or Calvin on ' + esc(r.ref) + '). Not sourced yet; I will not invent one.</p>'}};
-}
-const PEAKQ = {
-  narrative: r => 'Where does the tension in ' + r + ' build to its peak, and what marks it? Look for a change of pace, direct speech, repetition and a crowded stage.',
-  didactic: r => 'Where does the teaching in ' + r + ' land, and what marks it? Look for a conclusion word, a purpose clause, a summary or a command.',
-  law: r => 'Which command or principle is the center of ' + r + ', and what marks it? Look for emphasis, repetition and a motive clause.',
-  poetry: r => 'Where is the turn or climax of ' + r + ', and what marks it? Look for a change of speaker, a refrain, the strongest image or the last line.',
-  prophecy: r => 'What is the central announcement or moment in ' + r + ', and what marks it? Look for “saith the LORD” or “I saw”, a change of speaker or image, and the key promise.'};
-function mkItems(r){
-  const n = r.n, id = s => 'r' + n + '-' + s, who = r.people.map(p => '<strong>' + esc(p[0]) + '</strong>: ' + esc(p[1])).join('<br>');
-  return [
-    {id:id('edges'), day:n, t:'scene', lvl:'medium', label:'Edges: where it starts and ends', tr:'any', ref:'the whole reading', q:'Where does ' + r.ref + ' start and end, and what marks each edge?', a:'<strong>Opens:</strong> ' + esc(r.a) + '<br><strong>Ends:</strong> ' + esc(r.b) + '<br>Edge markers: ' + esc(r.m) + '.', mark:esc(r.w)},
-    {id:id('pk'), day:n, t:'scene', lvl:'medium', label:'Peak', tr:'any', ref:'the whole reading', q:PEAKQ[r.type](r.ref), a:esc(r.pk) + ' (Draft; peaks are debated.)'},
-    {id:id('net'), day:n, t:'scene', lvl:'medium', label:'Network: people and links', tr:'any', ref:'people and connections', q:'Who or what are the key figures and ideas in ' + r.ref + ', and ' + (r.step === 0 ? 'what does it say about how to read the rest of the Bible?' : 'how does it link to the center (Luke 24:44-47 and Matthew 28:18-20)?'), a:who + '<br><br><strong>Link:</strong> ' + esc(r.l), mark:esc(r.nt)},
-    {id:id('cz'), day:n, t:'cloze', lvl:'medium', label:r.cz.ref + ' fill-in', tr:'KJV only', heading:r.cz.ref, text:r.cz.text, answers:r.cz.answers, hints:r.cz.hints},
-    {id:id('retell'), day:n, t:'retell', lvl:'medium', label:'Summary of ' + r.ref, tr:'any', heading:'Now summarize ' + r.ref + ' in a few sentences, and say what it does.', model:esc(r.model)}];
 }
 ITEMS.forEach(it => it.day += RD.length);
 const DAYS = [...RD.map(mkDay), ...PILOT];
-RD.forEach(r => ITEMS.push(...mkItems(r)));
 
 function networkNew(d){
   const r = d.rd;
@@ -178,7 +144,7 @@ function networkNew(d){
 
 // ---- genre question: asked only on the first reading and whenever the type changes from the previous day ----
 const TYPES = {
-  narrative:{n:'Narrative', method:'A narrative breaks into scenes where something changes: the place, the characters on stage, the speaker, or the time. A new episode often opens with a formula or a new heading. The Test asks you to find the scenes.', peak:'A narrative builds toward a peak, the point of greatest tension, and then settles. This follows Longacre’s discourse approach (from memory; check his book). The peak is usually marked by a change in how the story is told: a <strong>change of pace</strong> (the story slows to one moment, or speeds up), <strong>direct speech</strong> where the earlier scenes were narrated, a <strong>crowded stage</strong>, <strong>repetition</strong> of words or details, and a <strong>reversal</strong>. A shift in verb forms or style also marks it, though that is easier to see in Hebrew than in English. Before the peak is the setting and build-up; after it is the aftermath.', cue:'a story, with scenes, characters, places and time'},
+  narrative:{n:'Narrative', method:'A narrative breaks into scenes where something changes: the place, the characters on stage, the speaker, or the time. A new episode often opens with a formula or a new heading. Find the scenes yourself before reading the notes below.', peak:'A narrative builds toward a peak, the point of greatest tension, and then settles. This follows Longacre’s discourse approach (from memory; check his book). The peak is usually marked by a change in how the story is told: a <strong>change of pace</strong> (the story slows to one moment, or speeds up), <strong>direct speech</strong> where the earlier scenes were narrated, a <strong>crowded stage</strong>, <strong>repetition</strong> of words or details, and a <strong>reversal</strong>. A shift in verb forms or style also marks it, though that is easier to see in Hebrew than in English. Before the peak is the setting and build-up; after it is the aftermath.', cue:'a story, with scenes, characters, places and time'},
   didactic:{n:'Teaching or argument', method:'Follow the argument: claim, reasons, conclusion. Look for transition words (“therefore”, “for”, “wherefore”), a shift from statement to command, matching opening and closing phrases, and a summary statement. Never cut mid-argument.', peak:'In teaching or argument the peak is the point the reasoning is driving at: where the conclusion lands. Look for a conclusion marker (“therefore”, “so then”), a purpose clause (“that…”), a summary statement, the command the argument has been leading to, a change to direct address, and repetition or emphasis. What comes before is the support; what follows is application. (My gloss of Longacre’s hortatory and expository peak; check his book.)', cue:'a speech or reasoning, with claims, reasons, “therefore” and commands'},
   law:{n:'Law', method:'Look for introductory formulas (“the LORD said unto Moses”, “these are the commandments”), a change of topic, “if… then” cases, motive clauses and closing formulas (“I am the LORD”). Notice where God’s speech gives way to the narrator.', peak:'In law the peak is the central command or principle on which the rest depends. Look for the command stated most emphatically or first (“Hear, O Israel”; “I am the LORD thy God”), the center of a repeated pattern, a summary of the whole law, and the motive clause that gives the reason. What comes before is the setting (who speaks, to whom, why); what follows is the working out. (My gloss; check the sources.)', cue:'commands or cases, with formulas such as “the LORD said unto Moses” or “if… then”'},
   poetry:{n:'Poetry', method:'The whole poem is the unit. Look for an opening call and a closing prayer, stanzas marked by speaker or refrain, and parallel lines.', peak:'In a poem the peak is the turn or climax: where the poem changes direction or says its main thing. Look for a change of speaker, the center of a mirrored (chiastic) pattern, the strongest image, a refrain, or the final line that resolves the opening. Ask what the first and last lines have in common and what changes between them. (My gloss; poems are not usually analysed as peaks.)', cue:'a poem or song, with parallel lines, images and stanzas'},
@@ -192,6 +158,1018 @@ DAYS.forEach((d,i) => {
     f:opts.map((k,j) => j === pos ? 'Correct: this is ' + TYPES[k].cue + '. That decides what marks its edges.' : 'Not this one. ' + TYPES[k].n + ' would be ' + TYPES[k].cue + '. Look at the passage again.')});
 });
 
+// ---- generated multiple-choice questions ----
+// Objective by construction: every question and every wrong option is cut from the stored KJV text, so spelling never matters
+// and the answer can be checked against the page. Seeded shuffles keep option order stable between visits.
+function hashStr(s){ let h = 2166136261; for(let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function rngFor(s){ let a = hashStr(s); return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function shuf(arr, rnd){ const a = arr.slice(); for(let i = a.length-1; i > 0; i--){ const j = Math.floor(rnd()*(i+1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const norm = t => ' ' + String(t).toLowerCase().replace(/[“”‘’"'.,;:!?()\[\]—–-]/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+const wc = t => t.trim().split(/\s+/).length;
+const firstWords = (t, n) => { const w = t.trim().split(/\s+/); return w.slice(0, n).join(' ') + (w.length > n ? '…' : ''); };
+function versesOf(r){
+  const m = r.ref.match(/^(.+?) (\d+)/), book = m[1]; let ch = +m[2], prev = 0; const out = [];
+  r.paras.forEach(pp => pp.forEach(v => { let n = String(v[0]); if(n.includes(':')){ const c = n.split(':'); ch = +c[0]; n = c[1]; } else if(+n < prev) ch++; n = +n; prev = n; out.push({r, ch, v:n, text:v[1], label:book + ' ' + ch + ':' + n}); }));
+  return out;
+}
+const VERSES = RD.map(versesOf);
+const READ_NORM = RD.map((r,i) => norm(VERSES[i].map(v => v.text).join(' ')));
+function splitVerse(t){
+  const L = t.length, cand = []; const re = /[,;:] /g; let m;
+  while((m = re.exec(t))){ const i = m.index + 2, head = t.slice(0, i).trim(), tail = t.slice(i).trim(); if(wc(head) >= 4 && wc(tail) >= 4 && i > L*0.25 && i < L*0.78) cand.push({head, tail, d:Math.abs(i - L/2)}); }
+  cand.sort((a,b) => a.d - b.d); if(cand[0]) return cand[0];
+  const w = t.trim().split(/\s+/), k = Math.round(w.length / 2); if(w.length < 8) return null;   // no clause break: cut at the middle word
+  return {head:w.slice(0, k).join(' '), tail:w.slice(k).join(' ')};
+}
+const uniq = (arr, f) => { const seen = new Set(); return arr.filter(x => { const k = f(x); if(seen.has(k)) return false; seen.add(k); return true; }); };
+function build(id, day, lvl, label, q, right, wrong, rnd, fRight, fWrong){
+  const opts = shuf([{t:right, ok:true, f:fRight}, ...wrong.map((w,i) => ({t:w, ok:false, f:fWrong[i]}))], rnd);
+  return {id, day, t:'mc', lvl, label, tr:'KJV only', q, o:opts.map(o => o.t), a:opts.findIndex(o => o.ok), f:opts.map(o => o.f)};
+}
+// readings ordered by closeness to reading i (same step first), used to find near-miss distractors
+const near = i => RD.map((r,k) => k).filter(k => k !== i).sort((a,b) => Math.abs(RD[a].step - RD[i].step) - Math.abs(RD[b].step - RD[i].step) || Math.abs(a-i) - Math.abs(b-i));
+function findHook(i){
+  const r = RD[i], z = r.cz.text.replace(/\{(\d)\}/g, (_,k) => r.cz.answers[k-1]), zn = norm(z), key = zn.trim().split(' ').slice(0, 5).join(' ');
+  return VERSES[i].find(v => norm(v.text).includes(key)) || VERSES[i].find(v => zn.includes(norm(v.text).trim()));
+}
+const fw = t => t.trim().split(/\s+/)[0].toLowerCase().replace(/[^a-z]/g, '');
+function qCompletion(i, v, tag, lvl){
+  const r = RD[i], sp = splitVerse(v.text); if(!sp) return null;
+  const pool = []; VERSES[i].filter(x => x !== v).forEach(x => { const s2 = splitVerse(x.text); if(s2) pool.push({v:x, s2}); });
+  if(pool.length < 3) near(i).slice(0, 4).forEach(k => VERSES[k].forEach(x => { const s2 = splitVerse(x.text); if(s2) pool.push({v:x, s2}); }));
+  const rnd = rngFor('c' + i + tag), tw = wc(sp.tail);
+  const ds = uniq(shuf(pool.filter(p => norm(p.s2.tail) !== norm(sp.tail)), rnd), p => norm(p.s2.tail)).sort((a,b) => (fw(a.s2.tail) === fw(sp.tail) ? 0 : 100) + Math.abs(wc(a.s2.tail) - tw) - ((fw(b.s2.tail) === fw(sp.tail) ? 0 : 100) + Math.abs(wc(b.s2.tail) - tw))).slice(0, 3);
+  if(ds.length < 3) return null;
+  return build('r' + r.n + '-' + tag, r.n, lvl, 'Finish ' + v.label, 'Finish ' + v.label + ' (' + r.ref + '): “' + sp.head + '”', sp.tail, ds.map(d => d.s2.tail), rnd,
+    'Correct. ' + v.label + ': “' + v.text + '”', ds.map(d => 'Not this ending. It belongs to ' + d.v.label + ': “' + d.v.text + '”'));
+}
+function qNext(i){
+  const r = RD[i], vs = VERSES[i], rnd = rngFor('n' + i); if(vs.length < 3) return null;
+  const k = Math.floor(rnd() * (vs.length - 1)), v = vs[k], nx = vs[k+1];
+  let pool = vs.filter((x,j) => j !== k && j !== k+1);
+  if(pool.length < 3) pool = pool.concat(shuf(near(i).slice(0, 3).flatMap(j => VERSES[j]), rnd));
+  const ds = uniq(shuf(pool, rnd).filter(x => firstWords(x.text, 12) !== firstWords(nx.text, 12)), x => firstWords(x.text, 12)).slice(0, 3);
+  if(ds.length < 3) return null;
+  return build('r' + r.n + '-next', r.n, 'hard', 'What comes next after ' + v.label, 'In ' + r.ref + ', which verse comes right after ' + v.label + ': “' + firstWords(v.text, 12) + '”?', firstWords(nx.text, 12), ds.map(d => firstWords(d.text, 12)), rnd,
+    'Correct. ' + nx.label + ': “' + nx.text + '”', ds.map(d => 'Not this one. That is ' + d.label + (d.r === r ? (d.v < nx.v ? ', which comes earlier.' : ', which comes later.') : ', from another reading (' + d.r.ref + ').')));
+}
+function qWhich(i){
+  const r = RD[i], rnd = rngFor('w' + i), vs = VERSES[i].filter(v => wc(v.text) >= 6), v = vs[Math.floor(rnd() * vs.length)];
+  if(!v) return null;
+  const key = norm(v.text).trim().split(' ').slice(0, 6).join(' ');
+  const ds = []; for(const k of shuf(near(i).slice(0, 10), rnd)){
+    if(ds.length === 3) break;
+    const c = VERSES[k].filter(x => wc(x.text) >= 6 && !READ_NORM[i].includes(norm(x.text).trim().split(' ').slice(0, 6).join(' ')) && !READ_NORM[k].includes(key));
+    if(c.length){ const pick = c[Math.floor(rnd() * c.length)]; if(!ds.some(d => firstWords(d.text, 14) === firstWords(pick.text, 14))) ds.push(pick); }
+  }
+  if(ds.length < 3) return null;
+  return build('r' + r.n + '-which', r.n, 'medium', 'Which verse is in ' + r.ref, 'Which of these verses is in ' + r.ref + '?', '“' + firstWords(v.text, 14) + '”', ds.map(d => '“' + firstWords(d.text, 14) + '”'), rnd,
+    'Correct. It is ' + v.label + ': “' + v.text + '”', ds.map(d => 'No. That is ' + d.label + ', not ' + r.ref + '.'));
+}
+// quoted phrases from the "watch for" notes, kept only if they really occur in the stored text
+function phrasesOf(k){
+  const out = []; (RD[k].watch.match(/“[^”]+”/g) || []).forEach(q => {
+    const t = q.slice(1, -1), parts = t.split('…').map(x => norm(x).trim()).filter(Boolean);
+    if(wc(t.replace('…', ' ')) >= 2 && parts.length && parts.every(x => READ_NORM[k].includes(' ' + x + ' '))) out.push({t, parts, k});
+  });
+  return out;
+}
+const PHR = RD.map((r,k) => phrasesOf(k));
+function qPhrase(i){
+  const r = RD[i], rnd = rngFor('p' + i); if(!PHR[i].length) return null;
+  const ph = PHR[i][Math.floor(rnd() * PHR[i].length)];
+  const occurs = (c, k) => c.parts.every(x => READ_NORM[k].includes(' ' + x + ' '));
+  const ds = []; for(const k of near(i).slice(0, 12)){ if(ds.length === 3) break; const c = PHR[k].filter(x => !occurs(x, i)); if(c.length) ds.push(c[Math.floor(rnd() * c.length)]); }
+  if(ds.length < 3) return null;
+  const at = VERSES[i].find(v => norm(v.text).includes(' ' + ph.parts[0] + ' '));
+  return build('r' + r.n + '-phrase', r.n, 'medium', 'A phrase from ' + r.ref, 'Which of these phrases occurs in ' + r.ref + '?', '“' + ph.t + '”', ds.map(d => '“' + d.t + '”'), rnd,
+    'Correct. It is in ' + (at ? at.label : r.ref) + '.', ds.map(d => 'No. “' + d.t + '” is from ' + RD[d.k].ref + ', not ' + r.ref + '.'));
+}
+function qWho(i){
+  const r = RD[i], rnd = rngFor('h' + i), ok = r.people.filter(p => !/later|text itself|read as/.test(p[1]));
+  const tokens = n => n.toLowerCase().replace(/[^a-z ]/g, ' ').split(' ').filter(x => x.length > 3);
+  const cand = ok.filter(p => !tokens(p[0]).some(t => p[1].toLowerCase().includes(t)));
+  if(!cand.length) return null;
+  const p = cand[Math.floor(rnd() * cand.length)];
+  const pool = r.people.filter(x => x !== p).map(x => ({n:x[0], k:i}));
+  near(i).slice(0, 6).forEach(k => RD[k].people.forEach(x => { const tk = tokens(x[0]); if(!pool.some(y => y.n === x[0]) && x[0] !== p[0] && tk.length && !tk.some(t => READ_NORM[i].includes(' ' + t))) pool.push({n:x[0], k}); }));
+  const ds = shuf(pool.filter(x => x.k === i), rnd).slice(0, 3).concat(shuf(pool.filter(x => x.k !== i), rnd)).slice(0, 3);
+  if(ds.length < 3) return null;
+  return build('r' + r.n + '-who', r.n, 'medium', 'Who or what: ' + r.ref, 'In ' + r.ref + ', who or what is this? “' + p[1] + '”', p[0], ds.map(d => d.n), rnd,
+    'Correct. ' + p[1] + '.', ds.map(d => d.k === i ? 'No. ' + d.n + ' is in this reading, but is described differently: ' + r.people.find(x => x[0] === d.n)[1] + '.' : 'No. ' + d.n + ' belongs to ' + RD[d.k].ref + '.'));
+}
+RD.forEach((r,i) => {
+  const hk = findHook(i), others = VERSES[i].filter(v => v !== hk && wc(v.text) >= 8), rnd = rngFor('o' + i), v2 = others[Math.floor(rnd() * others.length)];
+  [hk && qCompletion(i, hk, 'hook', 'hard'), v2 && qCompletion(i, v2, 'finish', 'hard'), qNext(i), qWhich(i), qPhrase(i), qWho(i)].forEach(q => { if(q) ITEMS.push(q); });
+});
+
+// ---- hand-written questions (sample batch: Genesis 3, Psalm 33, Galatians 3:6-14) ----
+// Each answer is a fact in the reading or a quotation that can be looked up; wrong options are other things the text really says.
+function H(n, k, lvl, label, q, right, fRight, wrongs){
+  const it = build('r' + n + '-h' + k, n, lvl, label, q, right, wrongs.map(w => w[0]), rngFor('h' + n + k), fRight, wrongs.map(w => w[1]));
+  it.hand = true; ITEMS.push(it);
+}
+// Genesis 3 (reading 8)
+H(8, 1, 'medium', 'Who is sentenced first', 'God questions the man and the woman. In what order does he pronounce the sentences (3:14-19)?',
+  'The serpent, then the woman, then the man', 'Correct. The serpent is cursed in 3:14 (he is not questioned), the woman in 3:16, the man in 3:17-19.',
+  [['The man, then the woman, then the serpent', 'No. That is the order of the questions (3:9-13), not the sentences.'], ['The woman, then the man, then the serpent', 'No. The serpent is addressed first, in 3:14.'], ['The serpent, then the man, then the woman', 'No. The woman is addressed (3:16) before the man (3:17).']]);
+H(8, 2, 'medium', 'Whom the man blames', 'In 3:12, whom does the man blame for his eating?',
+  'The woman, whom God gave to be with him', 'Correct (3:12): “The woman whom thou gavest to be with me, she gave me of the tree, and I did eat.”',
+  [['The serpent', 'No. That is the woman’s answer in 3:13: “The serpent beguiled me.”'], ['Himself: “I was afraid, because I was naked”', 'No. In 3:10 he says why he hid; in 3:12 he turns the blame outward.'], ['The tree, which was pleasant to the eyes', 'No. That is the woman’s reason in 3:6, not the man’s reply.']]);
+H(8, 3, 'hard', 'Head and heel', 'In 3:15, who bruises what?',
+  'Her seed bruises the serpent’s head; the serpent bruises his heel', 'Correct (3:15): “it shall bruise thy head, and thou shalt bruise his heel.” The one who bruises is “it”, her seed; the one bruised in the head is “thee”, the serpent.',
+  [['The serpent’s seed bruises her head; she bruises his heel', 'No. The head is the serpent’s (“thy head”).'], ['Her seed bruises the serpent’s heel; the serpent bruises his head', 'No. The two are reversed: the serpent’s head is bruised, and the serpent bruises “his heel”.'], ['The woman bruises the serpent’s head; the serpent bruises hers', 'No. The text speaks of “thy seed and her seed”, not of the woman herself.']]);
+H(8, 4, 'medium', 'The name Eve', 'Who names the woman Eve, and for what reason (3:20)?',
+  'Adam, because she was the mother of all living', 'Correct (3:20): “Adam called his wife’s name Eve; because she was the mother of all living.”',
+  [['Adam, because she was beguiled by the serpent', 'No. The reason given is that she was “the mother of all living”.'], ['The LORD God, because she was the mother of all living', 'No. Adam gives the name.'], ['The LORD God, because she gave the man of the tree', 'No. Adam gives the name, and not for that reason.']]);
+H(8, 5, 'hard', 'Fig leaves and skins', 'Who makes their clothing in 3:7, and who in 3:21?',
+  'They make aprons in 3:7; the LORD God makes coats in 3:21', 'Correct. The text sets their own covering (3:7) beside God’s (3:21).',
+  [['In 3:7 the LORD God makes aprons; in 3:21 they make coats of skins', 'No. The two are reversed.'], ['The LORD God makes both the aprons and the coats', 'No. In 3:7 “they sewed fig leaves together, and made themselves aprons”.'], ['They make both the aprons and the coats themselves', 'No. In 3:21 “the LORD God make coats of skins, and clothed them”.']]);
+H(8, 6, 'medium', 'The guard on the way', 'What guards the way to the tree of life at the end of the chapter (3:24)?',
+  'Cherubim and a flaming sword, at the east of the garden', 'Correct (3:24).',
+  [['The serpent, at the entrance of the garden', 'No. The serpent is cursed in 3:14 and does not appear after that.'], ['The LORD God himself, standing in the midst of the garden', 'No. In 3:8 he walks in the garden; the guard in 3:24 is the cherubim and the sword.'], ['An angel with a sword, at the west of the garden', 'No. The text says “at the east”, and names the cherubim and “a flaming sword which turned every way”.']]);
+H(8, 7, 'medium', 'Why she took the fruit', 'What reasons does 3:6 give for the woman taking the fruit?',
+  'Good for food, pleasant to the eyes, and desired to make one wise', 'Correct (3:6).',
+  [['Her husband told her to take it, and she was hungry that day', 'No. Nothing in 3:6 says he told her; he is “with her”, and he eats after she gives.'], ['The LORD God had commanded it, and she wished to obey his word', 'No. God’s command (3:3, 3:11) was not to eat.'], ['She feared that she would die if she did not eat of it soon', 'No. “Lest ye die” (3:3) is about eating, not about refusing.']]);
+H(8, 8, 'hard', 'Later reading of 3:15', 'Lk 24:44-47 says the Scriptures are about the Christ who suffers and rises. In the Christian reading that follows, which verse of Genesis 3 is read as the first promise of a conqueror?',
+  '3:15, her seed bruising the serpent’s head', 'Correct. This is a retrospective reading (link type C); the verse itself does not name Christ.',
+  [['3:6, the woman sees that the tree is good for food', 'No. That verse tells the fall, not a promise.'], ['3:21, the coats of skins made by the LORD God', 'No. That is God’s provision for them, and is not usually read as the conqueror promise.'], ['3:24, the cherubim and the flaming sword at the east', 'No. That verse closes the way to the tree of life.']]);
+// Psalm 33 (reading 6)
+H(6, 1, 'medium', 'Parallel to “the word of the LORD”', 'Psalm 33:6 pairs two phrases: the heavens were made “by the word of the LORD”, and all their host “by…” what?',
+  'the breath of his mouth', 'Correct (33:6). The second line repeats the first in different words.',
+  [['the thoughts of his heart', 'No. That is 33:11, on the counsel of the LORD.'], ['the eye of the LORD', 'No. That is 33:18, on those who fear him.'], ['his holy name', 'No. That is 33:21, on trust.']]);
+H(6, 2, 'hard', 'Answers in verse 9', 'In 33:9, “he spake, and it was done; he commanded, and…” what?',
+  'it stood fast', 'Correct (33:9). The lines pair “he spake” with “it was done” and “he commanded” with “it stood fast”.',
+  [['it was done', 'No. That answers “he spake”, the first line.'], ['it was made', 'No. The psalm says “were the heavens made” (33:6), but 33:9 does not use it.'], ['it came to pass', 'No. Not in this verse.']]);
+H(6, 3, 'hard', 'Who is called to fear', 'In 33:8, who is told to fear the LORD and stand in awe of him?',
+  'All the earth, and the inhabitants of the world', 'Correct (33:8). The address widens: 33:1 speaks to “ye righteous”, 33:8 to everyone.',
+  [['The righteous and the upright who praise him', 'No. They are told to rejoice and praise in 33:1.'], ['The nation whose God is the LORD, his own inheritance', 'No. That nation is called blessed in 33:12.'], ['The kings and mighty men who trust in an host', 'No. They appear in 33:16 as those who are not saved by their strength.']]);
+H(6, 4, 'medium', 'What is vain for safety', 'Which thing does 33:17 call “a vain thing for safety”?',
+  'An horse', 'Correct (33:17).',
+  [['A shield', 'No. In 33:20 the LORD himself is “our help and our shield”.'], ['A multitude of an host', 'No. That is in 33:16: no king is saved by it.'], ['A mighty man', 'No. In 33:16 a mighty man “is not delivered by much strength”.']]);
+H(6, 5, 'hard', 'Two counsels', 'What do 33:10-11 say about the counsel of the heathen and the counsel of the LORD?',
+  'The LORD brings the first to nought; the second stands for ever', 'Correct (33:10-11). The two verses are set against each other.',
+  [['The LORD brings the second to nought; the first stands for ever', 'No. The two are reversed.'], ['Both stand for ever', 'No. 33:10 says the counsel of the heathen is brought “to nought”.'], ['Both are brought to nought', 'No. 33:11 says the counsel of the LORD “standeth for ever”.']]);
+H(6, 6, 'medium', 'How the psalm ends', 'How does Psalm 33 end (33:20-22)?',
+  'With trust, and a prayer for mercy according to their hope', 'Correct (33:22). The psalm began with a call to praise (33:1-3) and ends with a prayer.',
+  [['With a call to sing a new song with a loud noise', 'No. That is 33:3, near the beginning.'], ['With the blessing of the nation whose God is the LORD', 'No. That is 33:12, in the middle.'], ['With the bringing to nought of the counsel of the heathen', 'No. That is 33:10, in the middle.']]);
+H(6, 7, 'medium', 'Echo of Genesis 1', 'Psalm 33:6 says the heavens were made “by the word of the LORD”. Which phrase in Genesis 1:3 matches this?',
+  '“And God said, Let there be light”', 'Correct. Gen 1:3 has “God said”; 33:9 repeats the idea: “he spake, and it was done”.',
+  [['“And God saw the light, that it was good”', 'No. That is Gen 1:4, about what God sees.'], ['“And God divided the light from the darkness”', 'No. That is Gen 1:4, about what God does.'], ['“And God called the light Day”', 'No. That is Gen 1:5, about naming.']]);
+H(6, 8, 'medium', 'The blessed nation', 'Who does 33:12 call blessed?',
+  'The nation whose God is the LORD', 'Correct (33:12): “and the people whom he hath chosen for his own inheritance.”',
+  [['The man who walks not in the counsel of the ungodly', 'No. That is Psalm 1:1, a different psalm.'], ['The king saved by a multitude of an host', 'No. 33:16 says there is no such king.'], ['The righteous and upright who praise him', 'No. They are told to praise in 33:1; the blessing in 33:12 is on the nation.']]);
+// Galatians 3:6-14 (reading 12)
+H(12, 1, 'medium', 'Where verse 6 comes from', 'Galatians 3:6 says “Abraham believed God, and it was accounted to him for righteousness.” Which reading in this plan contains that statement?',
+  'Genesis 15', 'Correct. Genesis 15:6: “he believed in the LORD; and he counted it to him for righteousness.”',
+  [['Genesis 12:1-9', 'No. That is quoted in Gal 3:8, not in 3:6.'], ['Genesis 3', 'No. Gal 3:6-14 does not quote Genesis 3.'], ['Exodus 19', 'No. The reading quotes no part of Exodus 19.']]);
+H(12, 2, 'hard', 'Nations and families', 'Gal 3:8 quotes Genesis 12:3: “In thee shall all nations be blessed.” What word does Genesis 12:3 (KJV) use in place of “nations”?',
+  'Families', 'Correct. Gen 12:3 reads “in thee shall all families of the earth be blessed”; Paul’s wording says “nations”.',
+  [['peoples', 'No. The KJV of Gen 12:3 does not say “peoples”.'], ['kindreds', 'No. The KJV of Gen 12:3 does not say “kindreds”.'], ['tribes', 'No. The KJV of Gen 12:3 does not say “tribes”.']]);
+H(12, 3, 'medium', 'Children of Abraham', 'According to 3:7, who are the children of Abraham?',
+  'They which are of faith', 'Correct (3:7).',
+  [['They which are of the works of the law', 'No. In 3:10 those “of the works of the law are under the curse”.'], ['The Gentiles alone', 'No. 3:14 says the blessing comes on the Gentiles, but 3:7 defines the children by faith.'], ['Those who keep all things written in the book of the law', 'No. 3:10 quotes that to show the law brings a curse on those who do not.']]);
+H(12, 4, 'hard', 'Who preached the gospel to Abraham', 'Who “preached before the gospel unto Abraham” (3:8)?',
+  'The scripture', 'Correct (3:8): “the scripture, foreseeing that God would justify the heathen through faith, preached before the gospel unto Abraham.”',
+  [['An angel', 'No. 3:8 names the scripture.'], ['Moses', 'No. 3:8 does not name Moses.'], ['Jesus Christ', 'No. 3:13-14 speak of Christ; 3:8 says the scripture did the preaching.']]);
+H(12, 5, 'hard', 'What “So then” concludes', 'Verse 9 begins “So then”. What does it conclude from the quotation in verse 8?',
+  'They which be of faith are blessed with faithful Abraham', 'Correct (3:9). It draws the result of 3:8: blessing for all nations through faith.',
+  [['No man is justified by the law in the sight of God', 'No. That is 3:11, a later step.'], ['The law is not of faith', 'No. That is 3:12.'], ['Christ hath redeemed us from the curse of the law', 'No. That is 3:13, the answer to the curse of 3:10.']]);
+H(12, 6, 'hard', 'The quotation about Christ', 'In 3:13, Paul says Christ was made a curse for us and cites a written text. Which?',
+  '“Cursed is every one that hangeth on a tree”', 'Correct (3:13).',
+  [['“Cursed is every one that continueth not in all things which are written in the book of the law to do them”', 'No. That is 3:10, about those under the law.'], ['“The just shall live by faith”', 'No. That is 3:11.'], ['“The man that doeth them shall live in them”', 'No. That is 3:12, on the law.']]);
+H(12, 7, 'medium', 'What comes on the Gentiles', 'According to 3:14, what comes on the Gentiles through Jesus Christ?',
+  'The blessing of Abraham', 'Correct (3:14).',
+  [['The curse of the law', 'No. 3:13 says Christ redeemed us from it.'], ['The promise of the Spirit', 'No. In 3:14 “we” receive that through faith; it is the second purpose.'], ['Righteousness by the works of the law', 'No. 3:11 says no man is justified by the law.']]);
+H(12, 8, 'medium', 'Link to the center', 'Which phrase in Matthew 28:19 does Galatians 3:8 share?',
+  '“all nations”', 'Correct. Gal 3:8: “all nations be blessed”; Mt 28:19: “teach all nations”.',
+  [['“all power”', 'No. That is Mt 28:18 and is not in Gal 3:6-14.'], ['“the Father, and of the Son, and of the Holy Ghost”', 'No. Not in Gal 3:6-14 in that form.'], ['“I am with you alway”', 'No. That is Mt 28:20.']]);
+
+// Luke 24:44-49 (reading 1)
+H(1, 1, 'medium', 'Three parts of Scripture', 'Which three parts of Scripture does Jesus name in 24:44?',
+  'The law of Moses, the prophets, and the psalms', 'Correct (24:44): “written in the law of Moses, and in the prophets, and in the psalms, concerning me.”',
+  [['The law, the prophets, and the gospels', 'No. 24:44 names the psalms, not the gospels.'], ['Moses, David, and Isaiah', 'No. 24:44 names parts of Scripture, not three authors.'], ['The law of Moses, the psalms, and the wisdom of Solomon', 'No. The middle part is “the prophets”.']]);
+H(1, 2, 'medium', 'Before he says what is written', 'What does Jesus do just before he says what is written (24:45)?',
+  'He opens their understanding of the scriptures', 'Correct (24:45): “Then opened he their understanding, that they might understand the scriptures.”',
+  [['He breaks bread with them and gives thanks', 'No. That scene is earlier in Luke 24, at Emmaus; it is not in these verses.'], ['He shows them his hands and his feet to prove who he is', 'No. That is earlier in Luke 24 (before these verses), not in 24:44-49.'], ['He leads them out as far as Bethany to bless them', 'No. That comes after this reading, in 24:50.']]);
+H(1, 3, 'medium', 'What is written', 'According to 24:46, what is written about the Christ?',
+  'That he must suffer and rise from the dead the third day', 'Correct (24:46): “thus it behoved Christ to suffer, and to rise from the dead the third day.”',
+  [['That he must be born in Bethlehem and reign in Jerusalem', 'No. Not what 24:46 says.'], ['That he must suffer, rise on the third day, and return in glory', 'No. Return is not in 24:46.'], ['That he must suffer and rise on the seventh day', 'No. The text says “the third day”.']]);
+H(1, 4, 'hard', 'What is preached, and where it starts', 'What does 24:47 say is to be preached in his name, and where does it begin?',
+  'Repentance and remission of sins, among all nations, beginning at Jerusalem', 'Correct (24:47).',
+  [['Repentance and remission of sins, among all nations, beginning at Galilee', 'No. The text says “beginning at Jerusalem”.'], ['The kingdom of God, among Israel only, beginning at Jerusalem', 'No. 24:47 says “among all nations”.'], ['The law of Moses, among all nations, beginning at Jerusalem', 'No. What is preached is “repentance and remission of sins”.']]);
+H(1, 5, 'medium', 'Where to wait', 'Where does Jesus tell them to wait in 24:49, and until what?',
+  'In Jerusalem, until endued with power from on high', 'Correct (24:49).',
+  [['In Galilee, until he returns to them on the mountain', 'No. Galilee is where Mt 28:16 sends the eleven, in a different Gospel.'], ['In Bethany, until the Father speaks from heaven', 'No. Bethany is named in 24:50, after this reading, as the place he leads them to bless them.'], ['On a mountain in Galilee, until the end of the world', 'No. The end of the world is in Mt 28:20.']]);
+H(1, 6, 'medium', 'Link to Matthew 28', 'Which words of Luke 24:47 are also in Matthew 28:19?',
+  '“all nations”', 'Correct. Lk 24:47 “among all nations”; Mt 28:19 “teach all nations”.',
+  [['“the third day”', 'No. Not in Mt 28:16-20.'], ['“power from on high”', 'No. Not in Mt 28:16-20; Mt 28:18 has “All power is given unto me”.'], ['“ye are witnesses”', 'No. Not in Mt 28:16-20.']]);
+// Matthew 28:16-20 (reading 2)
+H(2, 1, 'medium', 'Where they go', 'Where do the eleven disciples go in Matthew 28:16?',
+  'Into Galilee, to a mountain he had appointed', 'Correct (28:16).',
+  [['To the city of Jerusalem, to wait for the promise', 'No. That is Luke 24:49, in a different Gospel.'], ['To Bethany, where he blesses them and is parted', 'No. That is Luke 24:50.'], ['To the Mount of Olives, near Jerusalem', 'No. Not in these verses.']]);
+H(2, 2, 'medium', 'Their response', 'How do the disciples respond when they see him (28:17)?',
+  'They worship him, but some doubt', 'Correct (28:17): “they worshipped him: but some doubted.”',
+  [['All of them worship him without doubt', 'No. The verse says “some doubted”.'], ['They doubt, and none worship him', 'No. “They worshipped him”.'], ['They are afraid and run away', 'No. Not in these verses.']]);
+H(2, 3, 'medium', 'What he says first', 'What does Jesus say first when he comes and speaks to them (28:18)?',
+  '“All power is given unto me in heaven and in earth”', 'Correct (28:18). The command (28:19) follows from this.',
+  [['“Go ye therefore, and teach all nations”', 'No. That is 28:19, which follows.'], ['“lo, I am with you alway”', 'No. That is 28:20, the last words.'], ['“Peace be unto you”', 'No. Not in these verses.']]);
+H(2, 4, 'hard', 'Into whose name', 'Into whose name does Jesus tell them to baptize (28:19)?',
+  'The Father, and of the Son, and of the Holy Ghost', 'Correct (28:19).',
+  [['Jesus Christ, for the remission of sins', 'No. That is the wording of Acts 2:38 (reading 36), not Mt 28:19.'], ['The LORD God of Israel, who brought them out of Egypt', 'No. Not in these verses.'], ['The Father and of the Son, without the Spirit', 'No. 28:19 adds “and of the Holy Ghost”.']]);
+H(2, 5, 'medium', 'What they are to teach', 'What are the disciples to teach the nations to do (28:20)?',
+  'To observe all things whatsoever he has commanded', 'Correct (28:20).',
+  [['To keep the law of Moses', 'No. Not in these verses.'], ['To go up to Jerusalem', 'No. Not in these verses.'], ['To tarry until they are endued with power', 'No. That is Luke 24:49.']]);
+H(2, 6, 'hard', 'How long he is with them', 'How long does Jesus say he will be with them (28:20)?',
+  'Alway, even unto the end of the world', 'Correct (28:20).',
+  [['Forty days', 'No. Not in Mt 28:16-20; forty days is in Acts 1.'], ['Until the Spirit comes', 'No. Not in these verses.'], ['Until he returns to Galilee', 'No. Not in these verses.']]);
+// Genesis 1:1-13 (reading 3)
+H(3, 1, 'medium', 'The Spirit', 'What does the Spirit of God do in Genesis 1:2?',
+  'Moves upon the face of the waters', 'Correct (1:2).',
+  [['Divides the light from the darkness', 'No. In 1:4 God divides the light from the darkness.'], ['Calls the dry land Earth', 'No. In 1:10 God calls the dry land Earth.'], ['Makes the firmament', 'No. In 1:7 God makes the firmament.']]);
+H(3, 2, 'medium', 'Naming the waters', 'What does God call the gathering together of the waters (1:10)?',
+  'Seas', 'Correct (1:10).',
+  [['Heaven', 'No. God calls the firmament Heaven (1:8).'], ['Earth', 'No. God calls the dry land Earth (1:10).'], ['Night', 'No. God calls the darkness Night (1:5).']]);
+H(3, 3, 'medium', 'The third day', 'On which day does the earth bring forth grass, herb and fruit tree (1:11-13)?',
+  'The third day', 'Correct (1:13).',
+  [['The first day', 'No. The first day is light (1:3-5).'], ['The second day', 'No. The second day is the firmament (1:6-8).'], ['The fourth day', 'No. That is the lights, in the next reading.']]);
+H(3, 4, 'hard', 'Where “good” is said', 'On which of these days does God see that it was good twice?',
+  'The third day (1:10 and 1:12)', 'Correct. On the first day “good” is said once (1:4), on the second day not at all.',
+  [['The first day', 'No. “Good” is said once on the first day (1:4).'], ['The second day', 'No. “Good” is not said at all on the second day (1:6-8).'], ['None of the days in this reading', 'No. The third day has two.']]);
+H(3, 5, 'hard', 'Light before lights', 'What is the very first thing God says in Genesis 1, and what happens?',
+  '“Let there be light: and there was light”', 'Correct (1:3).',
+  [['“Let there be a firmament in the midst of the waters”', 'No. That is 1:6, the second day.'], ['“Let the earth bring forth grass”', 'No. That is 1:11, the third day.'], ['“Let us make man in our image”', 'No. That is 1:26, the sixth day.']]);
+H(3, 6, 'medium', 'Same opening words', 'Which later reading begins with the same words as Genesis 1:1, “In the beginning”?',
+  'John 1:1-18', 'Correct. Jn 1:1: “In the beginning was the Word”.',
+  [['Luke 2:1-20', 'No. It begins “And it came to pass in those days”.'], ['Matthew 1:18-25', 'No. It begins “Now the birth of Jesus Christ was on this wise”.'], ['Revelation 21:1-8', 'No. It begins “And I saw a new heaven and a new earth”.']]);
+// Genesis 1:14-23 (reading 4)
+H(4, 1, 'medium', 'What the lights are for', 'What does God say the lights are to be for (1:14)?',
+  'Signs, seasons, days and years', 'Correct (1:14).',
+  [['Worship, sacrifice, and feasts', 'No. Not in 1:14.'], ['Ruling over the sea and the dry land', 'No. They rule “the day” and “the night” (1:16, 1:18).'], ['Dividing the waters from the waters', 'No. That is the firmament, 1:6.']]);
+H(4, 2, 'medium', 'The two great lights', 'What does the lesser light rule (1:16)?',
+  'The night', 'Correct (1:16): “the greater light to rule the day, and the lesser light to rule the night.”',
+  [['The day', 'No. The greater light rules the day.'], ['The seasons', 'No. Not in 1:16.'], ['The stars', 'No. The stars are mentioned briefly: “he made the stars also”.']]);
+H(4, 3, 'medium', 'Fifth day', 'Which creatures does God make on the fifth day (1:20-23)?',
+  'The sea creatures and the winged fowl', 'Correct (1:20-21).',
+  [['The cattle, creeping things and beasts', 'No. Those are made on the sixth day (1:24-25).'], ['The sun, moon and stars in the firmament', 'No. Those are the fourth day (1:14-19).'], ['Man, male and female, in God’s image', 'No. That is the sixth day (1:27).']]);
+H(4, 4, 'hard', 'The first blessing', 'What does God first bless in Genesis 1, and with what words (1:22)?',
+  'The sea creatures and the fowl', 'Correct (1:22).',
+  [['The first man and woman together', 'No. Man is blessed in 1:28, in the next reading.'], ['The seventh day, which he sanctified', 'No. The seventh day is blessed in 2:3.'], ['The lights in the firmament', 'No. The lights are not blessed.']]);
+H(4, 5, 'hard', 'What God “created” here', 'Between 1:1 and 1:27, which of these does the text say God “created” (not “made”)?',
+  'The great whales and sea creatures', 'Correct (1:21). The firmament (1:7), the lights (1:16) and the beasts (1:25) are said to be “made”.',
+  [['The firmament, dividing the waters', 'No. “God made the firmament” (1:7).'], ['The two great lights and the stars also', 'No. “God made two great lights” (1:16).'], ['The beast of the earth after his kind', 'No. “God made the beast of the earth” (1:25).']]);
+H(4, 6, 'medium', 'Where the lights are set', 'Where does God set the lights (1:17)?',
+  'In the firmament of the heaven', 'Correct (1:17).',
+  [['On the face of the deep', 'No. That is 1:2, where darkness is “upon the face of the deep”.'], ['In the midst of the waters', 'No. That is the firmament’s place on the second day (1:6).'], ['Upon the dry land', 'No. Not in 1:17.']]);
+// Genesis 1:24-2:3 (reading 5)
+H(5, 1, 'hard', 'How man is made', 'How does God’s speech about making man (1:26) differ from his speech about the land animals (1:24)?',
+  'Animals: “Let the earth bring forth”; man: “Let us make”', 'Correct (1:24, 1:26).',
+  [['For both he says “Let the earth bring forth”', 'No. For man the wording is “Let us make man in our image”.'], ['For the animals he says “Let us make”, as for man', 'No. That is the wording for man.'], ['For man he says “Let there be”, as for the light', 'No. “Let there be” is used for light, the firmament and the lights.']]);
+H(5, 2, 'hard', 'How many times “created”', 'How many times does the word “created” occur in 1:27?',
+  'Three', 'Correct (1:27): “So God created man… created he him; male and female created he them.”',
+  [['One', 'No. It is repeated.'], ['Two', 'No. There are three.'], ['Four', 'No. There are three.']]);
+H(5, 3, 'medium', 'Food', 'What does God give the beasts and the fowl for food (1:30)?',
+  'Every green herb', 'Correct (1:30).',
+  [['Every tree yielding seed', 'No. That is part of what man receives (1:29).'], ['The cattle and creeping things', 'No. Not in 1:30.'], ['The fish of the sea', 'No. Not in 1:30.']]);
+H(5, 4, 'medium', 'Sixth day verdict', 'What does God say of everything he had made (1:31)?',
+  'It was very good', 'Correct (1:31).',
+  [['It was good', 'No. “Good” is said of single works; 1:31 says “very good”.'], ['It was finished', 'No. That is 2:1.'], ['It was holy', 'No. Not in these verses.']]);
+H(5, 5, 'hard', 'The seventh day', 'What does God do to the seventh day (2:3)?',
+  'Blessed it and sanctified it', 'Correct (2:3).',
+  [['Called it Sabbath', 'No. The word is not used in 2:1-3.'], ['Divided it from the sixth', 'No. Not in 2:3.'], ['Commanded man to keep it', 'No. Not in 2:1-3.']]);
+H(5, 6, 'hard', 'Without evening and morning', 'Which day’s account ends without the line “the evening and the morning were…”?',
+  'The seventh day (2:1-3)', 'Correct. The sixth day closes with it (1:31); the seventh does not.',
+  [['The sixth day', 'No. 1:31 ends “And the evening and the morning were the sixth day”.'], ['Every day is closed with it', 'No. 2:1-3 has no such line.'], ['The first day', 'No. 1:5 ends “And the evening and the morning were the first day”.']]);
+
+// Proverbs 8:22-31 (reading 7)
+H(7, 1, 'medium', 'When she was possessed', 'When does the speaker say the LORD possessed her (8:22)?',
+  'In the beginning of his way', 'Correct (8:22).',
+  [['After he had made the heavens', 'No. 8:27 says “when he prepared the heavens, I was there”.'], ['On the seventh day of his rest', 'No. Not in these verses.'], ['When he made man upon the earth', 'No. The sons of men appear at the end (8:31), not as the time of her birth.']]);
+H(7, 2, 'hard', 'Before the earth', 'Which of these does 8:24-26 say did not yet exist when the speaker was brought forth?',
+  'Depths, fountains, mountains and hills', 'Correct (8:24-25). Verse 26 adds the earth and the fields.',
+  [['The sons of men, in whom she delights', 'No. They appear at the end (8:31).'], ['The altar of the LORD, and the tabernacle', 'No. Not in these verses.'], ['The cherubim and the flaming sword', 'No. Not in these verses.']]);
+H(7, 3, 'medium', 'By his side', 'How does the speaker describe herself beside the LORD (8:30)?',
+  'By him, as one brought up with him, daily his delight', 'Correct (8:30).',
+  [['A servant who measured the foundations of the earth alone', 'No. Not in 8:30.'], ['A witness who stood afar off from the LORD', 'No. 8:30 says “by him”.'], ['A judge beside the LORD who gave the sea its decree', 'No. 8:29 says the LORD gave the decree.']]);
+H(7, 4, 'medium', 'The sea’s decree', 'What did the LORD give to the sea (8:29)?',
+  'A decree that the waters not pass his commandment', 'Correct (8:29).',
+  [['A blessing: “Be fruitful, and multiply, and fill the waters”', 'No. That is Gen 1:22, said to the creatures of the sea.'], ['A name, “Seas”, for the gathering of the waters', 'No. That is Gen 1:10.'], ['A compass set upon the face of the depth', 'No. The compass was set “upon the face of the depth” (8:27).']]);
+H(7, 5, 'medium', 'Where her delights are', 'With whom are the speaker’s delights (8:31)?',
+  'The sons of men', 'Correct (8:31).',
+  [['The angels', 'No. Not in these verses.'], ['The kings of the earth', 'No. Not in these verses.'], ['The righteous and upright', 'No. That is language from Psalm 33:1.']]);
+H(7, 6, 'hard', 'How often “brought forth”', 'How many times does “brought forth” occur in 8:24-25?',
+  'Twice', 'Correct. 8:24 “I was brought forth”; 8:25 “was I brought forth”.',
+  [['Once', 'No. It occurs in both verses.'], ['Three times', 'No. Twice.'], ['Four times', 'No. Twice.']]);
+H(7, 7, 'hard', 'Echo in John 1', 'Which words in John 1:1 say of the Word what Proverbs 8:30 says of the speaker (“I was by him”)?',
+  '“the Word was with God”', 'Correct. A later Christian reading links the two; the text of Proverbs does not name the Word.',
+  [['“the Word was made flesh”', 'No. That is Jn 1:14.'], ['“He came unto his own”', 'No. That is Jn 1:11.'], ['“full of grace and truth”', 'No. That is Jn 1:14.']]);
+// John 1:1-18 (reading 9)
+H(9, 1, 'medium', 'Through whom all things were made', 'Through whom, according to John 1:3, were all things made?',
+  'The Word (“by him”)', 'Correct (1:3): “All things were made by him; and without him was not any thing made that was made.”',
+  [['John, the man sent from God', 'No. John is a witness (1:6-8).'], ['Moses, who gave the law', 'No. Moses is named in 1:17 for the law.'], ['The sons of God', 'No. They are those who receive him (1:12).']]);
+H(9, 2, 'medium', 'John’s role', 'What was John’s role (1:7-8)?',
+  'A witness; he was not that Light', 'Correct (1:7-8).',
+  [['The Light itself, shining in darkness', 'No. “He was not that Light” (1:8).'], ['The Word made flesh, full of grace', 'No. That is the Word (1:14).'], ['The one who gave the law to Israel', 'No. The law was given by Moses (1:17).']]);
+H(9, 3, 'hard', 'What he gives those who receive him', 'What does 1:12 say he gives to as many as received him?',
+  'Power to become the sons of God', 'Correct (1:12): “to them that believe on his name”.',
+  [['The law', 'No. The law was given by Moses (1:17).'], ['The glory of the only begotten', 'No. That is what “we beheld” (1:14).'], ['Grace for grace', 'No. That is 1:16: “of his fulness have all we received, and grace for grace.”']]);
+H(9, 4, 'hard', 'How they are born', 'How are those who receive him born (1:13)?',
+  'Not of blood, nor of the will of the flesh, but of God', 'Correct (1:13).',
+  [['Of blood, and of the will of the flesh and of man', 'No. 1:13 says “not of blood, nor of the will of the flesh”.'], ['Of the will of man, as the sons of Abraham', 'No. 1:13 says “nor of the will of man”.'], ['Of water and of the Spirit, by baptism', 'No. Not in these verses.']]);
+H(9, 5, 'hard', 'Law and grace', 'What contrast does 1:17 draw?',
+  'The law was given by Moses; grace and truth came by Jesus Christ', 'Correct (1:17).',
+  [['Grace and truth were given by Moses; the law came by Jesus Christ', 'No. The two are reversed.'], ['The law and grace and truth were all given by Moses', 'No. Grace and truth are tied to Jesus Christ.'], ['The law was given by John; grace came by Moses', 'No. John is the witness in 1:6-8, 15.']]);
+H(9, 6, 'medium', 'Who has declared God', 'Who has declared God, whom no man has seen at any time (1:18)?',
+  'The only begotten Son', 'Correct (1:18).',
+  [['Moses, who gave the law', 'No. Moses is named only for the law (1:17).'], ['John, who bare witness', 'No. John bears witness (1:15).'], ['The Light of men', 'No. Verse 18 names the only begotten Son.']]);
+H(9, 7, 'medium', 'Echo of Genesis 1', 'Which pair of words from Genesis 1:3-5 reappears in John 1:4-5?',
+  'Light and darkness', 'Correct. Gen 1:4 divides “the light from the darkness”; Jn 1:5 “the light shineth in darkness”.',
+  [['Sea and dry land', 'No. Not in Jn 1:4-5.'], ['Evening and morning', 'No. Not in Jn 1:4-5.'], ['Seed and fruit', 'No. Not in Jn 1:4-5.']]);
+// Genesis 12:1-9 (reading 10)
+H(10, 1, 'medium', 'What he is told to leave', 'What three things does the LORD tell Abram to leave (12:1)?',
+  'His country, his kindred, and his father’s house', 'Correct (12:1).',
+  [['His flocks, his servants, and his tent', 'No. Not what 12:1 says.'], ['Ur, Haran, and Canaan', 'No. 12:1 names no towns; Haran is named in 12:4.'], ['Lot, Sarai, and their substance', 'No. Those go with him (12:4-5).']]);
+H(10, 2, 'medium', 'Who is blessed in him', 'Who does the LORD say will be blessed in Abram (12:3)?',
+  'All families of the earth', 'Correct (12:3).',
+  [['The house of Israel only', 'No. 12:3 says “all families of the earth”.'], ['Lot and his household', 'No. Not in 12:3.'], ['The Canaanites alone', 'No. The Canaanite is named in 12:6 as being in the land.']]);
+H(10, 3, 'medium', 'His age', 'How old was Abram when he departed out of Haran (12:4)?',
+  'Seventy and five', 'Correct (12:4).',
+  [['Sixty and five', 'No. 12:4 says seventy and five.'], ['Eighty and five', 'No. 12:4 says seventy and five.'], ['Ninety and nine', 'No. 12:4 says seventy and five.']]);
+H(10, 4, 'medium', 'Who goes with him', 'Who is Lot to Abram (12:5)?',
+  'His brother’s son', 'Correct (12:5).',
+  [['His brother', 'No. 12:5 says “his brother’s son”.'], ['His servant', 'No. Not in 12:5.'], ['His father', 'No. Abram’s “father’s house” is what he leaves (12:1).']]);
+H(10, 5, 'hard', 'The promise at Sichem', 'What does the LORD promise when he appears to Abram at Sichem (12:7)?',
+  '“Unto thy seed will I give this land”', 'Correct (12:7).',
+  [['“I will make of thee a great nation”', 'No. That is 12:2, earlier.'], ['“I am thy shield”', 'No. That is Gen 15:1, in the next reading.'], ['“in thee shall all families of the earth be blessed”', 'No. That is 12:3.']]);
+H(10, 6, 'medium', 'What Abram does at Bethel', 'What does Abram do at the mountain east of Bethel (12:8)?',
+  'Pitches his tent and builds an altar', 'Correct (12:8).',
+  [['Digs a well, plants a tree, and builds a house', 'No. Not in 12:8.'], ['Offers up his son upon a mountain', 'No. Not in these verses.'], ['Builds a city and names it Bethel', 'No. Not in these verses.']]);
+H(10, 7, 'medium', 'Link to “all nations”', 'Which phrase of Genesis 12:3 corresponds to “all nations” in Matthew 28:19?',
+  '“all families of the earth”', 'Correct. Gal 3:8 quotes Gen 12:3 as “all nations”.',
+  [['“a great nation”', 'No. That is 12:2.'], ['“them that bless thee”', 'No. That is 12:3, but it is about individuals.'], ['“unto thy seed will I give this land”', 'No. That is 12:7.']]);
+// Genesis 15 (reading 11)
+H(11, 1, 'medium', 'What the LORD says about himself', 'What does the LORD say about himself in 15:1?',
+  '“I am thy shield, and thy exceeding great reward”', 'Correct (15:1).',
+  [['“I am the Almighty God”', 'No. That is Gen 17:1, not in this reading.'], ['“I am with thee”', 'No. That is not what 15:1 says.'], ['“I am the LORD that brought thee out of Ur of the Chaldees”', 'No. That is 15:7.']]);
+H(11, 2, 'medium', 'The steward', 'Whom does Abram name as the steward of his house (15:2)?',
+  'Eliezer of Damascus', 'Correct (15:2).',
+  [['Lot, his brother’s son', 'No. Lot is named in 12:5, not in this reading.'], ['Ishmael', 'No. Not in this reading.'], ['Isaac', 'No. Not in this reading.']]);
+H(11, 3, 'medium', 'The picture of his seed', 'What does the LORD point Abram to as a picture of his seed (15:5)?',
+  'The stars of heaven', 'Correct (15:5): “tell the stars, if thou be able to number them: … So shall thy seed be.”',
+  [['The dust of the earth', 'No. Not in 15:5.'], ['The sand upon the sea shore', 'No. Not in 15:5.'], ['The sheaves of the field', 'No. Not in 15:5.']]);
+H(11, 4, 'hard', 'What is counted for righteousness', 'What does 15:6 say was counted to Abram for righteousness?',
+  'His believing in the LORD', 'Correct (15:6): “he believed in the LORD; and he counted it to him for righteousness.”',
+  [['His building of altars', 'No. The altars are in 12:7-8.'], ['His leaving of Haran', 'No. That is 12:4.'], ['His offering of the heifer, goat and ram', 'No. That is 15:9-10, later in the chapter.']]);
+H(11, 5, 'hard', 'The undivided birds', 'Which of the offerings does Abram leave undivided (15:10)?',
+  'The birds', 'Correct (15:10): “but the birds divided he not.”',
+  [['The heifer', 'No. He divided the heifer in the midst.'], ['The she goat', 'No. He divided the she goat in the midst.'], ['The ram', 'No. He divided the ram in the midst.']]);
+H(11, 6, 'medium', 'What passes between the pieces', 'What passes between the pieces after the sun goes down (15:17)?',
+  'A smoking furnace and a burning lamp', 'Correct (15:17).',
+  [['Abram, walking alone between them', 'No. A deep sleep had fallen on Abram (15:12).'], ['A pillar of cloud by day and fire by night', 'No. Not in 15:17.'], ['The angel of the LORD with a flaming sword', 'No. Not in 15:17.']]);
+H(11, 7, 'hard', 'How long', 'How long does the LORD say Abram’s seed will be strangers and be afflicted (15:13)?',
+  'Four hundred years', 'Correct (15:13). Verse 16 adds that “in the fourth generation they shall come hither again”.',
+  [['Four generations', 'No. That is the measure in 15:16, not in 15:13.'], ['Seventy years', 'No. Not in this reading.'], ['Forty years', 'No. Not in this reading.']]);
+H(11, 8, 'medium', 'The boundaries', 'What boundaries does 15:18 name for the land?',
+  'From the river of Egypt to the river Euphrates', 'Correct (15:18).',
+  [['From Dan to Beersheba, and the Negev', 'No. Not in 15:18.'], ['From the Jordan to the great sea and Lebanon', 'No. Not in 15:18.'], ['From Haran to Sichem and the plain of Moreh', 'No. Not in 15:18.']]);
+// Psalm 32 (reading 13)
+H(13, 1, 'medium', 'The blessed man', 'How does 32:1 describe the blessed man?',
+  'His transgression is forgiven and his sin is covered', 'Correct (32:1).',
+  [['He walks not in the counsel of the ungodly', 'No. That is Psalm 1:1, a different psalm.'], ['His God is the LORD', 'No. That is Ps 33:12, the nation.'], ['He is saved by the multitude of an host', 'No. Ps 33:16 says no king is.']]);
+H(13, 2, 'hard', 'The spirit of the blessed man', 'What is said of the spirit of the man to whom the LORD imputes not iniquity (32:2)?',
+  'In his spirit there is no guile', 'Correct (32:2).',
+  [['His spirit is broken', 'No. Not in 32:2.'], ['His spirit is willing', 'No. Not in 32:2.'], ['His spirit is renewed daily', 'No. Not in 32:2.']]);
+H(13, 3, 'medium', 'When he kept silence', 'What happens when the speaker keeps silence (32:3)?',
+  'His bones wax old through his roaring', 'Correct (32:3).',
+  [['His bones are healed and made strong', 'No. Not in 32:3.'], ['The LORD answers him at once, with a song', 'No. In 32:4 the LORD’s hand is heavy on him.'], ['His heart rejoices in the LORD', 'No. Rejoicing comes at the end of the psalm (32:11).']]);
+H(13, 4, 'hard', 'After the confession', 'What follows the words “I will confess my transgressions unto the LORD” (32:5)?',
+  '“and thou forgavest the iniquity of my sin”', 'Correct (32:5).',
+  [['“thy hand was heavy upon me”', 'No. That is 32:4, before the confession.'], ['“I will instruct thee and teach thee”', 'No. That is 32:8.'], ['“Be ye not as the horse, or as the mule”', 'No. That is 32:9.']]);
+H(13, 5, 'hard', 'How many Selahs', 'How many times does “Selah” occur in Psalm 32?',
+  'Three', 'Correct. After 32:4, 32:5 and 32:7.',
+  [['One', 'No. There are three.'], ['Two', 'No. There are three.'], ['Four', 'No. There are three.']]);
+H(13, 6, 'medium', 'Where the instruction begins', 'In which verse does the psalm turn to speak to “thee” with instruction (“I will instruct thee and teach thee”)?',
+  '32:8', 'Correct (32:8). Verses 3-7 are about “me”; verses 8-10 address “thee”.',
+  [['32:1', 'No. 32:1 describes the blessed man.'], ['32:5', 'No. 32:5 is the speaker’s confession.'], ['32:11', 'No. 32:11 is the closing call to the righteous.']]);
+H(13, 7, 'medium', 'Animals without understanding', 'Which animals does 32:9 name as having no understanding?',
+  'The horse and the mule', 'Correct (32:9).',
+  [['The ox and the ass', 'No. Not in 32:9.'], ['The sheep and the goat', 'No. Not in 32:9.'], ['The lion and the bear', 'No. Not in 32:9.']]);
+H(13, 8, 'hard', 'Opening of the next psalm', 'Psalm 32 closes with “Be glad in the LORD, and rejoice, ye righteous”. Which verse of Psalm 33 opens with a very similar call?',
+  '33:1: “Rejoice in the LORD, O ye righteous”', 'Correct (33:1).',
+  [['33:6: “By the word of the LORD were the heavens made”', 'No. That is about creation.'], ['33:12: “Blessed is the nation whose God is the LORD”', 'No. That is a blessing, not a call to rejoice.'], ['33:22: “Let thy mercy, O LORD, be upon us”', 'No. That is the closing prayer.']]);
+
+// Exodus 19 (reading 14)
+H(14, 1, 'medium', 'When and where', 'When and where do the children of Israel arrive in Exodus 19:1?',
+  'In the third month, in the wilderness of Sinai', 'Correct (19:1).',
+  [['In the first month, at Rephidim', 'No. They had departed from Rephidim (19:2).'], ['In the third month, in the land of Canaan', 'No. They are in the wilderness of Sinai.'], ['In the seventh month, in the land of Egypt', 'No. They have already gone forth out of Egypt (19:1).']]);
+H(14, 2, 'medium', 'How he brought them', 'How does the LORD say he brought Israel to himself (19:4)?',
+  'On eagles’ wings', 'Correct (19:4): “I bare you on eagles’ wings, and brought you unto myself.”',
+  [['In a chariot of fire', 'No. Not in 19:4.'], ['By a pillar of cloud', 'No. Not in 19:4.'], ['Through the sea on dry land', 'No. Not in 19:4.']]);
+H(14, 3, 'hard', 'What Israel will be', 'What does the LORD say Israel will be if they obey his voice and keep his covenant (19:5-6)?',
+  'A peculiar treasure, a kingdom of priests, and an holy nation', 'Correct (19:5-6).',
+  [['A great nation, and a blessing to all families of the earth', 'No. That is the promise to Abram in Gen 12:2-3.'], ['A royal house to endure for ever', 'No. That is the promise to David (2 Sam 7).'], ['A land flowing with milk and honey', 'No. That is the language of Deut 6:3.']]);
+H(14, 4, 'medium', 'The people’s answer', 'How do all the people answer in 19:8?',
+  '“All that the LORD hath spoken we will do”', 'Correct (19:8).',
+  [['“Speak thou with us, and we will hear”', 'No. That is 20:19, in the next reading, after the thunder.'], ['“Hear, O Israel: The LORD our God is one LORD”', 'No. That is Deut 6:4.'], ['“The people cannot come up to mount Sinai”', 'No. That is Moses speaking in 19:23.']]);
+H(14, 5, 'medium', 'The bounds', 'What are the people forbidden to do at the mount (19:12-13)?',
+  'Go up into it, or touch its border', 'Correct (19:12-13).',
+  [['Enter the camp of the priests without cleansing', 'No. Not in 19:12-13.'], ['Eat or drink for three days before it', 'No. Not in 19:12-13.'], ['Speak to Moses unless called', 'No. Not in 19:12-13.']]);
+H(14, 6, 'hard', 'Smoke like a furnace', 'Exodus 19:18 says the smoke of the mount ascended “as the smoke of a furnace”. Which earlier reading has a smoking furnace?',
+  'Genesis 15 (15:17)', 'Correct. Gen 15:17: “behold a smoking furnace, and a burning lamp”.',
+  [['Genesis 3', 'No. No furnace in Genesis 3.'], ['Genesis 12:1-9', 'No. No furnace in Genesis 12:1-9.'], ['Genesis 1:24-2:3', 'No. No furnace in Genesis 1:24-2:3.']]);
+H(14, 7, 'medium', 'Who comes up with Moses', 'Whom does the LORD tell Moses to bring up with him (19:24)?',
+  'Aaron', 'Correct (19:24).',
+  [['The priests', 'No. 19:24 says the priests and the people must not break through.'], ['The elders', 'No. Not in 19:24.'], ['Joshua', 'No. Not in 19:24.']]);
+// Exodus 20:1-21 (reading 15)
+H(15, 1, 'medium', 'How God introduces himself', 'How does God introduce himself before the commandments (20:2)?',
+  'As the LORD thy God who brought them out of Egypt, out of the house of bondage', 'Correct (20:2).',
+  [['As the God who made heaven and earth and rested the seventh day', 'No. That is the reason given for the sabbath (20:11).'], ['As the Almighty God', 'No. Not in 20:2.'], ['As a jealous God', 'No. That is 20:5, in the second command.']]);
+H(15, 2, 'hard', 'What follows the sabbath', 'Which commandment comes right after the sabbath commandment (20:8-11)?',
+  '“Honour thy father and thy mother”', 'Correct (20:12).',
+  [['“Thou shalt not kill”', 'No. That is 20:13.'], ['“Thou shalt not take the name of the LORD thy God in vain”', 'No. That is 20:7, before the sabbath.'], ['“Thou shalt have no other gods before me”', 'No. That is 20:3, the first.']]);
+H(15, 3, 'hard', 'The promise', 'Which commandment is followed by “that thy days may be long upon the land”?',
+  '“Honour thy father and thy mother”', 'Correct (20:12).',
+  [['“Remember the sabbath day”', 'No. 20:8-11 gives the reason: the LORD made heaven and earth.'], ['“Thou shalt not kill”', 'No. 20:13 has no added clause.'], ['“Thou shalt not steal”', 'No. 20:15 has no added clause.']]);
+H(15, 4, 'hard', 'Mercy unto thousands', 'To whom does God show mercy “unto thousands” (20:6)?',
+  'Them that love him and keep his commandments', 'Correct (20:6).',
+  [['Them that hate him', 'No. 20:5 says he visits the iniquity on “them that hate me”.'], ['The stranger within thy gates', 'No. The stranger rests on the sabbath (20:10).'], ['Them that bow down to graven images', 'No. 20:5 forbids it.']]);
+H(15, 5, 'hard', 'Why the sabbath', 'What reason does 20:11 give for the sabbath?',
+  'The LORD made heaven and earth in six days, and rested', 'Correct (20:11): “wherefore the LORD blessed the sabbath day, and hallowed it.”',
+  [['Because the LORD brought them out of the land of Egypt', 'No. That is in 20:2, and is not given as the sabbath’s reason here.'], ['Because Israel is a peculiar treasure above all people', 'No. That is 19:5.'], ['Because the people stood afar off and feared the thunderings', 'No. That is 20:18.']]);
+H(15, 6, 'medium', 'Echo of the creation week', 'Exodus 20:11 says the LORD “blessed the sabbath day, and hallowed it”. Which earlier reading says God blessed and sanctified the seventh day?',
+  'Genesis 1:24-2:3', 'Correct. Gen 2:3: “God blessed the seventh day, and sanctified it.”',
+  [['Genesis 3', 'No. Genesis 3 does not mention the seventh day.'], ['Genesis 12:1-9', 'No. Not mentioned there.'], ['Genesis 15', 'No. Not mentioned there.']]);
+H(15, 7, 'medium', 'The people’s request', 'What do the people ask Moses in 20:19?',
+  'That Moses speak, but not God, lest they die', 'Correct (20:19).',
+  [['That God speak with them directly, and not Moses', 'No. They say “let not God speak with us, lest we die”.'], ['That Aaron speak to them in Moses’ place instead', 'No. Not in 20:19.'], ['That the mount be removed from before them', 'No. Not in 20:19.']]);
+H(15, 8, 'medium', 'Who draws near', 'Who draws near to the thick darkness where God was (20:21)?',
+  'Moses', 'Correct (20:21).',
+  [['The people', 'No. “The people stood afar off.”'], ['Aaron', 'No. Aaron is not named in this reading.'], ['The elders', 'No. Not in 20:21.']]);
+// Deuteronomy 6:1-9 (reading 16)
+H(16, 1, 'medium', 'What Israel is to hear', 'What does Moses tell Israel to hear in 6:4?',
+  '“The LORD our God is one LORD”', 'Correct (6:4).',
+  [['“The LORD is my shepherd”', 'No. Not in these verses.'], ['“I the LORD thy God am a jealous God”', 'No. That is Ex 20:5.'], ['“Thou shalt have no other gods before me”', 'No. That is Ex 20:3.']]);
+H(16, 2, 'hard', 'Heart, soul and…', 'Deuteronomy 6:5 says “thou shalt love the LORD thy God with all thine heart, and with all thy soul, and with all thy…” what?',
+  'Might', 'Correct (6:5).',
+  [['Mind', 'No. “Mind” is the wording of Mt 22:37.'], ['Strength', 'No. Not the wording of 6:5.'], ['Understanding', 'No. Not the wording of 6:5.']]);
+H(16, 3, 'medium', 'When they talk of them', 'When are they to talk of these words (6:7)?',
+  'Sitting, walking, lying down, and rising up', 'Correct (6:7).',
+  [['At the feasts and the new moons of the year', 'No. Not in 6:7.'], ['Only on the sabbath day, at the altar', 'No. Not in 6:7.'], ['At the gates of the city, to the elders', 'No. The gates are where they write them (6:9).']]);
+H(16, 4, 'medium', 'To whom', 'To whom are they to teach these words diligently (6:7)?',
+  'Their children', 'Correct (6:7).',
+  [['The nations round about', 'No. Not in 6:7.'], ['The priests', 'No. Not in 6:7.'], ['The stranger within the gates', 'No. Not in 6:7.']]);
+H(16, 5, 'medium', 'Where to write them', 'Where are they to write the words (6:9)?',
+  'On the posts of the house, and the gates', 'Correct (6:9).',
+  [['On tables of stone kept in the ark', 'No. Not in 6:9.'], ['On the altar of the LORD their God', 'No. Not in 6:9.'], ['On a scroll kept in the ark of God', 'No. Not in 6:9.']]);
+H(16, 6, 'medium', 'Quoted by Jesus', 'Which verse of Deuteronomy 6 does Jesus quote in Matthew 22:37?',
+  '6:5', 'Correct. “Thou shalt love the LORD thy God with all thine heart…”',
+  [['6:4', 'No. 6:4 is “The LORD our God is one LORD”.'], ['6:7', 'No. 6:7 is about teaching children.'], ['6:9', 'No. 6:9 is about writing on posts and gates.']]);
+// Matthew 22:34-40 (reading 17)
+H(17, 1, 'medium', 'Who asks', 'Who asks Jesus the question in 22:35, and why?',
+  'A lawyer among the Pharisees, tempting him', 'Correct (22:35).',
+  [['A Sadducee, who wanted to be taught', 'No. The Sadducees had just been put to silence (22:34).'], ['The disciples, who wanted to understand', 'No. Not in 22:35.'], ['A ruler, who wanted to inherit eternal life', 'No. Not in this reading.']]);
+H(17, 2, 'medium', 'What had just happened', 'What had just happened when the Pharisees gathered (22:34)?',
+  'Jesus had put the Sadducees to silence', 'Correct (22:34).',
+  [['Jesus had healed a man on the sabbath', 'No. Not in 22:34.'], ['The Pharisees had put Jesus to silence', 'No. It was the Sadducees who were silenced.'], ['Jesus had entered Jerusalem', 'No. Not in 22:34.']]);
+H(17, 3, 'medium', 'The first and great commandment', 'What does Jesus call “the first and great commandment” (22:37-38)?',
+  'To love the Lord thy God with all thy heart', 'Correct (22:37-38).',
+  [['To love thy neighbour as thyself, like unto it', 'No. That is “the second” (22:39).'], ['To remember the sabbath day, to keep it holy', 'No. Not in this reading.'], ['To hear, O Israel, that the LORD our God is one LORD', 'No. Jesus quotes the next verse (Deut 6:5).']]);
+H(17, 4, 'medium', 'The second', 'What is “the second” commandment, “like unto it” (22:39)?',
+  'Thou shalt love thy neighbour as thyself', 'Correct (22:39).',
+  [['Thou shalt not kill', 'No. Not named in this reading.'], ['Honour thy father and thy mother', 'No. Not named in this reading.'], ['Thou shalt have no other gods before me', 'No. Not named in this reading.']]);
+H(17, 5, 'hard', 'What hangs on them', 'What does Jesus say hangs on the two commandments (22:40)?',
+  'All the law and the prophets', 'Correct (22:40).',
+  [['The law, the prophets, and the psalms', 'No. That is Lk 24:44. Mt 22:40 names “the law and the prophets”.'], ['All the commandments of Moses', 'No. Not the wording of 22:40.'], ['The kingdom of heaven', 'No. Not in 22:40.']]);
+H(17, 6, 'medium', 'Where the quotation comes from', 'Which earlier reading does Jesus quote in 22:37?',
+  'Deuteronomy 6:1-9', 'Correct. Deut 6:5.',
+  [['Exodus 20:1-21', 'No. Not the source of 22:37.'], ['Psalm 1', 'No. Not the source of 22:37.'], ['Proverbs 1:1-7', 'No. Not the source of 22:37.']]);
+// Psalm 1 (reading 18)
+H(18, 1, 'hard', 'The three verbs', 'In what order do the verbs in 1:1 describe what the blessed man does not do?',
+  'Walketh, standeth, sitteth', 'Correct (1:1): walketh in the counsel, standeth in the way, sitteth in the seat.',
+  [['Sitteth, standeth, walketh', 'No. The order is reversed.'], ['Standeth, walketh, sitteth', 'No. 1:1 begins with “walketh”.'], ['Walketh, sitteth, standeth', 'No. “Standeth” comes before “sitteth”.']]);
+H(18, 2, 'medium', 'His delight', 'What is the blessed man’s delight (1:2)?',
+  'The law of the LORD, on which he meditates day and night', 'Correct (1:2).',
+  [['The word of the LORD, by which the heavens were made', 'No. That is Ps 33:6.'], ['The way of the righteous', 'No. The LORD “knoweth” that (1:6).'], ['The fear of the LORD', 'No. That is Prov 1:7.']]);
+H(18, 3, 'medium', 'The righteous man’s image', 'What is the blessed man like (1:3)?',
+  'A tree planted by the rivers of water', 'Correct (1:3).',
+  [['Chaff which the wind driveth away', 'No. That describes the ungodly (1:4).'], ['A horse', 'No. An horse is “a vain thing for safety” (Ps 33:17).'], ['A smoking furnace', 'No. Not in Psalm 1.']]);
+H(18, 4, 'medium', 'The ungodly’s image', 'What are the ungodly like (1:4)?',
+  'Chaff which the wind driveth away', 'Correct (1:4).',
+  [['A tree planted by the rivers of water', 'No. That is the blessed man (1:3).'], ['A burning lamp', 'No. Not in Psalm 1.'], ['The mule that has no understanding', 'No. That is Ps 32:9.']]);
+H(18, 5, 'hard', 'Where they shall not stand', 'Where does 1:5 say the ungodly shall not stand?',
+  'In the judgment, nor in the congregation of the righteous', 'Correct (1:5).',
+  [['In the house of the LORD, nor in the court of his house', 'No. Not in 1:5.'], ['In the land which the LORD giveth, nor in the day of trouble', 'No. Not in 1:5.'], ['On the mount of the LORD, nor in the place of his holiness', 'No. Not in 1:5.']]);
+H(18, 6, 'medium', 'How the psalm ends', 'How does Psalm 1 end (1:6)?',
+  'The LORD knows the righteous’ way; the ungodly’s way shall perish', 'Correct (1:6).',
+  [['“Be glad in the LORD, and rejoice, ye righteous: and shout for joy”', 'No. That is Ps 32:11.'], ['“Let thy mercy, O LORD, be upon us, according as we hope in thee”', 'No. That is Ps 33:22.'], ['“Blessed is he whose transgression is forgiven, whose sin is covered”', 'No. That is Ps 32:1.']]);
+// Proverbs 1:1-7 (reading 19)
+H(19, 1, 'medium', 'The author named', 'Who is named in 1:1 as the author of the proverbs?',
+  'Solomon the son of David, king of Israel', 'Correct (1:1).',
+  [['David the son of Jesse, king of Israel', 'No. David is named as Solomon’s father.'], ['Moses, the man of God, the lawgiver', 'No. Not in 1:1.'], ['Hezekiah the son of Ahaz, king of Judah', 'No. Not in this reading.']]);
+H(19, 2, 'medium', 'Who gets subtilty', 'To whom do the proverbs give subtilty (1:4)?',
+  'The simple', 'Correct (1:4).',
+  [['The wise man', 'No. In 1:5 the wise man “will hear, and will increase learning”.'], ['The king', 'No. Not in 1:4.'], ['The fools', 'No. In 1:7 fools “despise wisdom and instruction”.']]);
+H(19, 3, 'medium', 'What a wise man does', 'What will a wise man do (1:5)?',
+  'Hear, and increase learning', 'Correct (1:5).',
+  [['Despise wisdom and instruction', 'No. That is what fools do (1:7).'], ['Keep silence', 'No. Not in 1:5.'], ['Build an altar', 'No. Not in 1:5.']]);
+H(19, 4, 'hard', 'The beginning of what', 'Proverbs 1:7 says “The fear of the LORD is the beginning of…” what?',
+  'Knowledge', 'Correct (1:7).',
+  [['Wisdom', 'No. “Wisdom” is in the second half of the verse, as what fools despise.'], ['The law', 'No. Not the wording of 1:7.'], ['Understanding', 'No. Not the wording of 1:7.']]);
+H(19, 5, 'medium', 'What fools despise', 'What do fools despise (1:7)?',
+  'Wisdom and instruction', 'Correct (1:7).',
+  [['The law of the LORD', 'No. Not in 1:7.'], ['The poor', 'No. Not in 1:7.'], ['The sabbath', 'No. Not in 1:7.']]);
+H(19, 6, 'hard', 'An earlier “fear the LORD”', 'Which earlier reading has the words “That thou mightest fear the LORD thy God, to keep all his statutes”?',
+  'Deuteronomy 6:1-9', 'Correct (Deut 6:2).',
+  [['Exodus 20:1-21', 'No. Ex 20:20 speaks of God’s “fear”, but not with these words.'], ['Psalm 1', 'No. Not in Psalm 1.'], ['Psalm 33', 'No. Ps 33:8 says “Let all the earth fear the LORD”, which is different.']]);
+
+// 2 Samuel 7:1-17 (reading 20)
+H(20, 1, 'medium', 'The contrast David notices', 'What contrast does David point out to Nathan (7:2)?',
+  'He dwells in a house of cedar, but the ark of God dwells within curtains', 'Correct (7:2).',
+  [['The ark dwells in an house of cedar, but he dwells in a tent', 'No. The two are reversed.'], ['His throne is in Hebron, but the ark is in Shiloh', 'No. Not in 7:2.'], ['He has a house of stone, but the ark has none', 'No. 7:2 says “a house of cedar” and “curtains”.']]);
+H(20, 2, 'hard', 'Nathan’s two answers', 'What does Nathan say to David at first (7:3), and what happens that night (7:4-5)?',
+  'He says “Go, do all that is in thine heart”; that night the LORD asks, through him, “Shalt thou build me an house?”', 'Correct (7:3-5).',
+  [['He says “Do not build”; that night the LORD tells David to build', 'No. Nathan first says “Go, do all that is in thine heart” (7:3); the LORD’s word that night asks whether David will build (7:5).'], ['He says “Go, do all that is in thine heart”; that night the LORD tells David to build it at once', 'No. 7:5 is a question: “Shalt thou build me an house?”'], ['He says nothing; that night the LORD sends fire from heaven', 'No. Not in these verses.']]);
+H(20, 3, 'medium', 'Where the LORD has dwelt', 'Where does the LORD say he has dwelt since he brought Israel out of Egypt (7:6)?',
+  'In a tent and in a tabernacle', 'Correct (7:6).',
+  [['In a house of cedar', 'No. 7:7 has him asking why none builds “an house of cedar”.'], ['In the temple at Shiloh', 'No. Not in 7:6.'], ['On a holy hill of Zion', 'No. That is Ps 2:6.']]);
+H(20, 4, 'medium', 'Where he took David from', 'From where does the LORD say he took David (7:8)?',
+  'From the sheepcote, following the sheep', 'Correct (7:8).',
+  [['From the house of Saul, the king before him', 'No. 7:15 names Saul, but not as David’s origin.'], ['From the wilderness of Sinai, near the mount', 'No. Not in 7:8.'], ['From the city of Bethlehem in Judah', 'No. Not in these verses.']]);
+H(20, 5, 'hard', 'Which house', 'What does the LORD say he will make David (7:11)?',
+  'An house', 'Correct (7:11): “the LORD telleth thee that he will make thee an house.” David had wanted to build the LORD an house (7:5).',
+  [['A great nation', 'No. That is Gen 12:2.'], ['A temple of cedar', 'No. The LORD says he has not asked for a house of cedar (7:7).'], ['A shield', 'No. That is Gen 15:1.']]);
+H(20, 6, 'hard', 'Who builds', 'Who shall build the house for the LORD’s name (7:13)?',
+  'David’s seed, that proceeds from him', 'Correct (7:12-13).',
+  [['David himself, once he has rest', 'No. 7:5 asks “Shalt thou build me an house?”'], ['Nathan the prophet, at the LORD’s word', 'No. Not in these verses.'], ['The elders of Israel, with the people', 'No. Not in these verses.']]);
+H(20, 7, 'hard', 'From whom the mercy was taken', 'From whom does the LORD say he took his mercy (7:15)?',
+  'Saul', 'Correct (7:15).',
+  [['Eli', 'No. Not in these verses.'], ['Abner', 'No. Not in these verses.'], ['Nathan', 'No. He is the prophet who speaks.']]);
+H(20, 8, 'medium', 'Echo in the psalms', 'Which later reading has the words “Thou art my Son”, echoing 2 Samuel 7:14 (“I will be his father, and he shall be my son”)?',
+  'Psalm 2', 'Correct (Ps 2:7).',
+  [['Psalm 110', 'No. Ps 110 does not use these words.'], ['Psalm 72', 'No. Ps 72 does not use these words.'], ['Daniel 7:9-14', 'No. Dan 7:13 has “one like the Son of man”, not “Thou art my Son”.']]);
+// Psalm 2 (reading 21)
+H(21, 1, 'medium', 'Against whom', 'Against whom do the kings of the earth set themselves (2:2)?',
+  'The LORD and his anointed', 'Correct (2:2).',
+  [['The heathen and the people', 'No. They are the ones who rage (2:1).'], ['The house of David', 'No. Not in 2:2.'], ['Israel and their king', 'No. Not in 2:2.']]);
+H(21, 2, 'medium', 'The response from heaven', 'How does he that sitteth in the heavens respond (2:4)?',
+  'He laughs; he holds them in derision', 'Correct (2:4).',
+  [['He sends rain upon them from heaven', 'No. Not in Psalm 2.'], ['He answers them in mercy and in love', 'No. 2:5 says he speaks “in his wrath”.'], ['He is silent, and hides his face from them', 'No. 2:5 says he speaks to them.']]);
+H(21, 3, 'hard', 'What the LORD says to the king', 'What does the LORD say to the king in 2:7?',
+  '“Thou art my Son; this day have I begotten thee”', 'Correct (2:7).',
+  [['“Thou art a priest for ever after the order of Melchizedek”', 'No. That is Ps 110:4.'], ['“I will be his father, and he shall be my son”', 'No. That is 2 Sam 7:14, said of David’s seed.'], ['“Sit thou at my right hand”', 'No. That is Ps 110:1.']]);
+H(21, 4, 'medium', 'What the Son may ask', 'What does the LORD say he will give the Son if he asks (2:8)?',
+  'The heathen and the uttermost parts of the earth', 'Correct (2:8).',
+  [['The land from the river of Egypt to the river Euphrates', 'No. That is Gen 15:18.'], ['An house and a throne established for ever', 'No. That is 2 Sam 7:11-16.'], ['The gold of Sheba, and the presents of the isles', 'No. That is Ps 72:15.']]);
+H(21, 5, 'hard', 'The rod', 'With what is the Son to break them (2:9)?',
+  'A rod of iron', 'Correct (2:9).',
+  [['The rod of thy strength', 'No. That is Ps 110:2, sent out of Zion.'], ['A flaming sword', 'No. Not in Psalm 2.'], ['The breath of his mouth', 'No. That is Ps 33:6.']]);
+H(21, 6, 'medium', 'The warning', 'What warning does 2:10-12 give the kings and judges?',
+  'Be wise, serve the LORD with fear, and kiss the Son', 'Correct (2:10-12).',
+  [['Be fruitful, and multiply, and replenish the earth', 'No. Not in Psalm 2.'], ['Build an altar and call on the name of the LORD', 'No. Not in Psalm 2.'], ['Meditate on the law of the LORD day and night', 'No. That is Ps 1:2.']]);
+H(21, 7, 'medium', 'How it ends', 'How does Psalm 2 end (2:12)?',
+  '“Blessed are all they that put their trust in him”', 'Correct (2:12). Psalm 1 opens with “Blessed”, so “blessed” frames Psalms 1 and 2.',
+  [['“Be wise now therefore, O ye kings”', 'No. That is 2:10.'], ['“Serve the LORD with fear”', 'No. That is 2:11.'], ['“Yet have I set my king upon my holy hill of Zion”', 'No. That is 2:6.']]);
+// Psalm 110 (reading 22)
+H(22, 1, 'medium', 'The first words', 'What does the LORD say to “my Lord” in 110:1?',
+  '“Sit thou at my right hand, until I make thine enemies thy footstool”', 'Correct (110:1).',
+  [['“Ask of me, and I shall give thee the heathen for thine inheritance”', 'No. That is Ps 2:8.'], ['“Thou art my Son; this day have I begotten thee. Ask of me”', 'No. That is Ps 2:7.'], ['“Rule thou in the midst of thine enemies: thy people shall be willing”', 'No. That is 110:2, after the first words.']]);
+H(22, 2, 'medium', 'Out of where', 'Out of where does the LORD send the rod of thy strength (110:2)?',
+  'Zion', 'Correct (110:2).',
+  [['Sinai', 'No. Not in Psalm 110.'], ['Egypt', 'No. Not in Psalm 110.'], ['Bethel', 'No. Not in Psalm 110.']]);
+H(22, 3, 'medium', 'When the people are willing', 'What does 110:3 say the people shall be in the day of thy power?',
+  'Willing', 'Correct (110:3): “Thy people shall be willing in the day of thy power.”',
+  [['Afraid', 'No. Not in 110:3.'], ['Scattered', 'No. Not in 110:3.'], ['Silent', 'No. Not in 110:3.']]);
+H(22, 4, 'hard', 'What the LORD has sworn', 'What has the LORD sworn, and will not repent of (110:4)?',
+  '“Thou art a priest for ever after the order of Melchizedek”', 'Correct (110:4).',
+  [['“Thou art my Son; this day have I begotten thee”', 'No. That is Ps 2:7.'], ['“Thy throne shall be established for ever”', 'No. That is 2 Sam 7:16.'], ['“I will make of thee a great nation”', 'No. That is Gen 12:2.']]);
+H(22, 5, 'medium', 'Judging the heathen', 'What does 110:6 say he shall do among the heathen?',
+  'Judge', 'Correct (110:6): “He shall judge among the heathen.”',
+  [['Teach', 'No. Not in 110:6.'], ['Bless', 'No. Not in 110:6.'], ['Baptize', 'No. Not in Psalm 110.']]);
+H(22, 6, 'medium', 'How the psalm ends', 'How does Psalm 110 end (110:7)?',
+  'He drinks of the brook, and lifts up the head', 'Correct (110:7).',
+  [['He shall be a priest for ever after Melchizedek', 'No. That is 110:4.'], ['The enemies are made a footstool for his feet', 'No. That is 110:1.'], ['Blessed are all that put their trust in him', 'No. That is Ps 2:12.']]);
+H(22, 7, 'hard', 'A shared word with Psalm 2', 'Which word do Psalm 110:2 (“the rod of thy strength”) and Psalm 2:9 share?',
+  'Rod', 'Correct. Ps 2:9 “a rod of iron”; Ps 110:2 “the rod of thy strength”.',
+  [['Melchizedek', 'No. Only Ps 110:4 has “Melchizedek”.'], ['Footstool', 'No. Neither verse has “footstool”; it is in Ps 110:1.'], ['Priest', 'No. Neither verse has “priest”; it is in Ps 110:4.']]);
+// Daniel 7:9-14 (reading 23)
+H(23, 1, 'medium', 'The Ancient of days', 'How does Daniel describe the Ancient of days (7:9)?',
+  'Garment white as snow, hair like pure wool, throne like fire', 'Correct (7:9).',
+  [['Clothed in purple, with a golden girdle, and a crown', 'No. Not in 7:9.'], ['Seated on a rainbow, with a rod of iron in his hand', 'No. Not in 7:9.'], ['Standing on a mountain, with the sun behind him like a robe', 'No. Not in 7:9.']]);
+H(23, 2, 'medium', 'What was opened', 'What was opened when the judgment was set (7:10)?',
+  'The books', 'Correct (7:10).',
+  [['The seals', 'No. Not in 7:10.'], ['The gates', 'No. Not in 7:10.'], ['The heavens', 'No. Not in 7:10.']]);
+H(23, 3, 'hard', 'The beast and the rest', 'What happens to the beast (7:11), and what to the rest of the beasts (7:12)?',
+  'The beast is slain; the rest lose dominion but live for a season', 'Correct (7:11-12).',
+  [['All the beasts are slain and burned in the flame', 'No. 7:12 says the rest have their dominion taken away, but their lives are prolonged.'], ['The beast is slain; the rest are given an everlasting dominion', 'No. 7:12 says their dominion is taken away.'], ['The beast is given dominion; the rest are destroyed', 'No. The beast is slain (7:11).']]);
+H(23, 4, 'medium', 'He came with the clouds', 'With what does “one like the Son of man” come (7:13)?',
+  'The clouds of heaven', 'Correct (7:13).',
+  [['A fiery stream', 'No. The fiery stream issues from before the Ancient of days (7:10).'], ['Wheels as burning fire', 'No. Those are the throne’s wheels (7:9).'], ['Ten thousand times ten thousand', 'No. They stand before the Ancient of days (7:10).']]);
+H(23, 5, 'medium', 'Where he comes', 'To whom does the one like the Son of man come (7:13)?',
+  'The Ancient of days', 'Correct (7:13).',
+  [['The beast', 'No. The beast is slain (7:11).'], ['The kings of the earth', 'No. Not in 7:13.'], ['Daniel', 'No. Daniel is the one who sees.']]);
+H(23, 6, 'hard', 'What is given to him', 'What three things are given to him (7:14)?',
+  'Dominion, glory, and a kingdom', 'Correct (7:14).',
+  [['A name, an house, and a throne', 'No. That is closer to 2 Sam 7:9-13.'], ['A rod of iron, a throne, and a crown', 'No. Not in 7:14.'], ['The heathen, the uttermost parts of the earth, and a rod', 'No. That is Ps 2:8-9.']]);
+H(23, 7, 'hard', 'Link to Matthew 28:18', 'Which words of Matthew 28:18 echo “there was given him dominion” (Daniel 7:14)?',
+  '“All power is given unto me”', 'Correct. Both speak of authority given, in heaven and in earth, over all nations.',
+  [['“Go ye therefore, and teach all nations”', 'No. That is 28:19, the command that follows.'], ['“lo, I am with you alway”', 'No. That is 28:20.'], ['“they worshipped him”', 'No. That is 28:17.']]);
+// Psalm 72 (reading 24)
+H(24, 1, 'medium', 'What is asked for the king', 'What does 72:1 ask God to give the king?',
+  'His judgments and his righteousness', 'Correct (72:1).',
+  [['The heathen for an inheritance', 'No. That is Ps 2:8.'], ['A great name', 'No. That is 2 Sam 7:9.'], ['A rod of iron', 'No. That is Ps 2:9.']]);
+H(24, 2, 'hard', 'The oppressor', 'What does the king do to the oppressor (72:4)?',
+  'Breaks him in pieces', 'Correct (72:4).',
+  [['Dashes him in pieces like a potter’s vessel', 'No. That is said of the heathen in Ps 2:9.'], ['Makes him lick the dust', 'No. That is said of his enemies in 72:9.'], ['Strikes him through in the day of wrath', 'No. That is said of kings in Ps 110:5.']]);
+H(24, 3, 'medium', 'The rain', 'What is the king compared to in 72:6?',
+  'Rain upon the mown grass, and showers', 'Correct (72:6).',
+  [['A tree planted by the rivers of water', 'No. That is the blessed man in Ps 1:3.'], ['Chaff which the wind driveth away', 'No. That is the ungodly in Ps 1:4.'], ['A shepherd with a rod and staff', 'No. Not in Psalm 72.']]);
+H(24, 4, 'hard', 'How far', 'How far does 72:8 say his dominion reaches?',
+  'From sea to sea, and from the river unto the ends of the earth', 'Correct (72:8).',
+  [['From the river of Egypt unto the great river Euphrates', 'No. That is the boundary of Gen 15:18.'], ['From Dan to Beersheba', 'No. Not in Psalm 72.'], ['From Sinai to Zion', 'No. Not in Psalm 72.']]);
+H(24, 5, 'medium', 'Who brings presents', 'Who brings presents and gifts to him (72:10)?',
+  'The kings of Tarshish, Sheba and Seba', 'Correct (72:10).',
+  [['The kings of Egypt and Assyria, and Edom', 'No. Not in 72:10.'], ['The elders of Israel, with their gifts', 'No. Not in 72:10.'], ['The wise men of the east, with gold', 'No. Not in Psalm 72.']]);
+H(24, 6, 'medium', 'What the nations do', 'What does 72:11 say all nations shall do?',
+  'Serve him', 'Correct (72:11): “all kings shall fall down before him: all nations shall serve him.”',
+  [['Call him blessed', 'No. That is 72:17.'], ['Bring him presents', 'No. That is 72:10.'], ['Rage against him', 'No. That is Ps 2:1, the heathen against the LORD.']]);
+H(24, 7, 'hard', 'Echo of the promise to Abram', 'Which earlier reading’s promise does 72:17 (“men shall be blessed in him: all nations shall call him blessed”) echo?',
+  'Genesis 12:1-9', 'Correct (Gen 12:3).',
+  [['Genesis 3', 'No. Genesis 3 has no blessing for all families.'], ['Exodus 19', 'No. Ex 19 speaks of Israel as a peculiar treasure.'], ['Genesis 1:14-23', 'No. Its blessing is on the sea creatures and fowl (1:22).']]);
+
+// Isaiah 52:13-53:12 (reading 25)
+H(25, 1, 'medium', 'The servant exalted', 'How does 52:13 say the servant shall be?',
+  'Exalted and extolled, and very high', 'Correct (52:13).',
+  [['Despised and rejected of men', 'No. That is 53:3.'], ['Numbered with the transgressors', 'No. That is 53:12.'], ['A man of war', 'No. Not in these verses.']]);
+H(25, 2, 'hard', 'The kings and the nations', 'What does 52:15 say he shall do to many nations?',
+  'Sprinkle them; kings shut their mouths', 'Correct (52:15).',
+  [['Break them with a rod of iron, and dash them', 'No. That is said of the heathen in Ps 2:9.'], ['Judge among them, and wound the heads', 'No. That is Ps 110:6.'], ['Make them lick the dust, and bow before him', 'No. That is said of enemies in Ps 72:9.']]);
+H(25, 3, 'hard', 'How he grew up', 'What does 53:2 say he grew up like?',
+  'A tender plant, and a root out of a dry ground', 'Correct (53:2).',
+  [['A tree planted by the rivers of water', 'No. That is the blessed man in Ps 1:3.'], ['A lamb to the slaughter', 'No. That is 53:7.'], ['A cedar of Lebanon', 'No. Not in these verses.']]);
+H(25, 4, 'hard', 'What we esteemed him', 'What did “we” esteem him in 53:4?',
+  'Stricken, smitten of God, and afflicted', 'Correct (53:4). The next verse gives the other view: “he was wounded for our transgressions”.',
+  [['Wounded for his own transgressions', 'No. 53:5 says “our transgressions”.'], ['Numbered with the strong', 'No. In 53:12 it is the LORD who divides him a portion.'], ['Exalted and extolled', 'No. That is 52:13.']]);
+H(25, 5, 'medium', 'Wounded for what', 'For what does 53:5 say he was wounded and bruised?',
+  'Our transgressions and our iniquities', 'Correct (53:5).',
+  [['His own sins', 'No. 53:9 says there was no deceit in his mouth.'], ['The sins of the nations only', 'No. 53:5 says “our”.'], ['The idols of the land', 'No. Not in these verses.']]);
+H(25, 6, 'hard', 'What is laid on him', 'What does 53:6 say the LORD has laid on him?',
+  'The iniquity of us all', 'Correct (53:6).',
+  [['The curse of the law', 'No. That is the wording of Gal 3:13.'], ['The sin of many', 'No. 53:12 says “he bare the sin of many”; 53:6 says the LORD laid on him “the iniquity of us all”.'], ['The chastisement of the nations', 'No. Not in 53:6.']]);
+H(25, 7, 'medium', 'The lamb and the sheep', 'To what is he compared when he was oppressed and afflicted (53:7)?',
+  'A lamb to the slaughter', 'Correct (53:7).',
+  [['A worm, and a reproach of men', 'No. That is Ps 22:6.'], ['A ravening and a roaring lion', 'No. That is Ps 22:13.'], ['A tender plant in dry ground', 'No. That is 53:2.']]);
+H(25, 8, 'hard', 'His grave', 'With whom does 53:9 say he made his grave?',
+  'With the wicked', 'Correct (53:9).',
+  [['With the great', 'No. In 53:12 the LORD divides him a portion with the great.'], ['With the righteous', 'No. Not in 53:9.'], ['With his fathers', 'No. Not in 53:9.']]);
+// Jeremiah 31:31-34 (reading 26)
+H(26, 1, 'medium', 'With whom', 'With whom does the LORD say he will make a new covenant (31:31)?',
+  'Israel and Judah', 'Correct (31:31).',
+  [['The house of Levi', 'No. Not in 31:31.'], ['David alone', 'No. Not in 31:31.'], ['All nations', 'No. 31:31 names Israel and Judah.']]);
+H(26, 2, 'hard', 'Not according to which covenant', 'The new covenant is “not according to” which earlier covenant (31:32)?',
+  'The covenant made when they came out of Egypt', 'Correct (31:32).',
+  [['The covenant made with Abram, with the smoking furnace', 'No. 31:32 names the covenant made when he brought them out of Egypt.'], ['The covenant made with David and his seed', 'No. Not named in 31:32.'], ['The covenant of the sabbath day, kept every week', 'No. Not named in 31:32.']]);
+H(26, 3, 'hard', 'What the LORD says he was', 'What does the LORD say he was to them, though they broke the covenant (31:32)?',
+  'An husband', 'Correct (31:32).',
+  [['A shield', 'No. That is Gen 15:1, said to Abram.'], ['A father', 'No. That is 2 Sam 7:14, said of David’s seed.'], ['A shepherd', 'No. Not in these verses.']]);
+H(26, 4, 'medium', 'Where the law is put', 'Where does the LORD say he will put his law (31:33)?',
+  'In their inward parts, written in their hearts', 'Correct (31:33).',
+  [['On tables of stone', 'No. Not in 31:33.'], ['On the posts of the house and on the gates', 'No. That is Deut 6:9, the earlier way of keeping the words.'], ['Between their eyes as frontlets', 'No. That is Deut 6:8.']]);
+H(26, 5, 'hard', 'No more teaching', 'What will they no longer do (31:34)?',
+  'Teach every man his neighbour', 'Correct (31:34): “for they shall all know me, from the least of them unto the greatest.”',
+  [['Keep the sabbath, and the feasts', 'No. Not in 31:34.'], ['Go up to Jerusalem each year', 'No. Not in 31:34.'], ['Sing the songs of Zion together', 'No. Not in 31:34.']]);
+H(26, 6, 'medium', 'What the LORD promises about sin', 'What does the LORD promise about their sin (31:34)?',
+  'He will forgive their iniquity and remember their sin no more', 'Correct (31:34).',
+  [['He will visit it on the children to the third and fourth generation', 'No. That is Ex 20:5.'], ['He will chasten them with the rod of men', 'No. That is said of David’s seed in 2 Sam 7:14.'], ['He will keep it for the day of wrath', 'No. Not in 31:34.']]);
+H(26, 7, 'medium', 'Taken up at the supper', 'Which words in Luke 22:20 take up Jeremiah 31:31?',
+  '“This cup is the new testament in my blood”', 'Correct. KJV “testament” renders the word often translated “covenant”.',
+  [['“this do in remembrance of me”', 'No. That is Lk 22:19, about the bread.'], ['“I will not drink of the fruit of the vine”', 'No. That is Lk 22:18.'], ['“This is my body which is given for you”', 'No. That is Lk 22:19.']]);
+// Luke 22:14-20 (reading 27)
+H(27, 1, 'medium', 'Who sat with him', 'Who sat down with Jesus when the hour was come (22:14)?',
+  'The twelve apostles', 'Correct (22:14).',
+  [['The eleven disciples', 'No. The eleven are in Mt 28:16, after Judas’s death.'], ['The seventy', 'No. Not in this reading.'], ['Peter, James and John', 'No. Not named in these verses.']]);
+H(27, 2, 'medium', 'What he has desired', 'What does Jesus say he has desired (22:15)?',
+  'To eat this passover before he suffers', 'Correct (22:15).',
+  [['To go up to Jerusalem with the twelve', 'No. Not in 22:15.'], ['To be baptized before he suffers', 'No. Not in 22:15.'], ['To drink of the new wine in Galilee', 'No. Not in 22:15.']]);
+H(27, 3, 'hard', 'Until the kingdom', 'Until when does Jesus say he will not drink of the fruit of the vine (22:18)?',
+  'Until the kingdom of God shall come', 'Correct (22:18).',
+  [['Until the third day', 'No. Not in 22:18.'], ['Until the Spirit comes', 'No. Not in 22:18.'], ['Until he returns to Galilee', 'No. Not in 22:18.']]);
+H(27, 4, 'hard', 'The bread', 'What does Jesus say as he gives the bread (22:19)?',
+  '“This is my body which is given for you: this do in remembrance of me”', 'Correct (22:19).',
+  [['“This cup is the new testament in my blood, which is shed for you”', 'No. That is 22:20, said over the cup.'], ['“I will not drink of the fruit of the vine”', 'No. That is 22:18.'], ['“With desire I have desired to eat this passover with you”', 'No. That is 22:15.']]);
+H(27, 5, 'hard', 'The cup', 'What does Jesus call the cup after supper (22:20)?',
+  'The new testament in my blood, which is shed for you', 'Correct (22:20).',
+  [['My body which is given for you', 'No. That is said of the bread (22:19).'], ['The blood of the passover lamb', 'No. Not in 22:20.'], ['The fruit of the vine of the kingdom of God', 'No. That is 22:18.']]);
+H(27, 6, 'hard', 'How many cups', 'How many times is a cup mentioned in 22:14-20?',
+  'Twice', 'Correct (22:17, 22:20).',
+  [['Once', 'No. It occurs at 22:17 and at 22:20.'], ['Three times', 'No. Two.'], ['Not at all', 'No. “He took the cup” (22:17).']]);
+H(27, 7, 'medium', 'The prophecy behind it', 'Which earlier reading promised the “new covenant” that Luke 22:20 names?',
+  'Jeremiah 31:31-34', 'Correct (Jer 31:31).',
+  [['Isaiah 52:13-53:12', 'No. Isaiah 53 has no “new covenant”.'], ['Daniel 7:9-14', 'No. Dan 7 has no “new covenant”.'], ['Psalm 110', 'No. Ps 110 has no “new covenant”.']]);
+// Psalm 22 (reading 28)
+H(28, 1, 'medium', 'The first words', 'How does Psalm 22 begin?',
+  '“My God, my God, why hast thou forsaken me?”', 'Correct (22:1).',
+  [['“Why do the heathen rage?”', 'No. That is Ps 2:1.'], ['“Blessed is the man that walketh not in the counsel of the ungodly”', 'No. That is Ps 1:1.'], ['“Rejoice in the LORD, O ye righteous”', 'No. That is Ps 33:1.']]);
+H(28, 2, 'hard', 'How he describes himself', 'How does the speaker describe himself in 22:6?',
+  'A worm, and no man; a reproach of men', 'Correct (22:6).',
+  [['A tender plant, and a root out of a dry ground', 'No. That is Isa 53:2.'], ['A lamb to the slaughter, opening not his mouth', 'No. That is Isa 53:7.'], ['A tree planted by the rivers of water', 'No. That is Ps 1:3.']]);
+H(28, 3, 'hard', 'What the onlookers say', 'What do those who see him say, shaking the head (22:7-8)?',
+  '“He trusted on the LORD that he would deliver him: let him deliver him”', 'Correct (22:8).',
+  [['“Let us break their bands asunder, and cast away their cords from us”', 'No. That is said by the kings in Ps 2:3.'], ['“Come now therefore, and let us slay him, and cast him into some pit”', 'No. That is Gen 37:20, said by Joseph’s brothers.'], ['“Be ye not as the horse, or as the mule, which have no understanding”', 'No. That is Ps 32:9.']]);
+H(28, 4, 'medium', 'His garments', 'What do they do with his garments (22:18)?',
+  'Part them, and cast lots upon his vesture', 'Correct (22:18).',
+  [['Burn them in the fire of the altar', 'No. Not in 22:18.'], ['Give them to the poor of the people', 'No. Not in 22:18.'], ['Wash them in the brook, and lay them by', 'No. Not in 22:18.']]);
+H(28, 5, 'hard', 'Who compasses him', 'Which creatures are said to compass him in 22:12-16?',
+  'Bulls of Bashan, dogs, and a lion', 'Correct (22:12-16).',
+  [['Wolves and serpents of the field', 'No. Not in these verses.'], ['The horse and the mule, held with a bridle', 'No. They are in Ps 32:9, as having no understanding.'], ['Eagles and bears from the hills', 'No. Not in these verses.']]);
+H(28, 6, 'hard', 'The first verse of praise', 'Which verse first speaks of praising the LORD in the congregation (“I will declare thy name unto my brethren”)?',
+  '22:22', 'Correct (22:22). Verses 1-21 are cries and pleas; verse 22 begins the praise.',
+  [['22:3', 'No. 22:3 says “thou art holy”, still within the complaint.'], ['22:12', 'No. 22:12 describes the bulls.'], ['22:16', 'No. 22:16 says “they pierced my hands and my feet”.']]);
+H(28, 7, 'hard', 'Who will turn to the LORD', 'Who does 22:27 say shall remember and turn unto the LORD?',
+  'The ends of the world, and the kindreds of the nations', 'Correct (22:27).',
+  [['All ye the seed of Jacob, and the seed of Israel', 'No. They are called to glorify him in 22:23.'], ['The meek, who seek the LORD and are satisfied', 'No. They shall eat and be satisfied (22:26).'], ['They that go down to the dust, and the fat upon earth', 'No. They shall bow before him (22:29).']]);
+H(28, 8, 'medium', 'The cry on the cross', 'Which verse of Psalm 22 does Matthew 27:46 give as Jesus’ cry on the cross?',
+  '22:1', 'Correct. “My God, my God, why hast thou forsaken me?”',
+  [['22:16', 'No. 22:16 is “they pierced my hands and my feet”.'], ['22:18', 'No. 22:18 is “they part my garments among them”.'], ['22:27', 'No. 22:27 is “All the ends of the world shall remember”.']]);
+
+// Job 19:1-27 (reading 29)
+H(29, 1, 'medium', 'Who speaks', 'Who speaks in Job 19, and to whom?',
+  'Job, answering his friends', 'Correct (19:1-2, 19:21): “Then Job answered and said”; “O ye my friends”.',
+  [['God, answering Job', 'No. Job speaks; he complains that God does not answer (19:7).'], ['Job’s friends, answering Job', 'No. 19:1 says “Then Job answered”.'], ['Job, speaking to his wife', 'No. His wife is named in 19:17 as one who finds his breath strange.']]);
+H(29, 2, 'medium', 'The net', 'With what does Job say God has compassed him (19:6)?',
+  'His net', 'Correct (19:6).',
+  [['A rod of iron', 'No. That is in Ps 2:9, about the heathen.'], ['A flaming sword', 'No. That is Gen 3:24.'], ['A wall', 'No. Not in 19:6. 19:8 says he “hath fenced up my way”.']]);
+H(29, 3, 'hard', 'Who despises him', 'Who does Job say despise him and speak against him (19:18)?',
+  'Young children', 'Correct (19:18).',
+  [['His servant', 'No. In 19:16 the servant “gave me no answer”.'], ['His wife', 'No. In 19:17 his breath is “strange to my wife”.'], ['His brethren', 'No. In 19:13 God has put his brethren “far from me”.']]);
+H(29, 4, 'medium', 'The skin of his teeth', 'How does Job say he has escaped (19:20)?',
+  'With the skin of his teeth', 'Correct (19:20).',
+  [['With his flocks and his servants', 'No. Not in 19:20.'], ['By the net of God', 'No. In 19:6 God has compassed him with his net.'], ['By the counsel of his friends', 'No. Not in 19:20.']]);
+H(29, 5, 'hard', 'What he wishes for his words', 'What does Job wish for his words (19:23-24)?',
+  'That they be graven with an iron pen in the rock', 'Correct (19:23-24).',
+  [['That they be sung before the LORD in the congregation', 'No. Not in 19:23-24.'], ['That they be written on the posts and the gates', 'No. That is Deut 6:9, about God’s words.'], ['That they be spoken before the king and his judges', 'No. Not in 19:23-24.']]);
+H(29, 6, 'medium', 'What he knows', 'What does Job say he knows (19:25)?',
+  'That his redeemer liveth, and shall stand upon the earth', 'Correct (19:25).',
+  [['That the LORD our God is one LORD, to be loved with all the heart', 'No. That is Deut 6:4.'], ['That the LORD hath sworn and will not repent of his word', 'No. That is Ps 110:4.'], ['That the LORD will not hold him guiltless in the day of wrath', 'No. Not in 19:25.']]);
+H(29, 7, 'hard', 'What he will see', 'What does Job say he shall do “in my flesh” (19:26-27)?',
+  'See God for himself, and not another', 'Correct (19:26-27).',
+  [['Judge among the heathen in the earth', 'No. That is Ps 110:6.'], ['Be numbered with the transgressors', 'No. That is Isa 53:12.'], ['Be raised up on the third day from the dust', 'No. Not in these verses.']]);
+// Luke 2:1-20 (reading 30)
+H(30, 1, 'medium', 'The decree', 'Who issued the decree that all the world should be taxed (2:1)?',
+  'Caesar Augustus', 'Correct (2:1).',
+  [['Cyrenius', 'No. Cyrenius is named in 2:2 as governor of Syria.'], ['Herod', 'No. Not in this reading.'], ['Pontius Pilate', 'No. Not in this reading.']]);
+H(30, 2, 'medium', 'Why Bethlehem', 'Why did Joseph go up to Bethlehem (2:4-5)?',
+  'He was of the house of David, to be taxed', 'Correct (2:4-5).',
+  [['To flee from Herod and his soldiers', 'No. Not in this reading.'], ['Because Mary’s family lived in Bethlehem', 'No. Not in 2:4.'], ['To worship at the temple at the feast', 'No. Not in 2:4.']]);
+H(30, 3, 'medium', 'The manger', 'Why was the child laid in a manger (2:7)?',
+  'Because there was no room for them in the inn', 'Correct (2:7).',
+  [['Because the shepherds brought him there', 'No. The shepherds come later (2:16).'], ['Because the angel told Mary to', 'No. Not in 2:7.'], ['Because Joseph was a carpenter', 'No. Not in 2:7.']]);
+H(30, 4, 'hard', 'Who first hears', 'Who first receives the announcement of his birth (2:8-9)?',
+  'Shepherds keeping watch by night', 'Correct (2:8-9).',
+  [['Joseph, in a dream, as he slept', 'No. That is Mt 1:20.'], ['The kings of the east, by a star', 'No. Not in this reading.'], ['Mary and Joseph, in the inn at night', 'No. Not in 2:8-9.']]);
+H(30, 5, 'hard', 'To whom the tidings are', 'To whom does the angel say the good tidings shall be (2:10)?',
+  'All people', 'Correct (2:10). Compare “all nations” in Lk 24:47.',
+  [['The house of David only', 'No. 2:10 says “all people”.'], ['The shepherds only', 'No. 2:10 says “all people”.'], ['The city of Bethlehem', 'No. 2:10 says “all people”.']]);
+H(30, 6, 'hard', 'Three titles', 'What three titles does the angel give the child (2:11)?',
+  'A Saviour, which is Christ the Lord', 'Correct (2:11).',
+  [['Emmanuel, Jesus, and King', 'No. Not the wording of 2:11. “Emmanuel” and “JESUS” are in Mt 1:21, 23.'], ['The Son of the Highest, the Prince of Peace, and the Lamb', 'No. Not in Luke 2:11.'], ['A shepherd, a king, and a priest', 'No. Not in Luke 2:11.']]);
+H(30, 7, 'medium', 'The song', 'What does the multitude of the heavenly host say (2:14)?',
+  '“Glory to God in the highest, and on earth peace”', 'Correct (2:14).',
+  [['“Let all the earth fear the LORD, and stand in awe of him”', 'No. That is Ps 33:8.'], ['“Hosanna to the Son of David: blessed is he that cometh”', 'No. Not in this reading.'], ['“Fear not: for, behold, I bring you good tidings”', 'No. That is the angel’s first word (2:10).']]);
+H(30, 8, 'hard', 'What Mary does', 'What does Mary do with these things (2:19)?',
+  'Keeps them, and ponders them in her heart', 'Correct (2:19).',
+  [['Tells them to all the shepherds', 'No. The shepherds are the ones who “made known abroad” (2:17).'], ['Wonders at the things told by the shepherds', 'No. That is “all they that heard it” (2:18).'], ['Sings praise to God', 'No. The shepherds return praising God (2:20).']]);
+// Matthew 1:18-25 (reading 31)
+H(31, 1, 'medium', 'How Mary was with child', 'How was Mary found to be with child (1:18)?',
+  'Of the Holy Ghost', 'Correct (1:18).',
+  [['Of the house of David', 'No. Not in 1:18.'], ['By Joseph, before they came together', 'No. 1:18 says “before they came together”.'], ['By a dream', 'No. The dream is Joseph’s (1:20).']]);
+H(31, 2, 'medium', 'What Joseph planned', 'What was Joseph, being a just man, minded to do (1:19)?',
+  'Put her away privily', 'Correct (1:19).',
+  [['Make her a public example', 'No. 1:19 says he was “not willing” to.'], ['Take her at once as his wife', 'No. That comes after the dream (1:24).'], ['Flee into another country', 'No. Not in this reading.']]);
+H(31, 3, 'medium', 'How the angel addresses him', 'How does the angel address Joseph in the dream (1:20)?',
+  '“Joseph, thou son of David”', 'Correct (1:20).',
+  [['“Joseph, son of Jacob”', 'No. Not the wording of 1:20.'], ['“Hail, thou that art highly favoured”', 'No. Not in this reading.'], ['“Fear not, Zacharias”', 'No. Not in this reading.']]);
+H(31, 4, 'hard', 'Why “Jesus”', 'What reason does the angel give for the name Jesus (1:21)?',
+  'For he shall save his people from their sins', 'Correct (1:21).',
+  [['For he shall be great, and called the Son of the Highest', 'No. Not the wording of this reading.'], ['For he shall sit on the throne of David', 'No. Not the wording of this reading.'], ['For he is God with us', 'No. That is the interpretation of “Emmanuel” (1:23).']]);
+H(31, 5, 'medium', 'The prophecy quoted', 'What name does the prophecy quoted in 1:23 give the child?',
+  'Emmanuel, “God with us”', 'Correct (1:23).',
+  [['JESUS', 'No. That is the name Joseph is told to give (1:21).'], ['Christ', 'No. That is a title (1:18), not the name in the prophecy.'], ['Son of David', 'No. That is how the angel addresses Joseph (1:20).']]);
+H(31, 6, 'medium', 'Who names him', 'Who names the child JESUS (1:25)?',
+  'Joseph', 'Correct (1:25): “he called his name JESUS.”',
+  [['Mary', 'No. 1:25 says “he called”.'], ['The angel of the Lord', 'No. The angel told Joseph to (1:21).'], ['The shepherds', 'No. They appear in Lk 2:8, not here.']]);
+H(31, 7, 'hard', 'Answered at the end of Matthew', 'Which words of Matthew 28:20 answer “God with us” (1:23)?',
+  '“lo, I am with you alway”', 'Correct. The Gospel begins with “God with us” and ends with “I am with you alway”.',
+  [['“Teaching them to observe all things”', 'No. That is the first half of 28:20.'], ['“All power is given unto me”', 'No. That is 28:18.'], ['“baptizing them in the name of the Father”', 'No. That is 28:19.']]);
+
+// Mark 10:35-45 (reading 32)
+H(32, 1, 'medium', 'The request', 'What do James and John ask of Jesus (10:37)?',
+  'To sit on his right hand and his left in his glory', 'Correct (10:37).',
+  [['To be made rulers over the Gentiles in his kingdom', 'No. That is how the rulers of the Gentiles behave (10:42).'], ['To call down fire from heaven on their enemies', 'No. Not in these verses.'], ['To be called the chiefest of all the apostles', 'No. Not in these verses.']]);
+H(32, 2, 'hard', 'The two questions', 'What two things does Jesus ask James and John whether they can do (10:38)?',
+  'Drink of his cup, and be baptized with his baptism', 'Correct (10:38).',
+  [['Forsake all their nets, and follow him to Jerusalem', 'No. Not in 10:38.'], ['Keep the law and the prophets, and be circumcised', 'No. Not in 10:38.'], ['Wait for the promise of the Father, and be witnesses', 'No. That is Acts 1:4, 8.']]);
+H(32, 3, 'hard', 'Whose to give', 'What does Jesus say about the seats on his right hand and left (10:40)?',
+  'Not his to give; for them for whom they are prepared', 'Correct (10:40).',
+  [['They shall be given to the first who asks of him', 'No. 10:40 says “for whom it is prepared”.'], ['They shall be given to the twelve in their order', 'No. Not in 10:40.'], ['They shall be given to whoever is greatest among them', 'No. 10:43-44 turns greatness around, but the seats are for those for whom they are prepared.']]);
+H(32, 4, 'hard', 'Who is displeased', 'Who are displeased with James and John (10:41)?',
+  'The ten', 'Correct (10:41).',
+  [['The eleven', 'No. “The eleven” is the number in Mt 28:16 and Acts 1.'], ['The twelve', 'No. “The twelve” is the number in Lk 22:14.'], ['The Pharisees', 'No. Not in these verses.']]);
+H(32, 5, 'medium', 'The rulers of the Gentiles', 'What does Jesus say the rulers of the Gentiles do (10:42)?',
+  'Exercise lordship over them', 'Correct (10:42).',
+  [['Minister to them as servants', 'No. That is what is to be so among his disciples (10:43).'], ['Give their life a ransom for many', 'No. That is said of the Son of man (10:45).'], ['Wait for the kingdom of God', 'No. Not in 10:42.']]);
+H(32, 6, 'hard', 'Great and chiefest', 'Whoever will be great among them shall be what, and whoever will be chiefest shall be what (10:43-44)?',
+  'Your minister; servant of all', 'Correct (10:43-44).',
+  [['Servant of all; your minister', 'No. The two are reversed.'], ['Lord of all; servant of all', 'No. 10:43 says “your minister”.'], ['Your minister; the ruler of all', 'No. 10:44 says “servant of all”.']]);
+H(32, 7, 'medium', 'What the Son of man came to give', 'What does 10:45 say the Son of man came to give?',
+  'His life a ransom for many', 'Correct (10:45).',
+  [['His body for you', 'No. That is Lk 22:19.'], ['Peace on earth', 'No. That is Lk 2:14.'], ['The law and the prophets', 'No. Not in 10:45.']]);
+H(32, 8, 'hard', 'A shared word with Isaiah 53', 'Which word in Mark 10:45 is also in Isaiah 53:12 (“he bare the sin of many”)?',
+  '“many”', 'Correct. Mk 10:45 “a ransom for many”; Isa 53:12 “the sin of many”.',
+  [['“ransom”', 'No. “Ransom” is not in Isaiah 52:13-53:12.'], ['“minister”', 'No. Not in Isaiah 52:13-53:12.'], ['“chiefest”', 'No. Not in Isaiah 52:13-53:12.']]);
+// 1 Corinthians 15:1-11 (reading 33)
+H(33, 1, 'medium', 'On what condition', 'On what condition does 15:2 say they are saved?',
+  'If they keep in memory what he preached', 'Correct (15:2).',
+  [['If they keep the whole law of Moses', 'No. Not in 15:2.'], ['If they are circumcised in the flesh', 'No. Not in 15:2.'], ['If they have seen the risen Christ', 'No. Not in 15:2.']]);
+H(33, 2, 'medium', 'First of all', 'What does Paul say he delivered “first of all” (15:3)?',
+  'That Christ died for our sins', 'Correct (15:3).',
+  [['That Christ rose again the third day', 'No. That is 15:4, the next point.'], ['That Christ was seen of Cephas', 'No. That is 15:5.'], ['That Christ shall come again', 'No. Not in these verses.']]);
+H(33, 3, 'hard', 'How many times', 'How many times does “according to the scriptures” occur in 15:3-4?',
+  'Twice', 'Correct. After “died for our sins” (15:3) and after “rose again the third day” (15:4).',
+  [['Once', 'No. It occurs at 15:3 and 15:4.'], ['Three times', 'No. Twice.'], ['Four times', 'No. Twice.']]);
+H(33, 4, 'hard', 'The order of the witnesses', 'Which appearance comes right after “the twelve” (15:5-6)?',
+  'Above five hundred brethren', 'Correct (15:6).',
+  [['James, who saw him after that', 'No. James is in 15:7, after the five hundred.'], ['All the apostles, with James', 'No. That is 15:7.'], ['Paul, as one born out of due time', 'No. Paul is last (15:8).']]);
+H(33, 5, 'medium', 'The five hundred', 'What does 15:6 say of the five hundred brethren?',
+  'Most remain, but some are fallen asleep', 'Correct (15:6).',
+  [['All of them remain to this present', 'No. 15:6 says some are fallen asleep.'], ['All of them are fallen asleep since then', 'No. 15:6 says “the greater part remain”.'], ['All of them doubted when they saw him', 'No. Not in 15:6.']]);
+H(33, 6, 'hard', 'Why least of the apostles', 'Why does Paul say he is not meet to be called an apostle (15:9)?',
+  'Because he persecuted the church of God', 'Correct (15:9).',
+  [['Because he was born out of due time', 'No. That is how he describes his seeing the Lord in 15:8, not the reason in 15:9.'], ['Because he was not one of the twelve', 'No. Not the reason given.'], ['Because he had not seen the Lord', 'No. 15:8 says “he was seen of me also”.']]);
+H(33, 7, 'medium', 'Where he puts the credit', 'To what does Paul credit his labour (15:10)?',
+  'The grace of God', 'Correct (15:10).',
+  [['His own zeal', 'No. 15:10 says “yet not I”.'], ['The law of Moses', 'No. Not in 15:10.'], ['The twelve apostles', 'No. He says he laboured more than they all.']]);
+H(33, 8, 'medium', 'Link to Luke 24:46', 'Which words of 1 Corinthians 15:4 match “rise from the dead the third day” (Luke 24:46)?',
+  '“he rose again the third day”', 'Correct (15:4).',
+  [['“he was buried”', 'No. That is also in 15:4, but the match is “rose again the third day”.'], ['“he was seen of Cephas”', 'No. That is 15:5.'], ['“Christ died for our sins”', 'No. That is 15:3.']]);
+// Psalm 16 (reading 34)
+H(34, 1, 'medium', 'The first words', 'How does Psalm 16 begin?',
+  '“Preserve me, O God: for in thee do I put my trust”', 'Correct (16:1).',
+  [['“My God, my God, why hast thou forsaken me?”', 'No. That is Ps 22:1.'], ['“Rejoice in the LORD, O ye righteous”', 'No. That is Ps 33:1.'], ['“Why do the heathen rage?”', 'No. That is Ps 2:1.']]);
+H(34, 2, 'hard', 'The LORD as portion', 'What does the speaker call the LORD in 16:5?',
+  'The portion of his inheritance', 'Correct (16:5).',
+  [['His shield and his exceeding great reward', 'No. That is Gen 15:1.'], ['His hiding place from trouble', 'No. That is Ps 32:7.'], ['His help and his shield, in the LORD', 'No. That is Ps 33:20.']]);
+H(34, 3, 'medium', 'The flesh', 'What does 16:9 say the speaker’s flesh shall do?',
+  'Rest in hope', 'Correct (16:9).',
+  [['See corruption', 'No. 16:10 says the Holy One shall not see corruption.'], ['Be moved', 'No. 16:8 says “I shall not be moved”.'], ['Cleave to the skin', 'No. That is Job 19:20.']]);
+H(34, 4, 'hard', 'What the LORD will not do', 'What does 16:10 say the LORD will not do to the speaker’s soul?',
+  'Leave it in hell', 'Correct (16:10).',
+  [['Keep it alive in famine', 'No. That is Ps 33:19, a promise.'], ['Redeem it from deceit and violence', 'No. That is Ps 72:14.'], ['Require it of him', 'No. Not in Psalm 16.']]);
+H(34, 5, 'medium', 'The path', 'What will the LORD shew the speaker (16:11)?',
+  'The path of life', 'Correct (16:11).',
+  [['The land that I will shew thee', 'No. That is Gen 12:1, said to Abram.'], ['The way which thou shalt go', 'No. That is Ps 32:8, “I will instruct thee… in the way which thou shalt go”.'], ['The way of the righteous', 'No. In Ps 1:6 the LORD “knoweth” it.']]);
+H(34, 6, 'hard', 'At whose right hand', 'Where does 16:11 say there are pleasures for evermore?',
+  'At thy right hand', 'Correct (16:11). In thy presence is “fulness of joy”.',
+  [['In thy presence', 'No. In thy presence is “fulness of joy”.'], ['In the house of the LORD', 'No. Not in Psalm 16.'], ['In the midst of the congregation', 'No. That is Ps 22:22.']]);
+H(34, 7, 'hard', 'Quoted by Peter', 'Which verse of Psalm 16 does Peter quote in Acts 2:27 (“thou wilt not leave my soul in hell”)?',
+  '16:10', 'Correct. Acts 2:27 is outside the stored readings; check it against your Bible.',
+  [['16:1', 'No. 16:1 is “Preserve me, O God”.'], ['16:5', 'No. 16:5 is “The LORD is the portion of mine inheritance”.'], ['16:11', 'No. 16:11 is “Thou wilt shew me the path of life”.']]);
+// Acts 1:1-11 (reading 35)
+H(35, 1, 'medium', 'How long he was seen', 'For how long was he seen of the apostles after his passion (1:3)?',
+  'Forty days', 'Correct (1:3).',
+  [['Three days', 'No. “The third day” is the day of the rising.'], ['Seven weeks', 'No. Not in these verses.'], ['One day', 'No. 1:3 says forty days.']]);
+H(35, 2, 'hard', 'The command in 1:4', 'What does Jesus command the apostles in 1:4?',
+  'Not to depart from Jerusalem, but to wait', 'Correct (1:4).',
+  [['To go into Galilee, to a mountain appointed', 'No. That is Mt 28:16.'], ['To go and teach all nations, baptizing them', 'No. That is Mt 28:19.'], ['To return to their nets and their fishing', 'No. Not in this reading.']]);
+H(35, 3, 'hard', 'The baptism to come', 'With what does Jesus say they shall be baptized not many days hence (1:5)?',
+  'With the Holy Ghost', 'Correct (1:5).',
+  [['With water, as John did', 'No. That is what John did (1:5).'], ['With the baptism that I am baptized with', 'No. That is Mk 10:38.'], ['With fire', 'No. Not in these verses.']]);
+H(35, 4, 'hard', 'The kingdom question', 'How does Jesus answer the question about restoring the kingdom to Israel (1:7)?',
+  'It is not for them to know the times or the seasons', 'Correct (1:7).',
+  [['It is not his to give, but for them for whom it is prepared', 'No. That is Mk 10:40, about the seats.'], ['It will be restored within forty days, at Jerusalem', 'No. Not in 1:7.'], ['The kingdom is the LORD’s, and he governs the nations', 'No. That is Ps 22:28.']]);
+H(35, 5, 'hard', 'Order of the places', 'In what order does 1:8 name the places where they shall be witnesses?',
+  'Jerusalem, all Judaea, Samaria, the uttermost part of the earth', 'Correct (1:8).',
+  [['Samaria, Judaea, Jerusalem, the uttermost part of the earth', 'No. 1:8 begins with Jerusalem.'], ['Galilee, Samaria, Judaea, the uttermost part of the earth', 'No. Galilee is not in 1:8.'], ['Jerusalem, Samaria, all Judaea, the uttermost part of the earth', 'No. “All Judaea” comes before Samaria.']]);
+H(35, 6, 'medium', 'What they receive', 'What does 1:8 say they shall receive, and after what?',
+  'Power, after the Holy Ghost is come upon them', 'Correct (1:8).',
+  [['The kingdom, after the times and seasons are known', 'No. 1:7 says this is not for them to know.'], ['Forgiveness, after they are baptized with water', 'No. Not in 1:8.'], ['The promise, after they depart from Jerusalem', 'No. 1:4 says they should not depart.']]);
+H(35, 7, 'hard', 'Echo of Daniel', 'Which earlier reading has one coming “with the clouds of heaven”, as a cloud receives Jesus in Acts 1:9?',
+  'Daniel 7:9-14', 'Correct (Dan 7:13).',
+  [['Genesis 15', 'No. No clouds in Genesis 15.'], ['Psalm 110', 'No. No clouds in Psalm 110.'], ['Exodus 19', 'No. Ex 19 has a “thick cloud”, but not “with the clouds of heaven”.']]);
+H(35, 8, 'medium', 'What the two men say', 'What do the two men in white apparel say (1:11)?',
+  'This same Jesus shall so come in like manner', 'Correct (1:11).',
+  [['“He is not here: he is risen; come, see the place”', 'No. Not in this reading.'], ['“Go ye into all the world, and preach the gospel”', 'No. Not in this reading.'], ['“Wait for the promise of the Father in Jerusalem”', 'No. That is the command in 1:4.']]);
+
+// Acts 2:37-42 (reading 36)
+H(36, 1, 'medium', 'Their question', 'What do the hearers ask Peter and the rest of the apostles (2:37)?',
+  '“Men and brethren, what shall we do?”', 'Correct (2:37).',
+  [['“Lord, wilt thou at this time restore again the kingdom to Israel?”', 'No. That is Acts 1:6.'], ['“Who is the Lord?”', 'No. Not in this reading.'], ['“Which is the great commandment in the law?”', 'No. That is Mt 22:36.']]);
+H(36, 2, 'medium', 'What Peter tells them', 'What does Peter tell them to do (2:38)?',
+  'Repent, and be baptized for the remission of sins', 'Correct (2:38).',
+  [['Believe, and be circumcised, and keep the law', 'No. Circumcision is not in these verses.'], ['Go up to Jerusalem, and wait for the Spirit', 'No. That is Lk 24:49 and Acts 1:4.'], ['Bring an offering to the temple for their sins', 'No. Not in these verses.']]);
+H(36, 3, 'hard', 'In whose name', 'In whose name does Peter tell them to be baptized (2:38)?',
+  'The name of Jesus Christ', 'Correct (2:38).',
+  [['The name of the Father, and of the Son, and of the Holy Ghost', 'No. That is the wording of Mt 28:19.'], ['The name of the LORD God of Israel', 'No. Not in these verses.'], ['The name of John', 'No. Not in these verses.']]);
+H(36, 4, 'medium', 'The gift', 'What does Peter say they shall receive (2:38)?',
+  'The gift of the Holy Ghost', 'Correct (2:38).',
+  [['Power from on high', 'No. That is Lk 24:49.'], ['A house of cedar', 'No. Not in these verses.'], ['The kingdom restored to Israel', 'No. That is the question of Acts 1:6.']]);
+H(36, 5, 'hard', 'To whom the promise is', 'To whom does Peter say the promise is (2:39)?',
+  'To you, your children, and all that are afar off', 'Correct (2:39).',
+  [['To the twelve apostles and their children only', 'No. 2:39 says “you… your children… all that are afar off”.'], ['To Israel only, and all their tribes', 'No. 2:39 reaches “all that are afar off”.'], ['To the priests and the elders of the people', 'No. Not in 2:39.']]);
+H(36, 6, 'hard', 'How many were added', 'About how many souls were added the same day (2:41)?',
+  'About three thousand', 'Correct (2:41).',
+  [['About five hundred', 'No. That is the number of brethren in 1 Cor 15:6.'], ['About five thousand', 'No. 2:41 says three thousand.'], ['About twelve', 'No. Not in 2:41.']]);
+H(36, 7, 'hard', 'What they continued in', 'In what four things did they continue stedfastly (2:42)?',
+  'Doctrine, fellowship, breaking of bread, prayers', 'Correct (2:42).',
+  [['Baptism, sacrifice, circumcision, and the law', 'No. Not in 2:42.'], ['Praise, fasting, prophecy, tongues, and giving', 'No. Not in 2:42.'], ['Teaching, healing, preaching, and travelling', 'No. Not in 2:42.']]);
+// Ephesians 2:11-22 (reading 37)
+H(37, 1, 'hard', 'What the Gentiles were', 'What does 2:12 say the Gentiles were “at that time”?',
+  'Without Christ, aliens from the commonwealth of Israel', 'Correct (2:12).',
+  [['Under the law of Moses, and under the curse of it', 'No. Not in 2:12.'], ['Of the household of God, fellowcitizens with the saints', 'No. That is what they are now (2:19).'], ['The seed of Abraham, heirs of all the promises', 'No. Not in 2:12.']]);
+H(37, 2, 'medium', 'Made nigh by', 'By what are those who were far off made nigh (2:13)?',
+  'The blood of Christ', 'Correct (2:13).',
+  [['The law of commandments', 'No. In 2:15 he abolished it.'], ['Circumcision made by hands', 'No. 2:11 names this as what divides.'], ['The works of the law', 'No. Not in 2:13.']]);
+H(37, 3, 'medium', 'The wall', 'What has he broken down (2:14)?',
+  'The middle wall of partition', 'Correct (2:14).',
+  [['The veil of the temple, rent in two', 'No. Not in these verses.'], ['The gates of the city of David', 'No. Not in these verses.'], ['The wall of Jericho, before the trumpets', 'No. Not in these verses.']]);
+H(37, 4, 'hard', 'What he abolished', 'What does 2:15 say he abolished in his flesh?',
+  'The enmity, even the law of commandments', 'Correct (2:15).',
+  [['The covenants of promise made to Israel', 'No. 2:12 says the Gentiles were strangers from them; they are not abolished.'], ['The prophets, who foretold his coming', 'No. 2:20 says the household is built on “the apostles and prophets”.'], ['The cross, whereby he reconciles both', 'No. 2:16 says he reconciles “by the cross”.']]);
+H(37, 5, 'medium', 'To whom he preached peace', 'To whom did he preach peace (2:17)?',
+  'To them afar off, and to them nigh', 'Correct (2:17).',
+  [['To Israel only, who were nigh', 'No. 2:17 includes “you which were afar off”.'], ['To the Gentiles only, who were far off', 'No. 2:17 includes “them that were nigh”.'], ['To the apostles only, in Jerusalem', 'No. Not in 2:17.']]);
+H(37, 6, 'hard', 'Father, Son and Spirit', 'Through whom, and by what, do both have access to the Father (2:18)?',
+  'Through him, by one Spirit', 'Correct (2:18). The verse names the Father, the Son (“him”) and the Spirit.',
+  [['Through the law, by one baptism', 'No. Not in 2:18.'], ['Through the priests, by one sacrifice', 'No. Not in 2:18.'], ['Through Moses, by one covenant', 'No. Not in 2:18.']]);
+H(37, 7, 'medium', 'The chief corner stone', 'Who is the chief corner stone (2:20)?',
+  'Jesus Christ himself', 'Correct (2:20). The foundation is “the apostles and prophets”.',
+  [['Peter', 'No. Not in 2:20.'], ['Moses', 'No. Not in 2:20.'], ['The apostles and prophets', 'No. They are the foundation, not the chief corner stone.']]);
+H(37, 8, 'hard', 'What they become', 'What does 2:21-22 say they are being built together to be?',
+  'An holy temple, a habitation of God', 'Correct (2:21-22).',
+  [['A kingdom of priests, and an holy nation', 'No. That is Ex 19:6.'], ['A great nation, with a great name', 'No. That is Gen 12:2.'], ['An house of cedar for the ark of God', 'No. That is the house David dwelt in (2 Sam 7:2).']]);
+// Psalm 67 (reading 38)
+H(38, 1, 'medium', 'The opening prayer', 'What does Psalm 67:1 ask of God?',
+  'To be merciful, and to bless us', 'Correct (67:1).',
+  [['To deliver us from the sword', 'No. That is Ps 22:20.'], ['To give us the heathen for an inheritance', 'No. That is Ps 2:8.'], ['To judge us in the day of wrath', 'No. Not in 67:1.']]);
+H(38, 2, 'hard', 'Why the blessing', 'What purpose does 67:2 give for the blessing?',
+  'That his way may be known upon earth', 'Correct (67:2).',
+  [['That the earth may yield her increase', 'No. That is 67:6, the result.'], ['That his enemies may lick the dust', 'No. That is Ps 72:9.'], ['That all kings may fall down before him', 'No. That is Ps 72:11.']]);
+H(38, 3, 'hard', 'The refrain', 'How many times does “Let the people praise thee, O God; let all the people praise thee” occur in Psalm 67?',
+  'Twice, in 67:3 and 67:5', 'Correct (67:3, 67:5).',
+  [['Once', 'No. It occurs twice.'], ['Three times', 'No. Twice.'], ['Four times', 'No. Twice.']]);
+H(38, 4, 'medium', 'What God will do', 'What does 67:4 say God will do to the people and nations?',
+  'Judge the people righteously', 'Correct (67:4).',
+  [['Break them with a rod of iron', 'No. That is Ps 2:9.'], ['Fill the places with dead bodies', 'No. That is Ps 110:6.'], ['Bring them presents and gifts', 'No. In Ps 72:10 the kings bring presents.']]);
+H(38, 5, 'medium', 'How the psalm ends', 'How does Psalm 67 end (67:7)?',
+  '“God shall bless us; and all the ends of the earth shall fear him”', 'Correct (67:7).',
+  [['“Let the people praise thee, O God; let all the people praise thee”', 'No. That is the refrain (67:3, 5).'], ['“That thy way may be known upon earth, thy saving health”', 'No. That is 67:2.'], ['“Then shall the earth yield her increase; and God, even our own God”', 'No. That is 67:6.']]);
+H(38, 6, 'hard', 'Echo of the promise to Abram', 'Which earlier reading’s blessing for all families does Psalm 67:1-2 echo?',
+  'Genesis 12:1-9', 'Correct (Gen 12:2-3): “I will bless thee… in thee shall all families of the earth be blessed.”',
+  [['Exodus 19', 'No. Ex 19 speaks of a peculiar treasure and a kingdom of priests.'], ['Genesis 3', 'No. Genesis 3 has no blessing for all families.'], ['Psalm 1', 'No. Psalm 1 blesses the man who walks not with the ungodly.']]);
+// Revelation 21:1-8 (reading 39)
+H(39, 1, 'hard', 'No more sea', 'In Revelation 21:1 the first heaven and the first earth are passed away, and there is “no more” what?',
+  'Sea', 'Correct (21:1). In Gen 1:10 God called the gathering together of the waters “Seas”.',
+  [['Death', 'No. “No more death” is 21:4.'], ['Night', 'No. Not in these verses.'], ['Darkness', 'No. Not in these verses.']]);
+H(39, 2, 'medium', 'The holy city', 'How is the holy city prepared (21:2)?',
+  'As a bride adorned for her husband', 'Correct (21:2).',
+  [['As a tent for the wilderness', 'No. Not in 21:2.'], ['As a tree planted by the rivers of water', 'No. That is the blessed man in Ps 1:3.'], ['As an house of cedar', 'No. Not in 21:2.']]);
+H(39, 3, 'medium', 'The great voice', 'What does the great voice out of heaven say (21:3)?',
+  '“Behold, the tabernacle of God is with men, and he will dwell”', 'Correct (21:3).',
+  [['“Behold, I make all things new. And he said unto me, Write”', 'No. That is 21:5.'], ['“It is done. I am Alpha and Omega, the beginning and the end”', 'No. That is 21:6.'], ['“Write: for these words are true and faithful”', 'No. That is 21:5.']]);
+H(39, 4, 'hard', 'Who makes all things new', 'Who says “Behold, I make all things new” (21:5)?',
+  'He that sat upon the throne', 'Correct (21:5).',
+  [['A great voice out of heaven', 'No. The great voice speaks in 21:3.'], ['John', 'No. John writes what he is told.'], ['One of the angels', 'No. Not in these verses.']]);
+H(39, 5, 'medium', 'What shall be no more', 'Which four things does 21:4 say shall be no more?',
+  'Death, sorrow, crying, and pain', 'Correct (21:4).',
+  [['Sin, the curse, sorrow, and pain', 'No. 21:4 names death, sorrow, crying and pain.'], ['Death, the sea, darkness, and tears', 'No. The sea is in 21:1; tears are wiped away.'], ['War, famine, sickness, and death', 'No. Not the list of 21:4.']]);
+H(39, 6, 'hard', 'What he calls himself', 'What does he call himself in 21:6?',
+  'Alpha and Omega', 'Correct (21:6). “The beginning” echoes Gen 1:1 and Jn 1:1.',
+  [['The Ancient of days', 'No. That is Dan 7:9.'], ['The Word made flesh', 'No. That is Jn 1:1.'], ['The LORD thy God', 'No. That is Ex 20:2.']]);
+H(39, 7, 'hard', 'Son, as in 2 Samuel 7', 'Which earlier reading has the words “he shall be my son”, as in Revelation 21:7?',
+  '2 Samuel 7:1-17', 'Correct (2 Sam 7:14): “I will be his father, and he shall be my son.”',
+  [['Psalm 2', 'No. Ps 2:7 has “Thou art my Son”, not “he shall be my son”.'], ['Psalm 110', 'No. Ps 110 does not have these words.'], ['Genesis 15', 'No. Genesis 15 does not have these words.']]);
+H(39, 8, 'medium', 'The second death', 'What does 21:8 call the lake which burneth with fire and brimstone?',
+  'The second death', 'Correct (21:8).',
+  [['The first death', 'No. 21:8 says “the second death”.'], ['The outer darkness', 'No. Not in these verses.'], ['The day of wrath', 'No. Not in these verses.']]);
+// Psalm 98 (reading 40)
+H(40, 1, 'medium', 'The victory', 'What hath gotten the LORD the victory (98:1)?',
+  'His right hand and his holy arm', 'Correct (98:1).',
+  [['The rod of his strength', 'No. That is Ps 110:2.'], ['The breath of his mouth', 'No. That is Ps 33:6.'], ['A flaming sword', 'No. That is Gen 3:24.']]);
+H(40, 2, 'hard', 'Who has seen', 'Who does 98:3 say have seen the salvation of our God?',
+  'All the ends of the earth', 'Correct (98:3).',
+  [['The house of Israel only', 'No. 98:3 says he remembered his mercy toward the house of Israel; those who “have seen” are all the ends of the earth.'], ['The kings of the earth', 'No. Not in 98:3.'], ['The righteous and upright', 'No. Not in 98:3.']]);
+H(40, 3, 'hard', 'The instruments', 'Which instruments does Psalm 98 name (98:5-6)?',
+  'The harp, trumpets, and cornet', 'Correct (98:5-6).',
+  [['The psaltery and an instrument of ten strings', 'No. That is Ps 33:2.'], ['The flute and the pipe', 'No. Not in Psalm 98.'], ['The cymbals and the timbrel', 'No. Not in Psalm 98.']]);
+H(40, 4, 'hard', 'The floods', 'What are the floods told to do (98:8)?',
+  'Clap their hands', 'Correct (98:8).',
+  [['Roar', 'No. “Let the sea roar” is 98:7.'], ['Sing for joy', 'No. In Ps 67:4 the nations sing for joy.'], ['Bow before him', 'No. Not in 98:8.']]);
+H(40, 5, 'medium', 'Why they are joyful', 'Why are they to be joyful before the LORD (98:9)?',
+  'For he cometh to judge the earth', 'Correct (98:9).',
+  [['For he hath made the heavens', 'No. Not in 98:9.'], ['For he is our shield', 'No. That is Ps 33:20.'], ['For he brought them out of Egypt', 'No. That is Ex 20:2.']]);
+H(40, 6, 'hard', 'An earlier call to the nations', 'Which earlier psalm says “O let the nations be glad and sing for joy”?',
+  'Psalm 67', 'Correct (Ps 67:4).',
+  [['Psalm 33', 'No. Ps 33 says “Let all the earth fear the LORD” (33:8).'], ['Psalm 72', 'No. Ps 72 says all nations shall serve him (72:11).'], ['Psalm 22', 'No. Ps 22 says the nations shall worship (22:27).']]);
+
 // ---- sections ----
 const D = () => DAYS[P.day-1];
 function passageHTML(d){ d = d || D(); if(d.paras) return d.paras.map(pp => '<p>' + pp.map(v => `<sup>${v[0]}</sup>${v[1]} `).join('') + '</p>').join(''); return d.B.map((s,i) => { const e = (d.B[i+1] || d.V.length+1) - 1; let h = '<p>'; for(let n = s; n <= e; n++) h += `<sup>${n}</sup>${d.V[n-1]} `; return h + '</p>'; }).join(''); }
@@ -199,7 +1177,7 @@ const HELP_SECS = [['text','Text & edges'],['peak','Peak'],['network','Network']
 
 function peakHTML(){
   const d = D(), T = TYPES[d.type];
-  return `<h3>How to find the peak (${T.n.toLowerCase()})</h3><p>${T.peak}</p><p class="meta">The Test asks where the peak is.</p>${d.helps.peak}`;
+  return `<h3>How to find the peak (${T.n.toLowerCase()})</h3><p>${T.peak}</p><p class="meta">The peak is a note, not a test question: peaks are debated, so it is not scored.</p>${d.helps.peak}`;
 }
 function textHTML(){
   const d = D(), T = TYPES[d.type], edges = d.helps.text;
@@ -208,19 +1186,36 @@ function textHTML(){
 function networkHTML(){
   const d = D(), here = OUTLINE.findIndex(o => o.id === d.at);
   const outline = OUTLINE.map((o,i) => `<li${i===here?' style="font-weight:600"':''}>ch. ${o.r}: ${o.t}${i===here?' &larr; you are here':''}</li>`).join('');
-  const ppl = PEOPLE.filter(p => p.day <= P.day).map(p => `<tr><td><strong>${p.n}</strong>${p.day===P.day?' <span class="meta">new today</span>':''}</td><td>${p.w}${p.link?'<br><span class="meta">'+p.link+'</span>':''}</td></tr>`).join('');
-  return `<h3>Book outline: Genesis 37-50</h3><ol style="padding-left:20px">${outline}</ol><p class="meta">The outline is a draft; check it.</p><h3>People so far</h3><table>${ppl}</table><p class="meta">The list grows each reading. The Test asks how the people and passages connect.</p>`;
+  const ppl = PEOPLE.filter(p => p.day <= P.day).map(p => `<tr><td><strong>${p.n}</strong>${p.day===P.day?' <span class="meta">new in this reading</span>':''}</td><td>${p.w}${p.link?'<br><span class="meta">'+p.link+'</span>':''}</td></tr>`).join('');
+  return `<h3>Book outline: Genesis 37-50</h3><ol style="padding-left:20px">${outline}</ol><p class="meta">The outline is a draft; check it.</p><h3>People so far</h3><table>${ppl}</table><p class="meta">The list grows each reading. The Test asks which person or phrase belongs to which reading.</p>`;
 }
 
 // ---- state, settings, persistence ----
 const KEY = 'dailyReading.min.v3', DAY_MS = 86400000, RANK = {easy:0, medium:1, hard:2};
-const DEF = {minLevel:'medium', cloze:true, scenes:true, keyword:true, reviewsPerDay:4, intervals:'1,3,7,21,60', previewDue:false};
-const P0 = () => ({view:'read', sec:'test', day:1, doneDays:[], qDay:0, qi:0, queue:null, qa:{}, cz:{}, rt:{}, kw:{}, cards:{}});
+const DEF = {minLevel:'medium', reviewsPerDay:4, intervals:'1,3,7,21,60', previewDue:false};
+const P0 = () => ({view:'read', sec:'test', day:1, doneDays:[], qDay:0, qi:0, queue:null, qa:{}, cz:{}, rt:{}, kw:{}, cards:{}, sess:null, log:[]});
 let S = {...DEF}, P = P0();
 try { const j = JSON.parse(localStorage.getItem(KEY) || 'null'); if(j && j.settings && j.progress){ S = {...DEF, ...j.settings}; P = {...P0(), ...j.progress}; } } catch(e){}
+if(P.queue && P.queue.some(x => !item(x.id))) P.queue = null;
 if(!['read','learn'].includes(P.view)) P.view = 'read';
 if(!P.sec || !['test','progress','settings',...HELP_SECS.map(x => x[0])].includes(P.sec)) P.sec = 'test';
-function persist(){ try { localStorage.setItem(KEY, JSON.stringify({version:2, settings:S, progress:P})); } catch(e){} }
+// ---- sessions: a session ends after 30 minutes without activity; time counts only gaps up to 5 min (reading) or 2 min (one question) ----
+const IDLE_MS = 30*60000;
+function sess(){
+  const now = Date.now(); let s = P.sess;
+  if(!s || now - s.last > IDLE_MS){
+    if(s && s.n) P.log = [...(P.log || []), {t0:s.t0, n:s.n, ms:s.ms, qms:s.qms, right:s.right, fin:s.fin}].slice(-30);
+    s = P.sess = {t0:now, last:now, ms:0, qms:0, n:0, right:0, fin:0};
+  }
+  return s;
+}
+function tick(){ const s = sess(), now = Date.now(); s.ms += Math.min(now - s.last, 300000); s.last = now; }
+const fmtMin = ms => { const m = Math.floor(ms/60000), r = Math.round((ms % 60000)/1000); return m + ':' + String(r).padStart(2, '0'); };
+function sessLine(){
+  const s = P.sess; if(!s || Date.now() - s.last > IDLE_MS || !s.n) return 'New session. It ends after 30 minutes without activity.';
+  return `This session: ${fmtMin(s.ms)} · ${s.n} question${s.n === 1 ? '' : 's'} · ${s.right} right the first time · about ${Math.round(s.qms/s.n/1000)} s per question · ${s.fin} reading${s.fin === 1 ? '' : 's'} finished`;
+}
+function persist(){ tick(); try { localStorage.setItem(KEY, JSON.stringify({version:2, settings:S, progress:P})); } catch(e){} }
 function setOpt(k,v){ S[k] = v; P.queue = null; persist(); }
 
 // ---- cards and scheduling ----
@@ -228,22 +1223,19 @@ const item = id => ITEMS.find(x => x.id === id);
 function ivals(){ const a = String(S.intervals).split(',').map(parseFloat).filter(x => x > 0); return a.length ? a : [1,3,7,21,60]; }
 function schedule(id, correct){ const iv = ivals(), c = P.cards[id]; const box = !c ? 1 : correct ? Math.min(c.box + 1, iv.length) : 1; P.cards[id] = {box, due: Date.now() + iv[box-1]*DAY_MS, ok: correct}; }
 const isDue = c => S.previewDue || c.due <= Date.now();
-const rtS = id => P.rt[id] || (P.rt[id] = {text:'', shown:false, grade:null});
-const kwS = id => P.kw[id] || (P.kw[id] = {text:'', shown:false});
-function answered(id){ const it = item(id); if(it.t==='mc') return P.qa[id] !== undefined; if(it.t==='cloze') return !!(P.cz[id] && P.cz[id].checked); if(it.t==='retell') return !!(P.rt[id] && P.rt[id].grade); return !!(P.kw[id] && P.kw[id].shown); }
-function wanted(it){ if(it.t==='kw') return S.keyword; if(it.t==='scene') return S.scenes; if(it.t==='retell') return true; if(it.t==='cloze' && !S.cloze) return false; return RANK[it.lvl] >= RANK[S.minLevel]; }
-const ORDER = {scene:0, mc:1, cloze:2, kw:3, retell:4};
+const answered = id => P.qa[id] !== undefined;
+const wanted = it => RANK[it.lvl] >= RANK[S.minLevel];
 function buildQ(){
   const d = P.day;
   const rev = Object.keys(P.cards).filter(id => item(id) && isDue(P.cards[id]) && (item(id).day !== d || S.previewDue)).sort((a,b) => P.cards[a].due - P.cards[b].due).slice(0, S.reviewsPerDay);
-  rev.forEach(id => { delete P.qa[id]; delete P.cz[id]; delete P.rt[id]; delete P.kw[id]; });
-  const fresh = ITEMS.filter(it => it.day === d && wanted(it) && !rev.includes(it.id) && (!P.cards[it.id] || answered(it.id))).sort((a,b) => (b.first?1:0) - (a.first?1:0) || ORDER[a.t] - ORDER[b.t]);
+  rev.forEach(id => { delete P.qa[id]; });
+  const fresh = ITEMS.filter(it => it.day === d && wanted(it) && !rev.includes(it.id) && (!P.cards[it.id] || answered(it.id))).sort((a,b) => (b.first?1:0) - (a.first?1:0) || (b.hand?1:0) - (a.hand?1:0));
   P.queue = [...rev.map(id => ({id, rv:1})), ...fresh.map(it => ({id:it.id}))]; P.qi = 0; P.qDay = d;
 }
 const ensureQ = () => { if(!P.queue || P.qDay !== P.day) buildQ(); };
 const cur = () => { const e = P.queue[P.qi]; return {e, it:item(e.id)}; };
 const testStarted = () => !!(P.queue && P.qDay === P.day && P.queue.some(x => answered(x.id)));
-const testComplete = () => !!(P.queue && P.qDay === P.day && P.queue.length && P.queue.filter(x => !['kw','scene'].includes(item(x.id).t)).every(x => answered(x.id)));
+const testComplete = () => !!(P.queue && P.qDay === P.day && P.queue.length && P.queue.every(x => answered(x.id)));
 const dayDone = () => P.doneDays.includes(P.day);
 
 // ---- actions ----
@@ -252,56 +1244,46 @@ function goSec(s){ P.view = 'learn'; P.sec = s; persist(); render(); window.scro
 function goTest(){ ensureQ(); if(!testStarted()) P.qi = 0; goSec('test'); }
 function goQ(k){ ensureQ(); P.qi = Math.max(0, Math.min(P.queue.length, k)); goSec('test'); }
 function gotoDay(n){ P.day = Math.max(1, Math.min(DAYS.length, n)); P.queue = null; P.qi = 0; P.sec = 'test'; setView('read'); }
-function finishDay(){ if(!dayDone()) P.doneDays.push(P.day); if(P.day < DAYS.length) gotoDay(P.day+1); else goSec('progress'); }
+function finishDay(){ if(!dayDone()){ P.doneDays.push(P.day); sess().fin++; } if(P.day < DAYS.length) gotoDay(P.day+1); else goSec('progress'); }
 function nextQ(){ goQ(P.qi+1); }
-function pick(oi){ const {it} = cur(); if(P.qa[it.id] !== undefined) return; P.qa[it.id] = oi; schedule(it.id, oi === it.a); persist(); render(); }
-function cl(gave){
-  const {it} = cur(), v = it.answers.map((_,i) => $('#cz'+i).value), ok = v.map((x,i) => x.trim().toLowerCase() === it.answers[i]);
-  P.cz[it.id] = {v: gave ? it.answers : v, checked:true, gave:!!gave, ok: gave ? it.answers.map(() => false) : ok}; schedule(it.id, !gave && ok.every(Boolean)); persist(); render();
-}
-function rtInput(v){ rtS(cur().it.id).text = v; renderAct(); }
-function rtShow(){ rtS(cur().it.id).shown = true; persist(); render(); }
-function rtGrade(g){ const id = cur().it.id; rtS(id).grade = g; schedule(id, g === 'got'); persist(); nextQ(); }
-function kwInput(v){ kwS(cur().it.id).text = v; renderAct(); }
-function kwShow(){ kwS(cur().it.id).shown = true; persist(); render(); }
+function pick(oi){ const {it} = cur(); if(P.qa[it.id] !== undefined) return; const s = sess(); s.qms += Math.min(Date.now() - s.last, 120000); s.n++; if(oi === it.a) s.right++; P.qa[it.id] = oi; schedule(it.id, oi === it.a); persist(); render(); }
 
 // ---- rendering ----
 function renderAct(){
   const a = $('#act'), box = a.firstElementChild; let h = '';
   const last = P.day >= DAYS.length, nd = P.day + 1;
-  const fin = `<button class="btn" onclick="finishDay()">${last ? 'Finish reading' : 'Finish and start Reading ' + nd + ' →'}</button>`;
-  if(P.view === 'read') h = `<button class="btn" onclick="goTest()">${testStarted() && !dayDone() ? 'Back to the test' : 'Start test'}</button>`;
+  const fin = `<button class="btn" onclick="finishDay()">${last ? 'Finish the last reading' : 'Done. Next reading (' + nd + ') →'}</button>`;
+  if(P.view === 'read') h = `<div class="notes">${readNotes()}</div><button class="btn" onclick="goTest()">${testStarted() && !dayDone() ? 'Back to the test' : 'Start test'}</button>`;
   else if(P.sec === 'test'){
     ensureQ(); const n = P.queue.length;
     if(P.qi >= n) h = testComplete() ? `<button class="btn ghost" onclick="goSec('progress')">See progress</button>` + fin : '';
     else {
-      const {it} = cur(), isLast = P.qi === n-1, nxt = `<button class="btn" onclick="nextQ()">${isLast ? 'Summary' : 'Next'} →</button>`;
-      if(it.t === 'mc') h = answered(it.id) ? nxt : '';
-      else if(it.t === 'cloze'){ const z = P.cz[it.id];
-        if(!z || !z.checked){ const any = it.answers.some((_,i) => $('#cz'+i) && $('#cz'+i).value); h = any ? `<button class="btn" onclick="cl()">Check</button>` : ''; }
-        else h = ((!z.gave && !z.ok.every(Boolean)) ? `<button class="btn ghost" onclick="cl(true)">Show answer</button>` : '') + nxt; }
-      else if(it.t === 'retell'){ const r = rtS(it.id);
-        if(!r.shown) h = r.text.trim() ? `<button class="btn" onclick="rtShow()">Show model answer</button>` : '';
-        else h = r.grade ? nxt : `<button class="btn ghost" onclick="rtGrade('miss')">Missed</button><button class="btn ghost" onclick="rtGrade('part')">Partial</button><button class="btn" onclick="rtGrade('got')">Got it</button>`; }
-      else { const k = kwS(it.id); h = !k.shown ? (k.text.trim() ? `<button class="btn" onclick="kwShow()">Show model answer</button>` : '') : nxt; }
+      const {it} = cur(), isLast = P.qi === n-1, nxt = `<button class="btn" onclick="nextQ()">${isLast ? 'Finish' : 'Next'} →</button>`;
+      h = answered(it.id) ? nxt : '';
     }
   }
-  else if(P.sec === 'progress'){ if(dayDone() && !last) h = `<button class="btn" onclick="gotoDay(${nd})">Start Reading ${nd} →</button>`; else if(!dayDone() && testComplete()) h = fin; }
+  else if(P.sec === 'progress'){ if(dayDone() && !last) h = `<button class="btn" onclick="gotoDay(${nd})">Next reading (${nd}) →</button>`; else if(!dayDone() && testComplete()) h = fin; }
   box.innerHTML = h; a.classList.toggle('on', !!h);
+}
+let showStory = false;
+function toggleStory(){ showStory = !showStory; render(); }
+function readNotes(){
+  const d = D();
+  return `Reading ${P.day} · KJV · about 3 minutes · <a class="link" href="https://www.biblegateway.com/passage/?search=${d.esv}&version=KJV" target="_blank" rel="noopener">KJV (Gateway) ↗</a> · <a class="link" href="https://www.biblewebapp.com/study/?w1=bible&t1=local:eng_kjv2006&v1=${d.bw}" target="_blank" rel="noopener">KJV study app ↗</a>`
+    + (d.rd ? `<br><span style="color:#8a6d1a">${d.rd.prop ? 'Proposed reading, not yet approved. ' : ''}Step: ${STEPS[d.rd.step]}. Notes and questions are drafts; check them against the text.</span>` : '');
 }
 function readHTML(){
   const d = D();
-  return `<div class="narrow"><h1>${d.ref}</h1><div class="meta">Reading ${P.day} · KJV · about 3 minutes · <a class="link" href="https://www.biblegateway.com/passage/?search=${d.esv}&version=KJV" target="_blank" rel="noopener">open in KJV (Gateway) ↗</a> · <a class="link" href="https://www.biblewebapp.com/study/?w1=bible&t1=local:eng_kjv2006&v1=${d.bw}" target="_blank" rel="noopener">KJV study app ↗</a></div>
-  ${d.rd ? `<p class="meta" style="color:#8a6d1a">${d.rd.prop ? 'Proposed reading, not yet approved. ' : ''}Step: ${STEPS[d.rd.step]}. Notes and questions are drafts; check them against the text.</p>` : ''}
-  <details><summary>Story so far</summary>${d.story}<p class="meta">Watch for: ${d.watch}</p></details>
-  <div class="passage">${passageHTML()}</div></div>`;
+  return `<div class="narrow"><div class="titlerow"><h1>${d.ref}</h1><button class="link" onclick="toggleStory()">Story so far ${showStory ? '▾' : '▸'}</button></div>
+  ${showStory ? `<div class="storybox">${d.story}<p class="meta">Watch for: ${d.watch}</p></div>` : ''}
+  <div class="passage" style="padding-bottom:70px">${passageHTML()}</div></div>`;
 }
 function testPage(){
   ensureQ(); const n = P.queue.length, d = D();
   P.qi = Math.max(0, Math.min(n, P.qi));
-  const chips = P.queue.map((x,k) => { const it = item(x.id); return `<button class="chip${k===P.qi?' on':''}${answered(x.id)?' ans':''}${x.rv?' rv':''}" title="${x.rv?'review · ':''}${it.t === 'mc' ? it.lvl : it.t}" onclick="goQ(${k})">${k+1}</button>`; }).join('')
+  const chips = P.queue.map((x,k) => { const it = item(x.id); return `<button class="chip${k===P.qi?' on':''}${answered(x.id)?' ans':''}${x.rv?' rv':''}" title="${x.rv?'review · ':''}${it.lvl}" onclick="goQ(${k})">${k+1}</button>`; }).join('')
     + `<button class="chip${P.qi===n?' on':''}${testComplete()?' ans':''}" onclick="goQ(${n})">Done</button>`;
-  return `<div class="chips"><button class="link" onclick="setView('read')">${d.ref} ↗</button>${chips}</div><div class="narrow">${P.qi >= n ? doneHTML() : testHTML()}<p class="meta" style="margin-top:32px;border-top:1px solid #eee;padding-top:12px"><button class="link" onclick="goSec('progress')">Progress →</button></p></div>`;
+  return `<div class="chips">${chips}</div><div class="narrow">${P.qi >= n ? doneHTML() : testHTML()}<p class="meta" style="margin-top:24px">${sessLine()}</p><p class="meta" style="margin-top:32px;border-top:1px solid #eee;padding-top:12px"><button class="link" onclick="goSec('progress')">Progress →</button></p></div>`;
 }
 let showTxt = false;
 function toggleTxt(){ showTxt = !showTxt; render(); }
@@ -314,52 +1296,37 @@ function testBody(){
   if(!n) return `<p>No questions match your settings. Change them in Settings.</p>`;
   P.qi = Math.max(0, Math.min(n-1, P.qi));
   const {e, it} = cur(), iv = ivals(), c = P.cards[it.id];
-  const tag = `<div class="tag">${e.rv ? 'review · ' : ''}${it.t === 'retell' ? 'summary' : it.t === 'kw' ? 'keyword' : it.t === 'scene' ? 'question on ' + it.ref : it.lvl}${it.t === 'cloze' ? ' · KJV wording' : ''}</div>`;
-  const sched = answered(it.id) && c && it.t !== 'kw' ? `<div class="meta" style="margin-top:8px">Box ${c.box} · next review in ${iv[c.box-1]} day(s)</div>` : '';
-  if(it.t === 'mc'){
+  const tag = `<div class="tag">${e.rv ? 'review · ' : ''}${it.lvl}</div>`;
+  const sched = answered(it.id) && c ? `<div class="meta" style="margin-top:8px">Box ${c.box} · next review in ${iv[c.box-1]} day(s)</div>` : '';
     const sel = P.qa[it.id];
     return tag + `<h2>${it.q}</h2>` + it.o.map((o,oi) => `<div class="opt${sel===undefined?'':(oi===it.a?' right':(oi===sel?' wrong':''))}" onclick="pick(${oi})"><span class="dot${sel===oi?' on':''}"></span><span>${o}</span></div>`).join('')
       + (sel === undefined ? '' : `<div class="fb">${sel===it.a?'✓ ':'✗ '}${it.f[sel]}</div>${sched}`);
-  }
-  if(it.t === 'cloze'){
-    const z = P.cz[it.id] || {v:it.answers.map(() => ''), checked:false, ok:it.answers.map(() => false), gave:false};
-    const cf = !z.checked ? '' : z.gave ? 'Answers: ' + it.answers.map(a => `<strong>${a}</strong>`).join(', ') + '.' : z.ok.every(Boolean) ? '<span class="ok">✓ All correct</span>' : '<span class="bad">✗ Not quite.</span> ' + z.ok.map((o,i) => o ? '' : `Blank ${i+1}: ${it.hints[i]}. `).join('');
-    return tag + `<h2>${it.heading}</h2><p>${it.text.replace(/\{(\d)\}/g, '<b>($1)</b>')}</p>
-      <div class="two">${it.answers.map((_,i) => `<input type="text" id="cz${i}" value="${z.v[i]}" placeholder="(${i+1})" oninput="renderAct()">`).join('')}</div><div class="fb">${cf}</div>${sched}`;
-  }
-  if(it.t === 'retell'){
-    const r = rtS(it.id);
-    return tag + `<h2>${it.heading}</h2>${it.scaffold ? `<p class="meta">${it.scaffold}</p>` : ''}<textarea id="rt" placeholder="Type it, or say it aloud..." oninput="rtInput(this.value)">${r.text}</textarea>`
-      + (r.shown ? `<div class="model"><p>${it.model}</p></div>${sched}` : `<p class="meta"><button class="link" onclick="rtShow()">I said it aloud, show the answer</button></p>`);
-  }
-  if(it.t === 'scene'){ const k = kwS(it.id); return tag + `<h2>${it.q}</h2><textarea oninput="kwInput(this.value)" placeholder="Look back at the text and answer...">${k.text}</textarea>` + (k.shown ? `<div class="model">${it.a}${it.mark ? `<p class="meta" style="margin:8px 0 0">What marks it: ${it.mark}</p>` : ''}</div>` : `<p class="meta"><button class="link" onclick="kwShow()">Show the answer without writing</button></p>`); }
-  const k = kwS(it.id);
-  return tag + `<h2>${it.title}</h2><p>${it.q}</p><textarea oninput="kwInput(this.value)" placeholder="Your thoughts...">${k.text}</textarea>`
-    + (k.shown ? `<div class="model">${it.a}</div>` : `<p class="meta"><button class="link" onclick="kwShow()">Show the answer without writing</button></p>`);
 }
 function doneHTML(){
-  const qs = (P.queue || []).filter(x => !['kw','scene'].includes(item(x.id).t)); let right = 0, nAns = 0;
-  qs.forEach(x => { const it = item(x.id); if(answered(x.id)) nAns++; if(it.t==='mc' && P.qa[it.id]===it.a) right++; else if(it.t==='cloze' && P.cz[it.id] && !P.cz[it.id].gave && P.cz[it.id].ok.every(Boolean)) right++; else if(it.t==='retell' && P.rt[it.id] && P.rt[it.id].grade==='got') right++; });
+  const qs = P.queue || []; let right = 0, nAns = 0;
+  qs.forEach(x => { const it = item(x.id); if(answered(x.id)){ nAns++; if(P.qa[it.id] === it.a) right++; } });
   const h = D().hook;
-  if(!testComplete()) return `<h2>Summary so far</h2><p>${nAns} of ${qs.length} answered, ${right} right the first time. Answer the rest to finish the reading; use the numbers above to jump to a question.</p>`;
-  return `<h2>Done for today</h2><p>${right} of ${qs.length} right the first time.</p>
+  if(!testComplete()) return `<h2>Summary so far</h2><p>${nAns} of ${qs.length} answered, ${right} right the first time. Answer the rest to finish this reading; use the numbers above to jump to a question.</p>`;
+  return `<h2>Done with this reading</h2><p>${right} of ${qs.length} right the first time.</p>
     <h3 class="sec">Remember</h3><p>${h.line}</p><p><em>${h.ref}</em> — ${h.text}</p>
-    <p class="meta">The key verse is already a fill-in card, so it will come back for review on its own.</p>`;
+    <p class="meta">Wrong answers come back for review on their own.</p>`;
 }
 function progressHTML(){
   const ids = Object.keys(P.cards).filter(item);
   const rows = ids.map(id => { const it = item(id), c = P.cards[id], d = Math.ceil((c.due - Date.now())/DAY_MS); return `<tr><td>Reading ${it.day} · ${it.label}</td><td>${it.tr}</td><td>${c.box}</td><td>${c.due <= Date.now() ? 'due now' : 'in ' + Math.max(d,1) + ' day(s)'}</td></tr>`; }).join('');
   return `<h2>Progress</h2><p>${P.doneDays.length} of ${DAYS.length} readings finished.` + (P.day >= DAYS.length && dayDone() ? ' That is every reading written so far.' : '') + `</p>${daysHTML()}<h3 class="sec">Cards</h3>` + (ids.length ? `<table><tr><th>Card</th><th>Translation</th><th>Box</th><th>Next</th></tr>${rows}</table>` : `<p class="meta">No cards yet.</p>`)
-    + `<p class="meta" style="margin-top:14px">Boxes use the intervals in Settings. A correct answer moves a card up a box; a miss sends it back to box 1.</p>`;
+    + sessionsHTML() + `<p class="meta" style="margin-top:14px">Boxes use the intervals in Settings. A correct answer moves a card up a box; a miss sends it back to box 1.</p>`;
+}
+function sessionsHTML(){
+  const all = [...(P.log || []), ...(P.sess && P.sess.n ? [P.sess] : [])].slice(-10); if(!all.length) return '';
+  const tot = all.reduce((a,x) => ({ms:a.ms + x.ms, n:a.n + x.n}), {ms:0, n:0});
+  return `<h3 class="sec">Sessions</h3><table><tr><th>Started</th><th>Active</th><th>Questions</th><th>Right first time</th><th>Readings finished</th></tr>${all.map(x => `<tr><td>${new Date(x.t0).toLocaleString([], {month:'short', day:'numeric', hour:'2-digit', minute:'2-digit'})}</td><td>${fmtMin(x.ms)}</td><td>${x.n}</td><td>${x.right}</td><td>${x.fin}</td></tr>`).join('')}</table><p class="meta">Average of the last ${all.length}: ${fmtMin(tot.ms/all.length)} per session, about ${Math.round(tot.ms/Math.max(1,tot.n)/1000)} s per question. The goal is about 10 minutes.</p>`;
 }
 function settingsHTML(){
   const sel = v => S.minLevel === v ? 'selected' : '';
-  return `<h2>Settings</h2><p class="meta">Saved in this browser. Changes apply the next time you start a test.</p>
+  return `<h2>Settings</h2><p class="meta">Saved in this browser. Changes apply the next time you start a test. A session ends after 30 minutes without activity; you can do as many readings in a session as you like.</p>
   <label class="set">Lowest difficulty <select onchange="setOpt('minLevel',this.value)"><option value="easy" ${sel('easy')}>Easy and up</option><option value="medium" ${sel('medium')}>Medium and up</option><option value="hard" ${sel('hard')}>Hard only</option></select></label>
-  <label class="set"><input type="checkbox" ${S.scenes?'checked':''} onchange="setOpt('scenes',this.checked)"> Scene, peak and network questions (guided questions before the summary)</label>
-  <label class="set"><input type="checkbox" ${S.cloze?'checked':''} onchange="setOpt('cloze',this.checked)"> Fill-in cards (depend on KJV wording)</label>
-  <label class="set"><input type="checkbox" ${S.keyword?'checked':''} onchange="setOpt('keyword',this.checked)"> Keyword cards</label>
-  <label class="set">Review cards per day <input type="number" min="0" max="20" value="${S.reviewsPerDay}" style="width:70px" onchange="setOpt('reviewsPerDay',Math.max(0,Math.min(20,+this.value||0)))"></label>
+  <label class="set">Review cards per session <input type="number" min="0" max="20" value="${S.reviewsPerDay}" style="width:70px" onchange="setOpt('reviewsPerDay',Math.max(0,Math.min(20,+this.value||0)))"></label>
   <label class="set">Review intervals, in days <input type="text" value="${S.intervals}" style="width:160px" onchange="setOpt('intervals',this.value)"></label>
   <label class="set"><input type="checkbox" ${S.previewDue?'checked':''} onchange="setOpt('previewDue',this.checked)"> Preview: treat answered cards as due now</label>
   <p class="meta">Anchor translation: KJV (stored in the page).</p>
