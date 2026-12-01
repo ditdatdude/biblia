@@ -40,8 +40,8 @@
   .narrow { max-width:680px; } .narrow h3 { font:700 12px system-ui,sans-serif; text-transform:uppercase; letter-spacing:.06em; color:#888; margin:18px 0 4px; }
   .sec { font:700 12px system-ui,sans-serif; text-transform:uppercase; letter-spacing:.06em; color:#888; margin:24px 0 6px; }
   @media (max-width:680px) { .learn { grid-template-columns:1fr; gap:14px; } .side { flex-direction:row; overflow-x:auto; border-right:0; border-bottom:1px solid #eee; padding:0 0 8px; position:static; } .side .grp { display:none; } .side button { white-space:nowrap; } }
-  .menuwrap { position:relative; } .menu { display:none; position:absolute; left:0; top:28px; background:#fff; border:1px solid #ddd; border-radius:8px; box-shadow:0 6px 24px rgba(0,0,0,.14); min-width:210px; z-index:30; overflow:auto; max-height:75vh; } .menu.on { display:block; }
-  .menu button { display:flex; justify-content:space-between; gap:18px; width:100%; text-align:left; padding:11px 16px; background:#fff; border:0; border-bottom:1px solid #f0f0f0; font:15px system-ui,sans-serif; color:#222; cursor:pointer; } .menu button:last-child { border-bottom:0; } .menu button:hover { background:#f5f8f7; } .menu button.on { font-weight:700; } .menu .sub { color:#888; font-size:12px; font-weight:400; align-self:center; }
+  .menuwrap { position:relative; } .menu { display:none; position:absolute; left:0; top:28px; background:#fff; border:1px solid #ddd; border-radius:8px; box-shadow:0 6px 24px rgba(0,0,0,.14); min-width:210px; width:max-content; max-width:95vw; z-index:30; overflow:auto; max-height:75vh; } .menu.on { display:block; }
+  .menu button { white-space:nowrap; display:flex; justify-content:space-between; gap:18px; width:100%; text-align:left; padding:11px 16px; background:#fff; border:0; border-bottom:1px solid #f0f0f0; font:15px system-ui,sans-serif; color:#222; cursor:pointer; } .menu button:last-child { border-bottom:0; } .menu button:hover { background:#f5f8f7; } .menu button.on { font-weight:700; } .menu .sub { color:#888; font-size:12px; font-weight:400; align-self:center; }
   .hidden { display:none; }
 </style>
 </head>
@@ -172,11 +172,11 @@ RD.forEach(r => ITEMS.push(...mkItems(r)));
 function networkNew(d){
   const r = d.rd;
   const outline = STEPS.map((s,k) => '<li' + (k === r.step ? ' style="font-weight:600"' : '') + '>' + (k ? k + '. ' : '') + s + (k === r.step ? ' &larr; you are here' : '') + '<br><span class="meta" style="font-weight:400">' + RD.filter(x => x.step === k).map(x => x.ref + (x.prop ? ' (proposed)' : '')).join('; ') + '</span></li>').join('');
-  const ppl = r.people.map(p => { const seen = RD.filter(x => x.n < r.n && x.people.some(q => q[0] === p[0])).map(x => 'day ' + x.n); return '<tr><td><strong>' + esc(p[0]) + '</strong></td><td>' + esc(p[1]) + (seen.length ? '<br><span class="meta">Also in: ' + seen.join(', ') + '</span>' : '') + '</td></tr>'; }).join('');
+  const ppl = r.people.map(p => { const seen = RD.filter(x => x.n < r.n && x.people.some(q => q[0] === p[0])).map(x => 'reading ' + x.n); return '<tr><td><strong>' + esc(p[0]) + '</strong></td><td>' + esc(p[1]) + (seen.length ? '<br><span class="meta">Also in: ' + seen.join(', ') + '</span>' : '') + '</td></tr>'; }).join('');
   return '<h3>Round 1: the steps</h3><ul style="list-style:none;padding-left:0">' + outline + '</ul><p class="meta">The center first, then eight steps. The outline is a draft; check it.</p><h3>People and ideas in this reading</h3><table>' + ppl + '</table><h3>Link to the center</h3><p>' + esc(r.l) + '</p><p class="meta">Link type ' + r.ty + ': ' + LINKTYPE[r.ty] + '.</p>';
 }
 
-// ---- genre question: asked only on the first day and whenever the type changes from the previous day ----
+// ---- genre question: asked only on the first reading and whenever the type changes from the previous day ----
 const TYPES = {
   narrative:{n:'Narrative', method:'A narrative breaks into scenes where something changes: the place, the characters on stage, the speaker, or the time. A new episode often opens with a formula or a new heading. The Test asks you to find the scenes.', peak:'A narrative builds toward a peak, the point of greatest tension, and then settles. This follows Longacre’s discourse approach (from memory; check his book). The peak is usually marked by a change in how the story is told: a <strong>change of pace</strong> (the story slows to one moment, or speeds up), <strong>direct speech</strong> where the earlier scenes were narrated, a <strong>crowded stage</strong>, <strong>repetition</strong> of words or details, and a <strong>reversal</strong>. A shift in verb forms or style also marks it, though that is easier to see in Hebrew than in English. Before the peak is the setting and build-up; after it is the aftermath.', cue:'a story, with scenes, characters, places and time'},
   didactic:{n:'Teaching or argument', method:'Follow the argument: claim, reasons, conclusion. Look for transition words (“therefore”, “for”, “wherefore”), a shift from statement to command, matching opening and closing phrases, and a summary statement. Never cut mid-argument.', peak:'In teaching or argument the peak is the point the reasoning is driving at: where the conclusion lands. Look for a conclusion marker (“therefore”, “so then”), a purpose clause (“that…”), a summary statement, the command the argument has been leading to, a change to direct address, and repetition or emphasis. What comes before is the support; what follows is application. (My gloss of Longacre’s hortatory and expository peak; check his book.)', cue:'a speech or reasoning, with claims, reasons, “therefore” and commands'},
@@ -203,13 +203,13 @@ function peakHTML(){
 }
 function textHTML(){
   const d = D(), T = TYPES[d.type], edges = d.helps.text;
-  return `<h3>What kind of text</h3><p><strong>${T.n}</strong>: ${T.cue}.</p><p class="meta">The Test asks this only on the first day and when the kind of text changes.</p><h3>How to find its edges</h3><p>${T.method}</p>${edges}<h3>Why it is a unit</h3><p>${d.why}</p>`;
+  return `<h3>What kind of text</h3><p><strong>${T.n}</strong>: ${T.cue}.</p><p class="meta">The Test asks this only on the first reading and when the kind of text changes.</p><h3>How to find its edges</h3><p>${T.method}</p>${edges}<h3>Why it is a unit</h3><p>${d.why}</p>`;
 }
 function networkHTML(){
   const d = D(), here = OUTLINE.findIndex(o => o.id === d.at);
   const outline = OUTLINE.map((o,i) => `<li${i===here?' style="font-weight:600"':''}>ch. ${o.r}: ${o.t}${i===here?' &larr; you are here':''}</li>`).join('');
   const ppl = PEOPLE.filter(p => p.day <= P.day).map(p => `<tr><td><strong>${p.n}</strong>${p.day===P.day?' <span class="meta">new today</span>':''}</td><td>${p.w}${p.link?'<br><span class="meta">'+p.link+'</span>':''}</td></tr>`).join('');
-  return `<h3>Book outline: Genesis 37-50</h3><ol style="padding-left:20px">${outline}</ol><p class="meta">The outline is a draft; check it.</p><h3>People so far</h3><table>${ppl}</table><p class="meta">The list grows each day. The Test asks how the people and passages connect.</p>`;
+  return `<h3>Book outline: Genesis 37-50</h3><ol style="padding-left:20px">${outline}</ol><p class="meta">The outline is a draft; check it.</p><h3>People so far</h3><table>${ppl}</table><p class="meta">The list grows each reading. The Test asks how the people and passages connect.</p>`;
 }
 
 // ---- state, settings, persistence ----
@@ -269,7 +269,7 @@ function kwShow(){ kwS(cur().it.id).shown = true; persist(); render(); }
 function renderAct(){
   const a = $('#act'), box = a.firstElementChild; let h = '';
   const last = P.day >= DAYS.length, nd = P.day + 1;
-  const fin = `<button class="btn" onclick="finishDay()">${last ? 'Finish day' : 'Finish and start Day ' + nd + ' →'}</button>`;
+  const fin = `<button class="btn" onclick="finishDay()">${last ? 'Finish reading' : 'Finish and start Reading ' + nd + ' →'}</button>`;
   if(P.view === 'read') h = `<button class="btn" onclick="goTest()">${testStarted() && !dayDone() ? 'Back to the test' : 'Start test'}</button>`;
   else if(P.sec === 'test'){
     ensureQ(); const n = P.queue.length;
@@ -286,12 +286,12 @@ function renderAct(){
       else { const k = kwS(it.id); h = !k.shown ? (k.text.trim() ? `<button class="btn" onclick="kwShow()">Show model answer</button>` : '') : nxt; }
     }
   }
-  else if(P.sec === 'progress'){ if(dayDone() && !last) h = `<button class="btn" onclick="gotoDay(${nd})">Start Day ${nd} →</button>`; else if(!dayDone() && testComplete()) h = fin; }
+  else if(P.sec === 'progress'){ if(dayDone() && !last) h = `<button class="btn" onclick="gotoDay(${nd})">Start Reading ${nd} →</button>`; else if(!dayDone() && testComplete()) h = fin; }
   box.innerHTML = h; a.classList.toggle('on', !!h);
 }
 function readHTML(){
   const d = D();
-  return `<div class="narrow"><h1>${d.ref}</h1><div class="meta">Day ${P.day} · KJV · about 3 minutes · <a class="link" href="https://www.biblegateway.com/passage/?search=${d.esv}&version=KJV" target="_blank" rel="noopener">open in KJV (Gateway) ↗</a> · <a class="link" href="https://www.biblewebapp.com/study/?w1=bible&t1=local:eng_kjv2006&v1=${d.bw}" target="_blank" rel="noopener">KJV study app ↗</a></div>
+  return `<div class="narrow"><h1>${d.ref}</h1><div class="meta">Reading ${P.day} · KJV · about 3 minutes · <a class="link" href="https://www.biblegateway.com/passage/?search=${d.esv}&version=KJV" target="_blank" rel="noopener">open in KJV (Gateway) ↗</a> · <a class="link" href="https://www.biblewebapp.com/study/?w1=bible&t1=local:eng_kjv2006&v1=${d.bw}" target="_blank" rel="noopener">KJV study app ↗</a></div>
   ${d.rd ? `<p class="meta" style="color:#8a6d1a">${d.rd.prop ? 'Proposed reading, not yet approved. ' : ''}Step: ${STEPS[d.rd.step]}. Notes and questions are drafts; check them against the text.</p>` : ''}
   <details><summary>Story so far</summary>${d.story}<p class="meta">Watch for: ${d.watch}</p></details>
   <div class="passage">${passageHTML()}</div></div>`;
@@ -341,15 +341,15 @@ function doneHTML(){
   const qs = (P.queue || []).filter(x => !['kw','scene'].includes(item(x.id).t)); let right = 0, nAns = 0;
   qs.forEach(x => { const it = item(x.id); if(answered(x.id)) nAns++; if(it.t==='mc' && P.qa[it.id]===it.a) right++; else if(it.t==='cloze' && P.cz[it.id] && !P.cz[it.id].gave && P.cz[it.id].ok.every(Boolean)) right++; else if(it.t==='retell' && P.rt[it.id] && P.rt[it.id].grade==='got') right++; });
   const h = D().hook;
-  if(!testComplete()) return `<h2>Summary so far</h2><p>${nAns} of ${qs.length} answered, ${right} right the first time. Answer the rest to finish the day; use the numbers above to jump to a question.</p>`;
+  if(!testComplete()) return `<h2>Summary so far</h2><p>${nAns} of ${qs.length} answered, ${right} right the first time. Answer the rest to finish the reading; use the numbers above to jump to a question.</p>`;
   return `<h2>Done for today</h2><p>${right} of ${qs.length} right the first time.</p>
     <h3 class="sec">Remember</h3><p>${h.line}</p><p><em>${h.ref}</em> — ${h.text}</p>
     <p class="meta">The key verse is already a fill-in card, so it will come back for review on its own.</p>`;
 }
 function progressHTML(){
   const ids = Object.keys(P.cards).filter(item);
-  const rows = ids.map(id => { const it = item(id), c = P.cards[id], d = Math.ceil((c.due - Date.now())/DAY_MS); return `<tr><td>Day ${it.day} · ${it.label}</td><td>${it.tr}</td><td>${c.box}</td><td>${c.due <= Date.now() ? 'due now' : 'in ' + Math.max(d,1) + ' day(s)'}</td></tr>`; }).join('');
-  return `<h2>Progress</h2><p>${P.doneDays.length} of ${DAYS.length} days finished.` + (P.day >= DAYS.length && dayDone() ? ' That is every day written so far.' : '') + `</p>${daysHTML()}<h3 class="sec">Cards</h3>` + (ids.length ? `<table><tr><th>Card</th><th>Translation</th><th>Box</th><th>Next</th></tr>${rows}</table>` : `<p class="meta">No cards yet.</p>`)
+  const rows = ids.map(id => { const it = item(id), c = P.cards[id], d = Math.ceil((c.due - Date.now())/DAY_MS); return `<tr><td>Reading ${it.day} · ${it.label}</td><td>${it.tr}</td><td>${c.box}</td><td>${c.due <= Date.now() ? 'due now' : 'in ' + Math.max(d,1) + ' day(s)'}</td></tr>`; }).join('');
+  return `<h2>Progress</h2><p>${P.doneDays.length} of ${DAYS.length} readings finished.` + (P.day >= DAYS.length && dayDone() ? ' That is every reading written so far.' : '') + `</p>${daysHTML()}<h3 class="sec">Cards</h3>` + (ids.length ? `<table><tr><th>Card</th><th>Translation</th><th>Box</th><th>Next</th></tr>${rows}</table>` : `<p class="meta">No cards yet.</p>`)
     + `<p class="meta" style="margin-top:14px">Boxes use the intervals in Settings. A correct answer moves a card up a box; a miss sends it back to box 1.</p>`;
 }
 function settingsHTML(){
@@ -365,7 +365,7 @@ function settingsHTML(){
   <p class="meta">Anchor translation: KJV (stored in the page).</p>
   <div class="set"><button class="link" onclick="exportData()">Export</button><button class="link" onclick="document.getElementById('importFile').click()">Import</button><button class="link" onclick="resetData(false)">Reset progress</button><button class="link" onclick="resetData(true)">Reset everything</button></div><p class="fb" id="dataMsg"></p>`;
 }
-function daysHTML(){ return `<h3 class="sec">Days</h3><table>${DAYS.map((x,i) => { const id = i+1, s = P.doneDays.includes(id) ? 'finished' : id === P.day ? 'current' : ''; return `<tr><td><button class="link" onclick="gotoDay(${id})">Day ${id}</button></td><td>${x.ref}</td><td>${s}</td></tr>`; }).join('')}</table>`; }
+function daysHTML(){ return `<h3 class="sec">Readings</h3><table>${DAYS.map((x,i) => { const id = i+1, s = P.doneDays.includes(id) ? 'finished' : id === P.day ? 'current' : ''; return `<tr><td><button class="link" onclick="gotoDay(${id})">Reading ${id}</button></td><td>${x.ref}</td><td>${s}</td></tr>`; }).join('')}</table>`; }
 function sideHTML(){
   const b = (id, label) => `<button class="${P.sec===id?'on':''}" onclick="goSec('${id}')">${label}</button>`;
   return `<nav class="side">${b('test','Test')}<span class="grp">Helps</span>${HELP_SECS.map(([i,l]) => b(i,l)).join('')}<span style="margin-top:28px;border-top:1px solid #eee"></span>${b('progress','Progress')}</nav>`;
@@ -376,7 +376,7 @@ function paneHTML(){
   if(P.sec === 'settings') return `<div class="narrow">${settingsHTML()}</div>`;
   return `<div class="narrow">${P.sec === 'network' ? (D().rd ? networkNew(D()) : networkHTML()) : P.sec === 'text' ? textHTML() : P.sec === 'peak' ? peakHTML() : D().helps[P.sec]}</div>`;
 }
-function menuHTML(){ return DAYS.map((x,i) => `<button class="${i+1===P.day?'on':''}" onclick="pickDay(${i+1})">${x.ref}<span class="sub">Day ${i+1}${x.rd ? ' \u00b7 ' + STEPS[x.step] : ' \u00b7 pilot'}${P.doneDays.includes(i+1)?' \u00b7 finished':''}</span></button>`).join(''); }
+function menuHTML(){ return DAYS.map((x,i) => `<button class="${i+1===P.day?'on':''}" onclick="pickDay(${i+1})">${x.ref}<span class="sub">Reading ${i+1}${x.rd ? ' \u00b7 ' + STEPS[x.rd.step] : ' \u00b7 pilot'}${P.doneDays.includes(i+1)?' \u00b7 finished':''}</span></button>`).join(''); }
 function toggleMenu(e){ e.stopPropagation(); $('#menu').classList.toggle('on'); }
 function closeMenu(){ const m = $('#menu'); if(m) m.classList.remove('on'); }
 function pickDay(n){ if(n === P.day) setView('read'); else gotoDay(n); }
