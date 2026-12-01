@@ -1,0 +1,16 @@
+# Reference data and sources
+
+## pericopes-gospels.csv
+- **What:** 355 Gospel pericopes with title and verse ranges in Matthew, Mark, Luke and John (KJV-compatible numbering for these passages).
+- **Source:** Composite Gospel Pericope Index, Semantic Bible, built 2004-11-28 from the Composite Gospel Index v1.2. https://www.semanticbible.com/cgi/2004/11/pericope-index.html
+- **Retrieved:** 2026-12-01 (copied from the page's table; ids and titles as given).
+- **Licence:** not checked. Check before any public use.
+- **Notes:** it is a harmony of the Gospels, so units are sized to line up parallels. Gospels only; nothing for Acts, epistles or Revelation.
+
+## masoretic-parashot.csv and masoretic-parashot-source.txt
+- **What:** the Masoretic paragraph breaks (parashot) of the Hebrew Bible as listed in the English Wikipedia article "Parashah": https://en.wikipedia.org/wiki/Parashah . `masoretic-parashot-source.txt` is the article's wikitext for the Torah, Nevi'im and Ketuvim book sections, unedited. `masoretic-parashot.csv` is my extraction of it.
+- **Retrieved:** 2026-12-01. The article's revision id was not captured.
+- **Licence:** Wikipedia text is CC BY-SA 4.0. Keep this attribution with any copy or reuse.
+- **CSV columns:** group (Torah, Nevi'im, Ketuvim); book; part (1Sam/2Sam, 1Kings/2Kings, Ezra/Nehemiah and the Twelve Prophets' names); weekly_portion (Torah only); break_before (open `{P}`, closed `{S}`, none; the marker applies to the range that FOLLOWS it, as in the source; "none (first or unmarked)" means no marker was found before the range); reconstructed_from_Kimhi (an asterisk in the source, where the Aleppo Codex is missing and the break is reconstructed; Daniel is wholly reconstructed and is not asterisked in the source); range (as written in the source).
+- **Numbering:** Hebrew verse numbering, which differs from the KJV in places (e.g. Psalm titles, Exodus 20, Joel, Malachi).
+- **Reliability:** Torah, Prophets and Proverbs parse cleanly (spot-checked: Gen 12:1-9, 15:1-21, 37:1-36, 38:1-30; 2 Sam 7; Isa 52:13-54:1). Psalms, Job, Song of Songs, Ruth, Lamentations, Ecclesiastes and Esther use special layouts (titles, centered speech headings, special symbols) and the CSV is partial or noisy for them; use the source text for those.
