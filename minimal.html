@@ -261,6 +261,88 @@ RD.forEach((r,i) => {
   [hk && qCompletion(i, hk, 'hook', 'hard'), v2 && qCompletion(i, v2, 'finish', 'hard'), qNext(i), qWhich(i), qPhrase(i), qWho(i)].forEach(q => { if(q) ITEMS.push(q); });
 });
 
+// ---- hand-written questions (sample batch: Genesis 3, Psalm 33, Galatians 3:6-14) ----
+// Each answer is a fact in the reading or a quotation that can be looked up; wrong options are other things the text really says.
+function H(n, k, lvl, label, q, right, fRight, wrongs){
+  const it = build('r' + n + '-h' + k, n, lvl, label, q, right, wrongs.map(w => w[0]), rngFor('h' + n + k), fRight, wrongs.map(w => w[1]));
+  it.hand = true; ITEMS.push(it);
+}
+// Genesis 3 (reading 8)
+H(8, 1, 'medium', 'Who is sentenced first', 'God questions the man and the woman. In what order does he pronounce the sentences (3:14-19)?',
+  'The serpent, then the woman, then the man', 'Correct. The serpent is cursed in 3:14 (he is not questioned), the woman in 3:16, the man in 3:17-19.',
+  [['The man, then the woman, then the serpent', 'No. That is the order of the questions (3:9-13), not the sentences.'], ['The woman, then the man, then the serpent', 'No. The serpent is addressed first, in 3:14.'], ['The serpent, then the man, then the woman', 'No. The woman is addressed (3:16) before the man (3:17).']]);
+H(8, 2, 'medium', 'Whom the man blames', 'In 3:12, whom does the man blame for his eating?',
+  'The woman, whom God gave to be with him', 'Correct (3:12): “The woman whom thou gavest to be with me, she gave me of the tree, and I did eat.”',
+  [['The serpent', 'No. That is the woman’s answer in 3:13: “The serpent beguiled me.”'], ['Himself: “I was afraid, because I was naked”', 'No. In 3:10 he says why he hid; in 3:12 he turns the blame outward.'], ['The tree, which was pleasant to the eyes', 'No. That is the woman’s reason in 3:6, not the man’s reply.']]);
+H(8, 3, 'hard', 'Head and heel', 'In 3:15, who bruises what?',
+  'Her seed bruises the serpent’s head; the serpent bruises his heel', 'Correct (3:15): “it shall bruise thy head, and thou shalt bruise his heel.” The one who bruises is “it”, her seed; the one bruised in the head is “thee”, the serpent.',
+  [['The serpent’s seed bruises her head; she bruises his heel', 'No. The head is the serpent’s (“thy head”).'], ['Her seed bruises the serpent’s heel; the serpent bruises his head', 'No. The two are reversed: the serpent’s head is bruised, and the serpent bruises “his heel”.'], ['The woman bruises the serpent’s head; the serpent bruises hers', 'No. The text speaks of “thy seed and her seed”, not of the woman herself.']]);
+H(8, 4, 'medium', 'The name Eve', 'Who names the woman Eve, and for what reason (3:20)?',
+  'Adam, because she was the mother of all living', 'Correct (3:20): “Adam called his wife’s name Eve; because she was the mother of all living.”',
+  [['Adam, because she was beguiled by the serpent', 'No. The reason given is that she was “the mother of all living”.'], ['The LORD God, because she was the mother of all living', 'No. Adam gives the name.'], ['The LORD God, because she gave the man of the tree', 'No. Adam gives the name, and not for that reason.']]);
+H(8, 5, 'hard', 'Fig leaves and skins', 'Who makes their clothing in 3:7, and who in 3:21?',
+  'In 3:7 they make aprons of fig leaves themselves; in 3:21 the LORD God makes coats of skins', 'Correct. The text sets their own covering (3:7) beside God’s (3:21).',
+  [['In 3:7 the LORD God makes aprons; in 3:21 they make coats of skins', 'No. The two are reversed.'], ['The LORD God makes both', 'No. In 3:7 “they sewed fig leaves together, and made themselves aprons”.'], ['They make both themselves', 'No. In 3:21 “the LORD God make coats of skins, and clothed them”.']]);
+H(8, 6, 'medium', 'The guard on the way', 'What guards the way to the tree of life at the end of the chapter (3:24)?',
+  'Cherubim and a flaming sword, at the east of the garden', 'Correct (3:24).',
+  [['The serpent, at the entrance of the garden', 'No. The serpent is cursed in 3:14 and does not appear after that.'], ['The LORD God himself, standing in the midst of the garden', 'No. In 3:8 he walks in the garden; the guard in 3:24 is the cherubim and the sword.'], ['An angel with a sword, at the west of the garden', 'No. The text says “at the east”, and names the cherubim and “a flaming sword which turned every way”.']]);
+H(8, 7, 'medium', 'Why she took the fruit', 'What reasons does 3:6 give for the woman taking the fruit?',
+  'It was good for food, pleasant to the eyes, and desired to make one wise', 'Correct (3:6).',
+  [['Her husband told her to take it, and she was hungry', 'No. Nothing in 3:6 says he told her; he is “with her”, and he eats after she gives.'], ['The LORD God had commanded it, and she wished to obey', 'No. God’s command (3:3, 3:11) was not to eat.'], ['She feared that she would die if she did not eat', 'No. “Lest ye die” (3:3) is about eating, not about refusing.']]);
+H(8, 8, 'hard', 'Later reading of 3:15', 'Lk 24:44-47 says the Scriptures are about the Christ who suffers and rises. In the Christian reading that follows, which verse of Genesis 3 is read as the first promise of a conqueror?',
+  '3:15, the seed of the woman bruising the serpent’s head', 'Correct. This is a retrospective reading (link type C); the verse itself does not name Christ.',
+  [['3:6, the woman sees that the tree is good', 'No. That verse tells the fall, not a promise.'], ['3:21, the coats of skins', 'No. That is God’s provision for them, and is not usually read as the conqueror promise.'], ['3:24, the cherubim and the flaming sword', 'No. That verse closes the way to the tree of life.']]);
+// Psalm 33 (reading 6)
+H(6, 1, 'medium', 'Parallel to “the word of the LORD”', 'Psalm 33:6 pairs two phrases: the heavens were made “by the word of the LORD”, and all their host “by…” what?',
+  'the breath of his mouth', 'Correct (33:6). The second line repeats the first in different words.',
+  [['the thoughts of his heart', 'No. That is 33:11, on the counsel of the LORD.'], ['the eye of the LORD', 'No. That is 33:18, on those who fear him.'], ['his holy name', 'No. That is 33:21, on trust.']]);
+H(6, 2, 'hard', 'Answers in verse 9', 'In 33:9, “he spake, and it was done; he commanded, and…” what?',
+  'it stood fast', 'Correct (33:9). The lines pair “he spake” with “it was done” and “he commanded” with “it stood fast”.',
+  [['it was done', 'No. That answers “he spake”, the first line.'], ['it was made', 'No. The psalm says “were the heavens made” (33:6), but 33:9 does not use it.'], ['it came to pass', 'No. Not in this verse.']]);
+H(6, 3, 'hard', 'Who is called to fear', 'In 33:8, who is told to fear the LORD and stand in awe of him?',
+  'All the earth and all the inhabitants of the world', 'Correct (33:8). The address widens: 33:1 speaks to “ye righteous”, 33:8 to everyone.',
+  [['The righteous and the upright', 'No. They are told to rejoice and praise in 33:1.'], ['The nation whose God is the LORD', 'No. That nation is called blessed in 33:12.'], ['The kings and mighty men', 'No. They appear in 33:16 as those who are not saved by their strength.']]);
+H(6, 4, 'medium', 'What is vain for safety', 'Which thing does 33:17 call “a vain thing for safety”?',
+  'An horse', 'Correct (33:17).',
+  [['A shield', 'No. In 33:20 the LORD himself is “our help and our shield”.'], ['A multitude of an host', 'No. That is in 33:16: no king is saved by it.'], ['A mighty man', 'No. In 33:16 a mighty man “is not delivered by much strength”.']]);
+H(6, 5, 'hard', 'Two counsels', 'What do 33:10-11 say about the counsel of the heathen and the counsel of the LORD?',
+  'The LORD brings the first to nought; the second stands for ever', 'Correct (33:10-11). The two verses are set against each other.',
+  [['The LORD brings the second to nought; the first stands for ever', 'No. The two are reversed.'], ['Both stand for ever', 'No. 33:10 says the counsel of the heathen is brought “to nought”.'], ['Both are brought to nought', 'No. 33:11 says the counsel of the LORD “standeth for ever”.']]);
+H(6, 6, 'medium', 'How the psalm ends', 'How does Psalm 33 end (33:20-22)?',
+  'With trust and a prayer: “Let thy mercy, O LORD, be upon us, according as we hope in thee”', 'Correct (33:22). The psalm began with a call to praise (33:1-3) and ends with a prayer.',
+  [['With a call to sing a new song', 'No. That is 33:3, near the beginning.'], ['With the blessing of the nation whose God is the LORD', 'No. That is 33:12, in the middle.'], ['With the judgment of the heathen', 'No. That is 33:10, in the middle.']]);
+H(6, 7, 'medium', 'Echo of Genesis 1', 'Psalm 33:6 says the heavens were made “by the word of the LORD”. Which phrase in Genesis 1:3 matches this?',
+  '“And God said, Let there be light”', 'Correct. Gen 1:3 has “God said”; 33:9 repeats the idea: “he spake, and it was done”.',
+  [['“And God saw the light, that it was good”', 'No. That is Gen 1:4, about what God sees.'], ['“And God divided the light from the darkness”', 'No. That is Gen 1:4, about what God does.'], ['“And God called the light Day”', 'No. That is Gen 1:5, about naming.']]);
+H(6, 8, 'medium', 'The blessed nation', 'Who does 33:12 call blessed?',
+  'The nation whose God is the LORD', 'Correct (33:12): “and the people whom he hath chosen for his own inheritance.”',
+  [['The man who walks not in the counsel of the ungodly', 'No. That is Psalm 1:1, a different psalm.'], ['The king saved by a multitude of an host', 'No. 33:16 says there is no such king.'], ['The righteous and upright who praise him', 'No. They are told to praise in 33:1; the blessing in 33:12 is on the nation.']]);
+// Galatians 3:6-14 (reading 12)
+H(12, 1, 'medium', 'Where verse 6 comes from', 'Galatians 3:6 says “Abraham believed God, and it was accounted to him for righteousness.” Which reading in this plan contains that statement?',
+  'Genesis 15', 'Correct. Genesis 15:6: “he believed in the LORD; and he counted it to him for righteousness.”',
+  [['Genesis 12:1-9', 'No. That is quoted in Gal 3:8, not in 3:6.'], ['Genesis 3', 'No. Gal 3:6-14 does not quote Genesis 3.'], ['Exodus 19', 'No. The reading quotes no part of Exodus 19.']]);
+H(12, 2, 'hard', 'Nations and families', 'Gal 3:8 quotes Genesis 12:3: “In thee shall all nations be blessed.” What word does Genesis 12:3 (KJV) use in place of “nations”?',
+  'families (“all families of the earth”)', 'Correct. Gen 12:3 reads “in thee shall all families of the earth be blessed”; Paul’s wording says “nations”.',
+  [['peoples', 'No. The KJV of Gen 12:3 does not say “peoples”.'], ['kindreds', 'No. The KJV of Gen 12:3 does not say “kindreds”.'], ['tribes', 'No. The KJV of Gen 12:3 does not say “tribes”.']]);
+H(12, 3, 'medium', 'Children of Abraham', 'According to 3:7, who are the children of Abraham?',
+  'They which are of faith', 'Correct (3:7).',
+  [['They which are of the works of the law', 'No. In 3:10 those “of the works of the law are under the curse”.'], ['The Gentiles alone', 'No. 3:14 says the blessing comes on the Gentiles, but 3:7 defines the children by faith.'], ['Those who keep all things written in the book of the law', 'No. 3:10 quotes that to show the law brings a curse on those who do not.']]);
+H(12, 4, 'hard', 'Who preached the gospel to Abraham', 'Who “preached before the gospel unto Abraham” (3:8)?',
+  'The scripture', 'Correct (3:8): “the scripture, foreseeing that God would justify the heathen through faith, preached before the gospel unto Abraham.”',
+  [['An angel', 'No. 3:8 names the scripture.'], ['Moses', 'No. 3:8 does not name Moses.'], ['Jesus Christ', 'No. 3:13-14 speak of Christ; 3:8 says the scripture did the preaching.']]);
+H(12, 5, 'hard', 'What “So then” concludes', 'Verse 9 begins “So then”. What does it conclude from the quotation in verse 8?',
+  'They which be of faith are blessed with faithful Abraham', 'Correct (3:9). It draws the result of 3:8: blessing for all nations through faith.',
+  [['No man is justified by the law in the sight of God', 'No. That is 3:11, a later step.'], ['The law is not of faith', 'No. That is 3:12.'], ['Christ hath redeemed us from the curse of the law', 'No. That is 3:13, the answer to the curse of 3:10.']]);
+H(12, 6, 'hard', 'The quotation about Christ', 'In 3:13, Paul says Christ was made a curse for us and cites a written text. Which?',
+  '“Cursed is every one that hangeth on a tree”', 'Correct (3:13).',
+  [['“Cursed is every one that continueth not in all things which are written in the book of the law to do them”', 'No. That is 3:10, about those under the law.'], ['“The just shall live by faith”', 'No. That is 3:11.'], ['“The man that doeth them shall live in them”', 'No. That is 3:12, on the law.']]);
+H(12, 7, 'medium', 'What comes on the Gentiles', 'According to 3:14, what comes on the Gentiles through Jesus Christ?',
+  'The blessing of Abraham', 'Correct (3:14).',
+  [['The curse of the law', 'No. 3:13 says Christ redeemed us from it.'], ['The promise of the Spirit', 'No. In 3:14 “we” receive that through faith; it is the second purpose.'], ['Righteousness by the works of the law', 'No. 3:11 says no man is justified by the law.']]);
+H(12, 8, 'medium', 'Link to the center', 'Which phrase in Matthew 28:19 does Galatians 3:8 share?',
+  '“all nations”', 'Correct. Gal 3:8: “all nations be blessed”; Mt 28:19: “teach all nations”.',
+  [['“all power”', 'No. That is Mt 28:18 and is not in Gal 3:6-14.'], ['“the Father, and of the Son, and of the Holy Ghost”', 'No. Not in Gal 3:6-14 in that form.'], ['“I am with you alway”', 'No. That is Mt 28:20.']]);
+
 // ---- sections ----
 const D = () => DAYS[P.day-1];
 function passageHTML(d){ d = d || D(); if(d.paras) return d.paras.map(pp => '<p>' + pp.map(v => `<sup>${v[0]}</sup>${v[1]} `).join('') + '</p>').join(''); return d.B.map((s,i) => { const e = (d.B[i+1] || d.V.length+1) - 1; let h = '<p>'; for(let n = s; n <= e; n++) h += `<sup>${n}</sup>${d.V[n-1]} `; return h + '</p>'; }).join(''); }
@@ -304,7 +386,7 @@ function buildQ(){
   const d = P.day;
   const rev = Object.keys(P.cards).filter(id => item(id) && isDue(P.cards[id]) && (item(id).day !== d || S.previewDue)).sort((a,b) => P.cards[a].due - P.cards[b].due).slice(0, S.reviewsPerDay);
   rev.forEach(id => { delete P.qa[id]; });
-  const fresh = ITEMS.filter(it => it.day === d && wanted(it) && !rev.includes(it.id) && (!P.cards[it.id] || answered(it.id))).sort((a,b) => (b.first?1:0) - (a.first?1:0));
+  const fresh = ITEMS.filter(it => it.day === d && wanted(it) && !rev.includes(it.id) && (!P.cards[it.id] || answered(it.id))).sort((a,b) => (b.first?1:0) - (a.first?1:0) || (b.hand?1:0) - (a.hand?1:0));
   P.queue = [...rev.map(id => ({id, rv:1})), ...fresh.map(it => ({id:it.id}))]; P.qi = 0; P.qDay = d;
 }
 const ensureQ = () => { if(!P.queue || P.qDay !== P.day) buildQ(); };
