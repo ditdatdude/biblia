@@ -1196,7 +1196,6 @@ const DEF = {minLevel:'medium', reviewsPerDay:4, intervals:'1,3,7,21,60', previe
 const P0 = () => ({view:'read', sec:'test', day:1, doneDays:[], qDay:0, qi:0, queue:null, qa:{}, cz:{}, rt:{}, kw:{}, cards:{}, sess:null, log:[]});
 let S = {...DEF}, P = P0();
 try { const j = JSON.parse(localStorage.getItem(KEY) || 'null'); if(j && j.settings && j.progress){ S = {...DEF, ...j.settings}; P = {...P0(), ...j.progress}; } } catch(e){}
-if(P.queue && P.queue.some(x => !item(x.id))) P.queue = null;
 if(!['read','learn'].includes(P.view)) P.view = 'read';
 if(!P.sec || !['test','progress','settings',...HELP_SECS.map(x => x[0])].includes(P.sec)) P.sec = 'test';
 // ---- sessions: a session ends after 30 minutes without activity; time counts only gaps up to 5 min (reading) or 2 min (one question) ----
@@ -1220,6 +1219,7 @@ function setOpt(k,v){ S[k] = v; P.queue = null; persist(); }
 
 // ---- cards and scheduling ----
 const item = id => ITEMS.find(x => x.id === id);
+if(P.queue && P.queue.some(x => !item(x.id))) P.queue = null;   // saved test from an older version
 function ivals(){ const a = String(S.intervals).split(',').map(parseFloat).filter(x => x > 0); return a.length ? a : [1,3,7,21,60]; }
 function schedule(id, correct){ const iv = ivals(), c = P.cards[id]; const box = !c ? 1 : correct ? Math.min(c.box + 1, iv.length) : 1; P.cards[id] = {box, due: Date.now() + iv[box-1]*DAY_MS, ok: correct}; }
 const isDue = c => S.previewDue || c.due <= Date.now();
