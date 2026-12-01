@@ -1,0 +1,608 @@
+book,segment_title,start,end,words
+Matt,The Genealogy of Christ,1:1,1:17,275
+Matt,The Annunciation to Joseph and the Birth of Jesus,1:18,1:25,161
+Matt,The Wise Men from the East,2:1,2:12,220
+Matt,The Flight into Egypt and the Return to Nazareth,2:13,2:23,237
+Matt,The Ministry of John the Baptist,3:1,3:12,234
+Matt,The Baptism of Jesus,3:13,3:17,93
+Matt,The Temptation in the Wilderness,4:1,4:11,185
+Matt,The Beginning of the Galilean Ministry,4:12,4:17,81
+Matt,The Call of the Four,4:18,4:25,163
+Matt,The Sermon on the Mount,5:1,7:29,1989
+Matt,The Healing of the Leper,8:1,8:4,62
+Matt,The Centurion of Capernaum,8:5,8:13,165
+Matt,Various Miracles of Healing,8:14,8:17,66
+Matt,The Discipleship of Christ,8:18,8:22,81
+Matt,The Storm on the Lake,8:23,8:27,73
+Matt,Jesus and the Gadarenes,8:28,8:34,135
+Matt,The Healing of the Palsied Man,9:1,9:8,127
+Matt,The Call of Matthew and His Feast,9:9,9:17,196
+Matt,The Daughter of Jairus,9:18,9:26,138
+Matt,Further Miracles of That Day,9:27,9:34,112
+Matt,Continuation of Christ's Teaching and Healing Ministry,9:35,9:38,71
+Matt,The Missionary Discourse,10:1,10:42,722
+Matt,John the Baptist's Disciples Come to Jesus,11:1,11:6,84
+Matt,Christ's Testimony Concerning John,11:7,11:19,201
+Matt,The Woe upon the Galilean Cities,11:20,11:24,93
+Matt,The Gospel Call,11:25,11:30,114
+Matt,The Lord of Food on the Sabbath,12:1,12:8,136
+Matt,The Lord of Healing on the Sabbath,12:9,12:13,79
+Matt,The Enmity of the Pharisees and Christ's Answer,12:14,12:21,102
+Matt,Jesus Teaches that A Kingdom Divided Will Not Stand,12:22,12:37,309
+Matt,The Sign from Heaven and a Warning,12:38,12:45,189
+Matt,Christ's Relatives,12:46,12:50,90
+Matt,The Parable of the Sower,13:1,13:9,131
+Matt,The Parable of the Sower Explained,13:10,13:23,283
+Matt,"The Parable of the Tares, and Others",13:24,13:35,244
+Matt,"The Parable of the Tares, and Others Explained",13:36,13:52,309
+Matt,A Visit to Nazareth,13:53,13:58,107
+Matt,The Death of John the Baptist,14:1,14:12,170
+Matt,The Feeding of the Five Thousand,14:13,14:21,158
+Matt,Christ Walks on the Sea,14:22,14:36,230
+Matt,A Lesson Concerning Defilement,15:1,15:20,280
+Matt,The Syrophoenician Woman,15:21,15:28,139
+Matt,Christ Teaches and Feeds Four Thousand,15:29,15:39,193
+Matt,The Demand for a Sign,16:1,16:4,71
+Matt,The Leaven of the Pharisees,16:5,16:12,109
+Matt,Christ the Son of the Living God,16:13,16:20,157
+Matt,Christ's First Prophecy Concerning His Passion,16:21,16:28,189
+Matt,The Transfiguration of Christ,17:1,17:13,232
+Matt,The Healing of a Boy with a Demon,17:14,17:20,133
+Matt,Christ Foretells His Passion,17:22,17:23,30
+Matt,Christ Pays the Temple-Tax,17:24,17:27,99
+Matt,Jesus Teaches on The Greatest in the Kingdom of Heaven,18:1,18:20,421
+Matt,Parable of the Unmerciful Servant,18:21,18:35,246
+Matt,On Marriage and Divorce,19:1,19:12,213
+Matt,Christ Blessing Little Children,19:13,19:15,45
+Matt,The Dangers of Riches,19:16,19:26,179
+Matt,Jesus Teaches on The Reward of the Apostles,19:27,20:16,330
+Matt,Christ Again Foretells His Passion,20:17,20:19,53
+Matt,The Requests of the Sons of Zebedee,20:20,20:28,167
+Matt,Healing of Two Blind Men,20:29,20:34,79
+Matt,Christ's Entry into Jerusalem,21:1,21:11,190
+Matt,Christ Visits the Temple,21:12,21:16,106
+Matt,The Cursing of the Fig-Tree,21:17,21:22,110
+Matt,The Authority of Christ; The Parable of the Two Sons and the Wicked Husbandmen,21:23,21:46,458
+Matt,The Parable of the Marriage Feast,22:1,22:14,223
+Matt,The Question Concerning Tribute,22:15,22:22,114
+Matt,The Question of the Sadducees,22:23,22:33,163
+Matt,The Silencing of the Pharisees,22:34,22:46,159
+Matt,Jesus Warns About the Pharisees,23:1,23:39,652
+Matt,The Olivet Discourse,24:1,25:46,1573
+Matt,Jesus Predicts Crucifixion,26:1,26:2,31
+Matt,Leaders Conspire,26:3,26:5,39
+Matt,A Woman Anoints Jesus,26:6,26:13,109
+Matt,Judas Bargains for Jesus,26:14,26:16,35
+Matt,Jesus Gives Instructions for Supper,26:17,26:19,61
+Matt,The Passover Meal,26:20,26:25,95
+Matt,The Institution of the Lord's Supper,26:26,26:29,79
+Matt,On the Way to Gethsemane,26:30,26:35,95
+Matt,Events at Gethsemane,26:36,26:46,194
+Matt,The Betrayal and Arrest,26:47,26:56,189
+Matt,The Trial Before Caiaphas,26:57,26:68,196
+Matt,The Denial of Peter,26:69,26:75,116
+Matt,The End of Judas,27:1,27:10,146
+Matt,The Trial Before Pilate,27:11,27:30,313
+Matt,The Crucifixion and Death of Christ,27:31,27:56,385
+Matt,The Burial of Christ,27:57,27:66,161
+Matt,The Resurrection of Christ,28:1,28:10,173
+Matt,The Resurrection of Christ,28:11,28:15,73
+Matt,The Great Missionary Command,28:16,28:20,81
+Mark,The Ministry of John the Baptist,1:1,1:8,128
+Mark,The Baptism and Temptation of Christ,1:9,1:13,83
+Mark,The Beginning of His Ministry,1:14,1:20,117
+Mark,Ministry in Capernaum,1:21,1:34,212
+Mark,Jesus Prays in a Solitary Place,1:35,1:39,63
+Mark,The Healing of a Leper,1:40,1:45,98
+Mark,Healing the Palsied Man,2:1,2:12,196
+Mark,The Calling of Levi and the Dinner at His House,2:13,2:17,108
+Mark,New Wine into Old Wineskins,2:18,2:22,129
+Mark,The Lord of the Sabbath,2:23,2:28,108
+Mark,Healing the Withered Hand,3:1,3:6,94
+Mark,Miracles by the Seaside,3:7,3:12,103
+Mark,Jesus Appoints the Twelve,3:13,3:19,90
+Mark,Discourse on the Casting Out of Demons,3:20,3:35,252
+Mark,The Parable of the Sower,4:1,4:9,151
+Mark,Teaching the Disciples by Means of Parables,4:10,4:34,417
+Mark,Christ Stilling the Tempest,4:35,4:41,120
+Mark,The Healing of a Demon-Possessed Man,5:1,5:20,325
+Mark,Raising of the Daughter of Jairus,5:21,5:43,374
+Mark,Jesus at Nazareth,6:1,6:6,126
+Mark,The Mission of the Twelve,6:6,6:13,106
+Mark,Death of John the Baptist,6:14,6:29,302
+Mark,The Feeding of the Five Thousand,6:30,6:44,236
+Mark,Christ Walking on the Sea and His Return to Galilee,6:45,6:56,211
+Mark,"Concerning Ceremonial Washings, Christ's Denunciation of the Pharisees",7:1,7:23,359
+Mark,The Syrophoenician Woman,7:24,7:30,130
+Mark,Healing of the Deaf Man,7:31,7:37,114
+Mark,The Feeding of the Four Thousand,8:1,8:10,146
+Mark,The Pharisees Ask for a Sign,8:11,8:13,47
+Mark,The Leaven of the Pharisees,8:14,8:21,105
+Mark,The Blind Man of Bethsaida,8:22,8:26,80
+Mark,The Identity of the Son of Man,8:27,8:33,144
+Mark,Jesus the Christ and His Service,8:34,9:1,135
+Mark,The Transfiguration of Jesus,9:2,9:13,208
+Mark,Casting Out an Unclean Spirit,9:14,9:29,270
+Mark,The Last Discourses of Christ in Galilee,9:30,9:50,356
+Mark,A Question concerning Divorce,10:1,10:12,147
+Mark,Jesus Blesses Little Children,10:13,10:16,64
+Mark,The Rich Young Man,10:17,10:31,281
+Mark,Jesus Turns Toward Jerusalem,10:32,10:34,73
+Mark,Priority in Christ's Kingdom,10:35,10:45,190
+Mark,The Healing of Bartimaeus,10:46,10:52,123
+Mark,Christ's Entry into Jerusalem,11:1,11:11,185
+Mark,The Miracle of the Fig-Tree,11:12,11:25,253
+Mark,The Question concerning Christ's Authority,11:27,11:33,125
+Mark,The Parable of the Vineyard,12:1,12:12,181
+Mark,The Pharisees and Herodians Ask About Paying Taxes to Caesar,12:13,12:17,106
+Mark,The Sadducees Question Jesus About the Resurrection,12:18,12:27,169
+Mark,The Greatest Commandment,12:28,12:34,153
+Mark,Jesus Condemns the Teachers of the Law,12:35,12:44,182
+Mark,Christ Foretells the Destruction of Jerusalem and the End of the World,13:1,13:37,603
+Mark,The Teachers of the Law Scheme,14:1,14:2,35
+Mark,The Anointing of Jesus,14:3,14:9,124
+Mark,Judas Promises to Betray Jesus,14:10,14:11,30
+Mark,The Preparation for the Passover,14:12,14:16,99
+Mark,The Celebration of the Passover,14:17,14:25,152
+Mark,Jesus Predicts Peter's Denials,14:26,14:31,87
+Mark,Jesus Prays in Gethsemane,14:32,14:42,181
+Mark,The Capture of Jesus,14:43,14:52,141
+Mark,The Trial Before the High Priest,14:53,14:65,222
+Mark,The Denial of Peter,14:66,14:72,125
+Mark,Jesus before Pilate,15:1,15:5,71
+Mark,Pilate before the Crowd,15:6,15:15,124
+Mark,Jesus before the Soldiers,15:16,15:20,69
+Mark,The Crucifixion and Death of Christ,15:21,15:39,259
+Mark,The Burial of Jesus,15:40,15:47,144
+Mark,The Resurrection of Jesus,16:1,16:8,136
+Mark,The Appearances and the Ascension of Jesus,16:9,16:99,200
+Luke,The Preface to the Gospel,1:1,1:4,42
+Luke,The Announcement of John the Baptist's Birth,1:5,1:22,332
+Luke,Elizabeth Conceives,1:23,1:25,44
+Luke,The Annunciation to Mary,1:26,1:38,209
+Luke,Mary's Visit to Elizabeth,1:39,1:56,232
+Luke,The Birth of John the Baptist and Zechariah's Song,1:57,1:80,326
+Luke,The Birth of Jesus,2:1,2:7,104
+Luke,The Adoration of the Shepherds,2:8,2:20,206
+Luke,The Circumcision and Presentation of Christ,2:21,2:40,342
+Luke,The Christ-Child in the Temple,2:41,2:52,196
+Luke,The Ministry of John the Baptist,3:1,3:20,380
+Luke,The Baptism of Christ,3:21,3:22,43
+Luke,The Genealogy of Christ,3:23,3:38,165
+Luke,The Temptation of Christ,4:1,4:13,204
+Luke,The Beginning of Christ's Ministry and His Teaching in Nazareth,4:14,4:32,329
+Luke,Healing of a Demoniac,4:33,4:37,92
+Luke,Jesus Heals Many,4:38,4:44,144
+Luke,The Miraculous Draught of Fishes and the Call of the First Disciples,5:1,5:11,207
+Luke,The Healing of a Leper,5:12,5:16,98
+Luke,The Healing of a Paralytic,5:17,5:26,212
+Luke,The Call of Levi and the Discourse Concerning Christ's Ministry,5:27,5:39,234
+Luke,Disputes Concerning Sabbath Observance,6:1,6:11,207
+Luke,The Twelve Apostles,6:12,6:16,76
+Luke,Miracles of Healing and Preaching,6:17,6:49,641
+Luke,The Centurion of Capernaum,7:1,7:10,186
+Luke,Raising of the Widow's Son,7:11,7:17,126
+Luke,The Embassy of John the Baptist,7:18,7:35,305
+Luke,The First Anointing of Jesus,7:36,7:50,273
+Luke,Teaching in Parables,8:1,8:18,358
+Luke,Jesus' Mother and Brothers,8:19,8:21,54
+Luke,The Storm on the Sea,8:22,8:25,94
+Luke,In the Country of the Gadarenes,8:26,8:39,293
+Luke,The Woman with an Issue and the Daughter of Jairus,8:40,8:56,280
+Luke,The Mission of the Twelve,9:1,9:6,91
+Luke,Herod Hears about Jesus,9:7,9:9,52
+Luke,The Feeding of the Five Thousand,9:10,9:17,164
+Luke,Peter's Confession and Christ's Answer,9:18,9:27,197
+Luke,The Transfiguration,9:28,9:36,178
+Luke,The Healing of the Epileptic Boy,9:37,9:45,178
+Luke,Lessons in Humility,9:46,9:50,98
+Luke,Opposition in Samaria,9:51,9:56,74
+Luke,True Discipleship of Christ,9:57,9:62,116
+Luke,The Mission of the Seventy,10:1,10:24,463
+Luke,The Good Samaritan,10:25,10:37,228
+Luke,Mary and Martha,10:38,10:42,95
+Luke,A Lesson in Prayer,11:1,11:13,235
+Luke,Christ Casts Out a Demon and Rebukes The Generation,11:14,11:36,440
+Luke,Woes upon the Pharisees and Lawyers,11:37,11:52,282
+Luke,The Teaching of the Kingdom,11:53,13:9,1234
+Luke,The Crippled Woman Healed,13:10,13:21,225
+Luke,Few Are Saved,13:22,13:30,160
+Luke,Some Pharisees Warn Jesus,13:31,13:35,109
+Luke,Christ the Guest of a Pharisee,14:1,14:24,418
+Luke,The Obligations of Christ's Discipleship,14:25,14:35,192
+Luke,Parables and Teaching,15:1,17:10,1331
+Luke,The Ten Lepers,17:11,17:19,116
+Luke,Concerning the Kingdom of God and the Coming of Christ,17:20,17:37,279
+Luke,The Unjust Judge,18:1,18:8,138
+Luke,The Pharisee and the Publican,18:9,18:14,117
+Luke,Christ Blesses Little Children,18:15,18:17,57
+Luke,Denying All for Christ's Sake,18:18,18:30,200
+Luke,The Lord's Third Prediction of His Passion,18:31,18:34,61
+Luke,The Blind Man of Jericho,18:35,18:43,108
+Luke,Zacchaeus the Publican,19:1,19:10,147
+Luke,The Parable of the Talents,19:11,19:28,288
+Luke,Jesus Procures a Donkey,19:29,19:36,115
+Luke,Christ's Entry into Jerusalem,19:37,19:44,143
+Luke,Cleansing the Temple,19:45,19:48,61
+Luke,The Authority of Jesus,20:1,20:8,118
+Luke,Parable of the Wicked Tenants,20:9,20:19,198
+Luke,The Pharisees Confounded,20:20,20:26,104
+Luke,The Sadducees Confounded,20:27,20:44,232
+Luke,Devouring Widows Houses,20:45,21:4,105
+Luke,The Destruction of Jerusalem and the End of the World,21:5,21:38,529
+Luke,Judas Agrees to Betray Jesus,22:1,22:6,68
+Luke,"The Preparation for, and the Celebration of, the Passover",22:7,22:38,515
+Luke,The Walk to Gethsemane and the Agony,22:39,22:46,114
+Luke,Jesus Arrested,22:47,22:53,124
+Luke,The Denial of Peter,22:54,22:62,142
+Luke,The Guards Mistreat Jesus,22:63,22:65,27
+Luke,Christ before the Council of the Elders,22:66,22:71,94
+Luke,The Trial Before Pilate,23:1,23:25,372
+Luke,The Crucifixion and Death of Christ,23:26,23:49,374
+Luke,Jesus Buried,23:50,23:56,99
+Luke,The Resurrection of Christ,24:1,24:12,176
+Luke,The Emmaus Disciples and the Last Appearances of Christ,24:13,24:53,641
+John,The Word Became Flesh,1:1,1:18,252
+John,The Pharisees Question John the Baptist,1:19,1:28,157
+John,John Meets Jesus,1:29,1:34,115
+John,The First Disciples of Jesus,1:35,1:42,136
+John,Jesus Calls Philip and Nathaniel,1:43,1:51,168
+John,The Marriage at Cana,2:1,2:12,208
+John,The Purging of the Temple and Its Results,2:13,2:25,222
+John,The Visit of Nicodemus,3:1,3:21,394
+John,John's Second Testimony of Christ,3:22,3:36,259
+John,Christ and the Woman of Samaria,4:1,4:26,444
+John,The Samaritans Believe,4:27,4:42,264
+John,The Healing of the Nobleman's Son,4:43,4:54,222
+John,The Sick Man of Bethesda,5:1,5:16,267
+John,Jesus Defends Himself Against Jews Persecuting Him,5:17,5:47,554
+John,The Feeding of the Five Thousand,6:1,6:14,217
+John,Christ Walks on the Sea,6:15,6:21,106
+John,Christ the Bread of Life,6:22,6:71,915
+John,The Unbelief of Christ's Brothers,7:1,7:9,148
+John,Jesus Is Sought at the Festival,7:10,7:13,66
+John,Jesus at the Festival,7:14,7:44,528
+John,The Jewish Elites Disbelieve,7:45,7:53,120
+John,The Woman Taken in Adultery,8:1,8:11,183
+John,Jesus the Light of the World,8:12,8:59,904
+John,Healing of the Man That was Born Blind,9:1,9:34,581
+John,Jesus the Good Shepherd,9:35,10:21,477
+John,Christ's Sermon at the Feast of Dedication,10:22,10:39,282
+John,Jesus Returns to the Other Side of the Jordan,10:40,10:42,46
+John,Jesus Hears of Lazarus,11:1,11:16,248
+John,Martha Confronts Jesus,11:17,11:27,161
+John,Jesus at the Tomb of Lazarus,11:28,11:46,323
+John,The Council concerning Christ's Removal,11:47,11:54,149
+John,Many Seek Jesus at the Festival,11:55,11:57,61
+John,The Anointing of Jesus,12:1,12:11,191
+John,Christ's Entry into Jerusalem,12:12,12:19,139
+John,Some Greeks Seek Jesus but Many Disbelieve,12:20,12:50,560
+John,Jesus Washes the Disciples' Feet,13:1,13:20,357
+John,Jesus Reveals His Betrayor,13:21,13:30,159
+John,Jesus Teaches at the Last Supper,13:31,16:33,1801
+John,Christ's Great Sacerdotal Prayer,17:1,17:26,498
+John,The Arrest of Jesus,18:1,18:14,248
+John,Peter's First Denial,18:15,18:18,98
+John,The High Priest Questions Jesus,18:19,18:24,100
+John,Peter's Second and Third Denials,18:25,18:27,55
+John,The Trial Before Pilate,18:28,19:18,621
+John,The Jews Protest Pilate's Sign,19:19,19:22,74
+John,The Soldiers Divide Jesus's Clothes,19:23,19:24,67
+John,Jesus Entrusts His Mother and Dies,19:25,19:30,109
+John,The Burial of Jesus,19:31,19:42,232
+John,Easter Morning,20:1,20:18,334
+John,The Appearance to the Hidden Disciples,20:19,20:23,90
+John,The Appearance to Thomas,20:24,20:31,191
+John,The Appearance of Christ at the Sea of Tiberias,21:1,21:14,274
+John,The Test of Peter's Love,21:15,21:25,268
+Acts,The Ascension of Jesus,1:1,1:11,214
+Acts,The Election of Matthias,1:12,1:26,291
+Acts,The Pentecost Miracle,2:1,2:13,194
+Acts,The Sermon of Peter and Its Effect,2:14,2:47,637
+Acts,The Healing of the Lame Man,3:1,3:11,197
+Acts,The Address of Peter in the Temple,3:12,3:26,299
+Acts,Peter and John before the Council,4:1,4:22,386
+Acts,The Prayer and the Further Establishment of the Congregation,4:23,4:37,298
+Acts,Ananias and Sapphira,5:1,5:11,206
+Acts,The Prosperity of the Church,5:12,5:16,87
+Acts,"The Imprisonment, Deliverance, and Defense of the Apostles",5:17,5:42,479
+Acts,The Choosing of the First Deacons,6:1,6:8,152
+Acts,The Testimony of Stephen,6:9,6:15,126
+Acts,The Defense of Stephen and His Death,7:1,7:60,1116
+Acts,The Gospel Planted in Samaria,8:1,8:25,416
+Acts,The Ethiopian Eunuch,8:26,8:40,278
+Acts,The Conversion and Early Labors of Paul,9:1,9:31,559
+Acts,Two Miracles Performed by Peter,9:32,9:43,222
+Acts,Cornelius the Centurion,10:1,10:48,837
+Acts,Jewish Brethren Rejoice that Gentiles Granted Repentance,11:1,11:18,311
+Acts,The Establishment of the Congregation at Antioch,11:19,11:30,216
+Acts,Herod Persecutes the Church at Jerusalem and is Punished by God,12:1,12:25,491
+Acts,Paul and Barnabas on the Island of Cyprus,13:1,13:12,230
+Acts,"At Antioch, in Pisidia",13:13,13:52,701
+Acts,Paul and Barnabas at Iconium and Lystra,14:1,14:18,316
+Acts,The Return Journey to Syria,14:19,14:28,158
+Acts,The Convention at Jerusalem,15:1,15:35,598
+Acts,The Beginning of Paul's Second Missionary Journey,15:36,15:41,93
+Acts,Paul and Silas in Asia Minor,16:1,16:10,176
+Acts,Paul and His Companions at Philippi,16:11,16:40,540
+Acts,Paul and Silas in Thessalonica and Berea,17:1,17:14,280
+Acts,Paul in Athens,17:15,17:34,395
+Acts,Paul at Corinth,18:1,18:17,311
+Acts,The Return Trip to Antioch and the Beginning of the Third Journey,18:18,18:28,199
+Acts,Paul's Work at Ephesus,19:1,19:20,364
+Acts,The Tumult of Demetrius,19:21,19:40,389
+Acts,The Journey to Macedonia and Back to Miletus,20:1,20:16,292
+Acts,Paul and the Elders of Ephesus,20:17,20:38,384
+Acts,The Trip to Jerusalem,21:1,21:16,299
+Acts,The Uprising against Paul,21:17,21:39,476
+Acts,Paul Address in Hebrew,21:40,22:21,408
+Acts,Paul and the Chief Captain,22:22,22:30,184
+Acts,The Hearing in the Presence of the Sanhedrin,23:1,23:11,228
+Acts,The Plot to Kill Paul,23:12,23:22,233
+Acts,Paul Brought to Caesarea,23:23,23:35,198
+Acts,Paul's Trial Before Felix,24:1,24:21,331
+Acts,Paul Retained a Prisoner,24:22,24:27,127
+Acts,Paul Appeals to Caesar,25:1,25:12,223
+Acts,Agrippa and Bernice in Caesarea,25:13,25:27,307
+Acts,The Hearing before Agrippa,26:1,26:32,591
+Acts,The Voyage from Caesarea to Melita,27:1,27:44,752
+Acts,The Journey from Melita to Rome,28:1,28:16,291
+Acts,Two Years at Rome,28:17,28:31,307
+Rom,The Salutation of the Letter,1:1,1:7,93
+Rom,The Introduction to the Letter,1:8,1:15,143
+Rom,The Theme of the Letter,1:16,1:17,37
+Rom,The Moral Decay of the Gentile World,1:18,1:32,270
+Rom,God's Righteous Judgment,2:1,2:10,168
+Rom,The Necessity of Keeping the Law Properly,2:11,2:29,281
+Rom,Man's Guilt and God's Righteousness,3:1,3:8,139
+Rom,The Scriptural Proof for the Universal Guilt of Mankind,3:9,3:20,133
+Rom,Justification by Faith,3:21,3:31,157
+Rom,The Righteousness of God Demonstrated from History,4:1,4:25,400
+Rom,The Blessed Consequences of Justification,5:1,5:11,184
+Rom,The First and the Second Adam,5:12,5:21,248
+Rom,Sanctification as a Fruit of Justification,6:1,6:14,209
+Rom,The Service of Righteousness,6:15,6:23,158
+Rom,Freedom from the Law,7:1,7:6,136
+Rom,The Purpose of the Law and Its Effect,7:7,7:25,332
+Rom,The Life in the Spirit,8:1,8:17,288
+Rom,Comfort in the Manifold Afflictions of this Life,8:18,8:39,365
+Rom,The Distinction between the True and the False Israel,9:1,9:13,204
+Rom,The Divine Sovereignty and Its Result,9:14,9:29,262
+Rom,Israel's Unbelief,9:30,10:21,393
+Rom,A Remnant of Israel Saved,11:1,11:10,173
+Rom,An Admonition and Encouragement to Gentiles and Jews,11:11,11:36,406
+Rom,The Christian's Life a Reasonable Service to God,12:1,12:21,304
+Rom,Obedience to the Government,13:1,13:7,144
+Rom,"Love toward One's Neighbor, the Walk in the Light",13:8,13:14,126
+Rom,The Conduct of Christians toward Such as Are Weak in Faith,14:1,14:23,379
+Rom,An Admonition to Patience and Harmony,15:1,15:13,212
+Rom,The Epilog of the Letter,15:14,15:33,331
+Rom,"A Recommendation, Greetings, and a Final Admonition",16:1,16:27,425
+1Cor,Salutation and Thanksgiving,1:1,1:9,138
+1Cor,A Reproof of Disharmony,1:10,1:16,117
+1Cor,The Wisdom of God and the Foolishness of Men,1:17,1:31,241
+1Cor,The Preaching of the Cross,2:1,2:16,288
+1Cor,A Reproof of Spiritual Pride,3:1,3:23,340
+1Cor,The Work of the Ministers of Christ,4:1,4:21,346
+1Cor,The Necessity of Church Discipline,5:1,5:13,220
+1Cor,Lawsuits against Believers,6:1,6:11,173
+1Cor,The Necessity of Keeping the Body Undefiled,6:12,6:20,162
+1Cor,Instructions with Regard to Marriage,7:1,7:40,686
+1Cor,Christian Liberty in the Matter of Eating Meat Offered to Idols,8:1,8:13,225
+1Cor,Paul the Free Servant of Christ,9:1,9:27,450
+1Cor,A Warning against Carnal Security,10:1,10:13,196
+1Cor,Conduct toward the Weak,10:14,10:33,267
+1Cor,Conduct in Public Worship,11:1,11:34,531
+1Cor,Of the Use and Purpose of Spiritual Gifts,12:1,12:31,470
+1Cor,A Psalm of Love,13:1,13:13,197
+1Cor,The Use of Spiritual Gifts in Public Worship,14:1,14:40,606
+1Cor,Of the Resurrection of the Dead,15:1,15:58,844
+1Cor,Concluding Admonitions,16:1,16:24,323
+2Cor,"Address, Thanksgiving, and Consolation",1:1,1:11,232
+2Cor,Paul's Vindication of His Conduct and Life,1:12,1:24,255
+2Cor,Paul's Apostolic Kindness,2:1,2:11,170
+2Cor,Paul's Triumph in Christ,2:12,2:17,115
+2Cor,The Glory of the New Testament Ministry,3:1,3:18,296
+2Cor,The Gospel-Message of Light and Life,4:1,4:18,320
+2Cor,Paul's Longing for the Future Glory,5:1,5:10,149
+2Cor,Paul an Ambassador of Christ,5:11,5:21,189
+2Cor,Paul's Ministry in the Midst of Difficulties,6:1,6:10,143
+2Cor,Admonition to Flee the Fellowship of Unbelievers,6:11,6:18,123
+2Cor,Paul's Consolation and Joy because of the Corinthians,7:1,7:16,327
+2Cor,Paul's Tactful Appeal and Recommendation,8:1,8:24,410
+2Cor,Paul's Final Instructions Concerning the Collection,9:1,9:15,284
+2Cor,Paul's Apostolic Authority,10:1,10:18,311
+2Cor,The True Apostle and the False Teachers,11:1,11:15,243
+2Cor,Paul's Boast of His Apostolic Calling,11:16,11:33,256
+2Cor,Paul's Boast of His Weakness,12:1,12:10,190
+2Cor,What Paul Expects of the Corinthians,12:11,12:21,220
+2Cor,A Concluding Admonition and Greetings,13:1,13:13,236
+Gal,Introductory Greeting and Doxology,1:1,1:5,75
+Gal,Paul's Reason for Writing the Epistle,1:6,1:10,84
+Gal,Paul Called by God,1:11,1:24,203
+Gal,Further Confirmation of Paul's Apostleship,2:1,2:10,177
+Gal,"Paul's Reproof of Peter, and the Lessons Drawn Therefrom",2:11,2:21,209
+Gal,"Salvation Is Not of Works, but by Faith",3:1,3:18,293
+Gal,Proofs for the Liberty of a Christian from the Nature and Meaning of the Law,3:19,3:29,162
+Gal,The Sonship of the Believers Opposed to the Bondage of the Law,4:1,4:31,445
+Gal,Christian Liberty an Incentive to Holiness of Life,5:1,5:26,313
+Gal,An Admonition to Serve One's Neighbor in Love,6:1,6:10,146
+Gal,Concluding Remarks,6:11,6:18,121
+Eph,Salutation,1:1,1:2,30
+Eph,The Blessings of Eternal Election,1:3,1:14,202
+Eph,Prayer for Spiritual Enlightenment,1:15,1:23,169
+Eph,The Church as the Sum Total of Men Saved by Grace,2:1,2:22,362
+Eph,The Ministry of Paul for the Edification of the Church,3:1,3:21,324
+Eph,"Admonitions to Unity, Perfection in Knowledge, Holiness, and Peace",4:1,4:32,482
+Eph,"A Warning, Principally against the Sins of Uncleanness",5:1,5:21,266
+Eph,The Duties of Husbands and Wives and the Relation of Christ to the Church,5:22,5:33,190
+Eph,"The Duties of Children, of Parents, of Servants",6:1,6:9,138
+Eph,The Christian's Spiritual Armor and Its Use,6:10,6:20,190
+Eph,Concluding Remarks and Greeting,6:21,6:24,66
+Phil,The Address and Salutation,1:1,1:2,32
+Phil,The Apostle's Personal Feeling toward the Philippian Christians,1:3,1:11,144
+Phil,"Paul's Present Circumstances, Experiences, and Expectations",1:12,1:26,244
+Phil,An Admonition to Constancy and True Unity,1:27,1:30,82
+Phil,The Need of Loving Humility,2:1,2:4,58
+Phil,The Example of Christ's Humility,2:5,2:11,85
+Phil,Work Out Your Salvation with Fear and Trembling,2:12,2:18,115
+Phil,Recommendation of Timothy and Epaphroditus,2:19,2:30,173
+Phil,The Dangers of Judaistic Teaching,3:1,3:11,178
+Phil,Pursuing the Goal,3:12,3:21,162
+Phil,Firmness and Unanimity Enjoined,4:1,4:3,53
+Phil,The Rejoicing of the Christians Especially in Their Fellowship with Christ,4:4,4:9,101
+Phil,Acknowledgment of the Kindness of the Philippians,4:10,4:20,169
+Phil,Greetings and Conclusion,4:21,4:23,34
+Col,The Opening Salutation,1:1,1:2,28
+Col,Paul's Prayer of Thanksgiving and Intercession,1:3,1:8,102
+Col,The Work of the Exalted Christ through the Medium of the Ministry,1:9,1:29,408
+Col,A Warning against Error,2:1,2:7,115
+Col,"Christ's Work for His Church, Resulting in Sanctification",2:8,2:23,272
+Col,The Affections of the Christians Set on Things Above,3:1,3:4,53
+Col,Putting Off the Old Man and Putting On the New,3:5,3:11,96
+Col,The Rule of God's Peace and Its Effect on Various Stations in Life,3:12,4:1,233
+Col,Concluding Admonitions,4:2,4:6,61
+Col,"Personal Matters, Greetings, and Concluding Salutation",4:7,4:18,207
+1Thess,Introduction and Thanksgiving,1:1,1:1,19
+1Thess,A Recommendation of the Congregation's Attitude,1:2,1:10,192
+1Thess,Paul's Manner of Working in Thessalonica,2:1,2:12,212
+1Thess,The Manner in Which the Thessalonians Received the Gospel,2:13,2:20,178
+1Thess,Various Proofs of Paul's Love for the Thessalonians,3:1,3:13,247
+1Thess,Warning Regarding Various Sins,4:1,4:12,191
+1Thess,Information about the Resurrection of the Dead,4:13,4:18,117
+1Thess,Christian Watchfulness with Reference to the Last Day,5:1,5:11,152
+1Thess,Concluding Admonitions and Greeting,5:12,5:28,165
+2Thess,Introductory Salutation,1:1,1:2,27
+2Thess,Paul's Prayer of Thanksgiving and Intercession,1:3,1:12,207
+2Thess,The Man of Sin and the Mystery of Iniquity,2:1,2:17,315
+2Thess,Concluding Exhortations and Greeting,3:1,3:18,273
+1Tim,Address and Greeting,1:1,1:2,32
+1Tim,Warning Against False Teachers,1:3,1:7,64
+1Tim,The Real Purpose of the Law,1:8,1:11,56
+1Tim,Paul's Praise for the Grace which He has Experienced,1:12,1:17,109
+1Tim,A Warning against Apostasy,1:18,1:20,45
+1Tim,An Admonition to Pray for All Men on the Basis of Christ's Atoning Death,2:1,2:7,89
+1Tim,The Station and Calling of Christian Women,2:8,2:15,96
+1Tim,"The Office of a Bishop, or Overseer",3:1,3:7,85
+1Tim,The Office of Deacons,3:8,3:13,66
+1Tim,The Purpose of Paul's Letter and a Doxology,3:14,3:16,55
+1Tim,The False Doctrines of the Last Days and Their Refutation,4:1,4:5,62
+1Tim,The Personal Conduct of Timothy,4:6,4:16,159
+1Tim,"The Pastoral Care of the Aged, the Young, the Widows",5:1,5:8,97
+1Tim,The Care of Widows on the Part of the Congregation,5:9,5:16,106
+1Tim,Rules of Conduct with Regard to the Elders of the Congregation,5:17,6:2,173
+1Tim,A Description Characterizing the Errorists,6:3,6:5,50
+1Tim,The Sin of Avarice and Its Results,6:6,6:10,69
+1Tim,The Conduct of the True Christian and Its Reward,6:11,6:16,106
+1Tim,Final Admonitions and Conclusion,6:17,6:21,69
+2Tim,Address and Salutation,1:1,1:2,29
+2Tim,Paul Reminds Timothy of His Early Training and Its Obligations | An Admonition to Steadfastness,1:3,1:14,227
+2Tim,Paul's Sorrowful and Cheerful Experiences,1:15,1:18,61
+2Tim,Admonition to Faithfulness in the Ministry,2:1,2:7,77
+2Tim,An Admonition to Faithfulness in Faith and Christian Conduct,2:8,2:13,73
+2Tim,The Proper Dividing of the Word of God,2:14,2:18,65
+2Tim,Of Clean and Unclean Vessels,2:19,2:21,71
+2Tim,The Minister's Personal Conduct,2:22,2:26,72
+2Tim,The False Teachers and False Brethren of the Last Days,3:1,3:9,112
+2Tim,The Special Lessons of Paul's Afflictions,3:10,3:13,64
+2Tim,The Purpose of Holy Scriptures,3:14,3:17,59
+2Tim,Faithfulness in Office,4:1,4:5,81
+2Tim,Paul's Fight and Victory,4:6,4:8,52
+2Tim,A Report Concerning Various Acquaintances and the First Hearing,4:9,4:18,149
+2Tim,Concluding Remarks and Greeting,4:19,4:22,45
+Titus,Address and Opening Salutation,1:1,1:4,65
+Titus,The Qualifications of Christian Pastors,1:5,1:9,82
+Titus,The False Teachers Characterized and the Question of How to Deal with Them,1:10,1:16,103
+Titus,Admonitions concerning Various Stations,2:1,2:10,113
+Titus,The Grace of Salvation and Its Sanctifying Power,2:11,2:15,76
+Titus,An Admonition to Obedience and Meekness,3:1,3:3,44
+Titus,The Washing of Regeneration and Its Wonderful Power,3:4,3:8,81
+Titus,The Conduct of Titus toward False Teachers and Heretics,3:9,3:11,33
+Titus,Final Directions and Greetings,3:12,3:15,61
+Phlm,Address and Salutation,1:1,1:3,41
+Phlm,Paul's Thankfulness and Sympathy on Account of Philemon's Christian State,1:4,1:7,66
+Phlm,Paul's Intercession for Onesimus,1:8,1:14,94
+Phlm,Another Point Urged by the Apostle,1:15,1:20,80
+Phlm,Concluding Remarks and Greeting,1:21,1:25,54
+Heb,The Superiority of Christ over the Angels,1:1,1:14,256
+Heb,The Need of Cheerful Obedience to Christ,2:1,2:13,229
+Heb,The Deliverance Effected by Christ,2:14,2:18,85
+Heb,The Superiority of Christ over Moses,3:1,3:19,287
+Heb,A Further Warning against Unbelief,4:1,4:10,174
+Heb,Boldness in Faith in Our High Priest,4:11,4:16,118
+Heb,"The Authority of Christ, Our High Priest",5:1,5:10,155
+Heb,A Reproof of Spiritual Ignorance,5:11,5:14,76
+Heb,An Exhortation to Progress and Steadfastness in the Faith,6:1,6:20,299
+Heb,A Comparison between Christ and Melchizedek,7:1,7:28,455
+Heb,Christ's Eternal Priesthood has Superseded the Temporary Priesthood of Aaron,8:1,8:13,274
+Heb,The Old Testament System Inferior to the Perfection of Christ's Sacrifice,9:1,9:28,513
+Heb,The Superiority of the One Perfect Offering of Christ,10:1,10:18,259
+Heb,"An Admonition to Stand Firm in the Faith, with Patience and Thanksgiving",10:19,10:39,291
+Heb,A Wonderful Epic on the Power of Faith,11:1,11:40,633
+Heb,"An Appeal to Heed the Old Testament Examples, Aided by God's Chastisement",12:1,12:13,228
+Heb,A Warning against Apostasy on the Basis of the Excellency of the New Covenant,12:14,12:29,246
+Heb,Final Admonitions and Conclusion,13:1,13:25,377
+Jas,Various Temptations and Their Endurance,1:1,1:15,212
+Jas,God's Fatherhood and the Obligations of Sonship,1:16,1:27,194
+Jas,Dead Faith Compared with Living Faith,2:1,2:26,416
+Jas,Caution against False Activity in Teaching and the Use of the Tongue,3:1,3:18,295
+Jas,Caution against Worldly-Mindedness and Its Consequences,4:1,4:17,275
+Jas,Various Admonitions in View of the Nearness of the Judgment,5:1,5:20,347
+1Pet,Address and Salutation,1:1,1:2,32
+1Pet,A Praise of God for His Manifold Blessings,1:3,1:12,176
+1Pet,An Admonition to Lead a Godly Life,1:13,1:25,196
+1Pet,Further Practical Admonitions,2:1,2:10,159
+1Pet,Specific Admonitions Concerning the Station of the Christians,2:11,2:25,233
+1Pet,Exhortations to the Married,3:1,3:7,121
+1Pet,Exhortations to Christians in General,3:8,3:22,247
+1Pet,Admonitions in View of the Second Coming of Christ,4:1,4:19,305
+1Pet,Final Admonitions and Concluding Greetings,5:1,5:14,207
+2Pet,Address and Salutation,1:1,1:2,35
+2Pet,The Obligations Imposed upon the Believers by the Rich Promises of God,1:3,1:11,169
+2Pet,The Reliability of the Gospel and of the Prophecy,1:12,1:21,181
+2Pet,A Warning against the False Teachers of All Times,2:1,2:22,373
+2Pet,The Certain Coming of Christ and Its Lessons,3:1,3:18,340
+1John,Christ's Person and Office,1:1,1:10,207
+1John,Christ's Propitiation and Its Influence upon the Life of the Christians,2:1,2:29,587
+1John,"The Glory, Privileges, and Obligations of Sonship",3:1,3:24,466
+1John,The Attitude of Christians toward False Teachers and toward One Another,4:1,4:21,449
+1John,"The Power, Testimony, and Substance of Faith",5:1,5:12,252
+1John,A Concluding Summary,5:13,5:21,175
+2John,Address and Salutation,1:1,1:3,59
+2John,Exhortation to Walk in Truth and Love,1:4,1:6,59
+2John,Warning against False Teachers,1:7,1:11,92
+2John,Conclusion,1:12,1:13,35
+3John,Address and Commendation,1:1,1:4,52
+3John,The Hospitality of Gaius,1:5,1:8,47
+3John,The Insolence of Diotrephes,1:9,1:11,65
+3John,Commendation of Demetrius and Conclusion,1:12,1:15,55
+Jude,Introductory Salutation,1:1,1:2,24
+Jude,An Exhortation to Constancy in Faith,1:3,1:4,53
+Jude,Examples of the Judgment of God,1:5,1:7,67
+Jude,The Character of the Seducing Teachers,1:8,1:13,117
+Jude,God's Coming Judgment Upon the False Teachers,1:14,1:16,63
+Jude,An Admonition to Holy Steadfastness,1:17,1:23,91
+Jude,Concluding Doxology,1:24,1:25,42
+Rev,Prologue,1:1,1:3,61
+Rev,Greeting,1:4,1:5,50
+Rev,Doxology,1:5,1:8,82
+Rev,John's Vision of One Like the Son of Man,1:9,3:22,1421
+Rev,The Vision of God's Throne of Majesty and Glory,4:1,4:11,293
+Rev,"Christ, the Lion and the Lamb, Praised with a New Song",5:1,5:14,339
+Rev,The Opening of Six Seals of the Scroll,6:1,6:17,417
+Rev,The Comfort of the Church in Spiritual Afflictions,7:1,7:17,398
+Rev,The Third Vision and the Opening of the Seventh Seal,8:1,8:13,319
+Rev,The Sounding or the Fifth and Sixth Trumpets,9:1,9:21,497
+Rev,The Angel and the Little Scroll,10:1,10:11,292
+Rev,Of the Two Witnesses and the Sounding of the Seventh Trumpet,11:1,11:19,495
+Rev,The Battle of Michael with the Dragon,12:1,12:18,437
+Rev,The Seven-Headed Beast of Blasphemy and the Two-Horned Beast of Deceit,13:1,13:18,447
+Rev,"Of the 144,000 and the Fall of Spiritual Babylon",14:1,14:20,547
+Rev,The Angels with the Seven Vials and the Opening of the Temple,15:1,15:8,217
+Rev,The Seven Vials of Wrath are Poured Out,16:1,16:21,469
+Rev,The Kingdom of Antichrist Symbolized by the Great Harlot,17:1,17:18,442
+Rev,The Fall and Destruction of Antichrist's Kingdom,18:1,18:24,621
+Rev,The Triumph of the Elect in Heaven,19:1,19:21,524
+Rev,"Of the Dragon Bound and Loosed, of Gog and Magog, and of the Last Judgment",20:1,20:15,407
+Rev,The Seventh Vision: Of the Heavenly Jerusalem,21:1,21:27,605
+Rev,Of the Certain Bliss of Eternal Life,22:1,22:21,452
