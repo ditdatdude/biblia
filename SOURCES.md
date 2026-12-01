@@ -14,3 +14,14 @@
 - **CSV columns:** group (Torah, Nevi'im, Ketuvim); book; part (1Sam/2Sam, 1Kings/2Kings, Ezra/Nehemiah and the Twelve Prophets' names); weekly_portion (Torah only); break_before (open `{P}`, closed `{S}`, none; the marker applies to the range that FOLLOWS it, as in the source; "none (first or unmarked)" means no marker was found before the range); reconstructed_from_Kimhi (an asterisk in the source, where the Aleppo Codex is missing and the break is reconstructed; Daniel is wholly reconstructed and is not asterisked in the source); range (as written in the source).
 - **Numbering:** Hebrew verse numbering, which differs from the KJV in places (e.g. Psalm titles, Exodus 20, Joel, Malachi).
 - **Reliability:** Torah, Prophets and Proverbs parse cleanly (spot-checked: Gen 12:1-9, 15:1-21, 37:1-36, 38:1-30; 2 Sam 7; Isa 52:13-54:1). Psalms, Job, Song of Songs, Ruth, Lamentations, Ecclesiastes and Esther use special layouts (titles, centered speech headings, special symbols) and the CSV is partial or noisy for them; use the source text for those.
+
+## Basis tags (how boundary sources are labelled)
+Every boundary source cited in a reading's note carries a basis tag, because the sources rest on different grounds and none of them is "the text's own boundary" by itself.
+- **[Basis: scribal tradition]** Spacing and section marks in manuscripts (Masoretic open/closed parashot; also the Eusebian sections). An old, continuous tradition, not a theory of origins.
+- **[Basis: liturgical]** Units made for public reading (lectionaries, the weekly Torah portions, daily-office lessons). Their size reflects reading time. Not used so far.
+- **[Basis: Gospel harmony, editorial]** Units sized to line up parallel passages (the Semantic Bible index, Gospel synopses). Their provenance (which synopsis) is unchecked.
+- **[Basis: form-critical]** Units defined as independent pieces of oral tradition (Gunkel for the OT; Schmidt, Dibelius and Bultmann for the Gospels). Modern editions' section headings are largely editorial and were shaped by this scholarship, but they are not themselves form-critical claims. Not used so far.
+- **[Basis: discourse-linguistic]** Units from a linguistic model of discourse (the OpenText turn/segment/move annotation; Longacre). Not yet used.
+- **Untagged reasoning** in a note (change of speaker, place or time; repeated words; a new heading in the text) is text-internal: my own reading of the KJV text, not yet checked against a source.
+
+**Order of use:** text-internal signals first (the project's "particle" and edge-finding method); scribal tradition second, as corroboration; editorial, harmony and form-critical units last, and a note should say "an editors' division", not "the text's boundary".
