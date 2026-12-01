@@ -25,6 +25,8 @@
   .two { display:flex; gap:10px; margin:10px 0; } .two input { flex:1; }
   .model { margin-top:14px; padding:12px 14px; background:#f5f8f7; border-radius:8px; font-size:16px; } .model label { display:block; margin:3px 0; font:14px system-ui,sans-serif; }
   .act { position:fixed; left:0; right:0; bottom:0; padding:10px 20px 12px; background:linear-gradient(rgba(255,255,255,0),#fff 30%); display:none; } .act.on { display:block; }
+  .titlerow { display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; } .titlerow .link { font:14px system-ui,sans-serif; } .storybox { margin:8px 0 14px; font-size:16px; }
+  .act .notes { flex:1; min-width:0; align-self:center; font:12px/1.5 system-ui,sans-serif; color:#888; text-align:left; } .act .notes a { color:#2f5d62; }
   .act .in { max-width:920px; margin:0 auto; display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap; }
   .btn { font:600 15px system-ui,sans-serif; padding:8px 18px; border-radius:8px; border:1px solid #2f5d62; background:#2f5d62; color:#fff; cursor:pointer; } .btn.ghost { background:#fff; color:#2f5d62; }
   .tags span { font:12px system-ui,sans-serif; background:#f0f0f0; border-radius:4px; padding:2px 7px; margin:0 4px 4px 0; display:inline-block; }
@@ -1251,7 +1253,7 @@ function renderAct(){
   const a = $('#act'), box = a.firstElementChild; let h = '';
   const last = P.day >= DAYS.length, nd = P.day + 1;
   const fin = `<button class="btn" onclick="finishDay()">${last ? 'Finish the last reading' : 'Done. Next reading (' + nd + ') →'}</button>`;
-  if(P.view === 'read') h = `<button class="btn" onclick="goTest()">${testStarted() && !dayDone() ? 'Back to the test' : 'Start test'}</button>`;
+  if(P.view === 'read') h = `<div class="notes">${readNotes()}</div><button class="btn" onclick="goTest()">${testStarted() && !dayDone() ? 'Back to the test' : 'Start test'}</button>`;
   else if(P.sec === 'test'){
     ensureQ(); const n = P.queue.length;
     if(P.qi >= n) h = testComplete() ? `<button class="btn ghost" onclick="goSec('progress')">See progress</button>` + fin : '';
@@ -1263,19 +1265,25 @@ function renderAct(){
   else if(P.sec === 'progress'){ if(dayDone() && !last) h = `<button class="btn" onclick="gotoDay(${nd})">Next reading (${nd}) →</button>`; else if(!dayDone() && testComplete()) h = fin; }
   box.innerHTML = h; a.classList.toggle('on', !!h);
 }
+let showStory = false;
+function toggleStory(){ showStory = !showStory; render(); }
+function readNotes(){
+  const d = D();
+  return `Reading ${P.day} · KJV · about 3 minutes · <a class="link" href="https://www.biblegateway.com/passage/?search=${d.esv}&version=KJV" target="_blank" rel="noopener">KJV (Gateway) ↗</a> · <a class="link" href="https://www.biblewebapp.com/study/?w1=bible&t1=local:eng_kjv2006&v1=${d.bw}" target="_blank" rel="noopener">KJV study app ↗</a>`
+    + (d.rd ? `<br><span style="color:#8a6d1a">${d.rd.prop ? 'Proposed reading, not yet approved. ' : ''}Step: ${STEPS[d.rd.step]}. Notes and questions are drafts; check them against the text.</span>` : '');
+}
 function readHTML(){
   const d = D();
-  return `<div class="narrow"><h1>${d.ref}</h1><div class="meta">Reading ${P.day} · KJV · about 3 minutes · <a class="link" href="https://www.biblegateway.com/passage/?search=${d.esv}&version=KJV" target="_blank" rel="noopener">open in KJV (Gateway) ↗</a> · <a class="link" href="https://www.biblewebapp.com/study/?w1=bible&t1=local:eng_kjv2006&v1=${d.bw}" target="_blank" rel="noopener">KJV study app ↗</a></div>
-  ${d.rd ? `<p class="meta" style="color:#8a6d1a">${d.rd.prop ? 'Proposed reading, not yet approved. ' : ''}Step: ${STEPS[d.rd.step]}. Notes and questions are drafts; check them against the text.</p>` : ''}
-  <details><summary>Story so far</summary>${d.story}<p class="meta">Watch for: ${d.watch}</p></details>
-  <div class="passage">${passageHTML()}</div></div>`;
+  return `<div class="narrow"><div class="titlerow"><h1>${d.ref}</h1><button class="link" onclick="toggleStory()">Story so far ${showStory ? '▾' : '▸'}</button></div>
+  ${showStory ? `<div class="storybox">${d.story}<p class="meta">Watch for: ${d.watch}</p></div>` : ''}
+  <div class="passage" style="padding-bottom:70px">${passageHTML()}</div></div>`;
 }
 function testPage(){
   ensureQ(); const n = P.queue.length, d = D();
   P.qi = Math.max(0, Math.min(n, P.qi));
   const chips = P.queue.map((x,k) => { const it = item(x.id); return `<button class="chip${k===P.qi?' on':''}${answered(x.id)?' ans':''}${x.rv?' rv':''}" title="${x.rv?'review · ':''}${it.lvl}" onclick="goQ(${k})">${k+1}</button>`; }).join('')
     + `<button class="chip${P.qi===n?' on':''}${testComplete()?' ans':''}" onclick="goQ(${n})">Done</button>`;
-  return `<div class="chips"><button class="link" onclick="setView('read')">${d.ref} ↗</button>${chips}</div><div class="narrow">${P.qi >= n ? doneHTML() : testHTML()}<p class="meta" style="margin-top:24px">${sessLine()}</p><p class="meta" style="margin-top:32px;border-top:1px solid #eee;padding-top:12px"><button class="link" onclick="goSec('progress')">Progress →</button></p></div>`;
+  return `<div class="chips">${chips}</div><div class="narrow">${P.qi >= n ? doneHTML() : testHTML()}<p class="meta" style="margin-top:24px">${sessLine()}</p><p class="meta" style="margin-top:32px;border-top:1px solid #eee;padding-top:12px"><button class="link" onclick="goSec('progress')">Progress →</button></p></div>`;
 }
 let showTxt = false;
 function toggleTxt(){ showTxt = !showTxt; render(); }
