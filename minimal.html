@@ -359,20 +359,36 @@ function textHTML(){
 function networkHTML(){
   const d = D(), here = OUTLINE.findIndex(o => o.id === d.at);
   const outline = OUTLINE.map((o,i) => `<li${i===here?' style="font-weight:600"':''}>ch. ${o.r}: ${o.t}${i===here?' &larr; you are here':''}</li>`).join('');
-  const ppl = PEOPLE.filter(p => p.day <= P.day).map(p => `<tr><td><strong>${p.n}</strong>${p.day===P.day?' <span class="meta">new today</span>':''}</td><td>${p.w}${p.link?'<br><span class="meta">'+p.link+'</span>':''}</td></tr>`).join('');
+  const ppl = PEOPLE.filter(p => p.day <= P.day).map(p => `<tr><td><strong>${p.n}</strong>${p.day===P.day?' <span class="meta">new in this reading</span>':''}</td><td>${p.w}${p.link?'<br><span class="meta">'+p.link+'</span>':''}</td></tr>`).join('');
   return `<h3>Book outline: Genesis 37-50</h3><ol style="padding-left:20px">${outline}</ol><p class="meta">The outline is a draft; check it.</p><h3>People so far</h3><table>${ppl}</table><p class="meta">The list grows each reading. The Test asks which person or phrase belongs to which reading.</p>`;
 }
 
 // ---- state, settings, persistence ----
 const KEY = 'dailyReading.min.v3', DAY_MS = 86400000, RANK = {easy:0, medium:1, hard:2};
 const DEF = {minLevel:'medium', reviewsPerDay:4, intervals:'1,3,7,21,60', previewDue:false};
-const P0 = () => ({view:'read', sec:'test', day:1, doneDays:[], qDay:0, qi:0, queue:null, qa:{}, cz:{}, rt:{}, kw:{}, cards:{}});
+const P0 = () => ({view:'read', sec:'test', day:1, doneDays:[], qDay:0, qi:0, queue:null, qa:{}, cz:{}, rt:{}, kw:{}, cards:{}, sess:null, log:[]});
 let S = {...DEF}, P = P0();
 try { const j = JSON.parse(localStorage.getItem(KEY) || 'null'); if(j && j.settings && j.progress){ S = {...DEF, ...j.settings}; P = {...P0(), ...j.progress}; } } catch(e){}
 if(P.queue && P.queue.some(x => !item(x.id))) P.queue = null;
 if(!['read','learn'].includes(P.view)) P.view = 'read';
 if(!P.sec || !['test','progress','settings',...HELP_SECS.map(x => x[0])].includes(P.sec)) P.sec = 'test';
-function persist(){ try { localStorage.setItem(KEY, JSON.stringify({version:2, settings:S, progress:P})); } catch(e){} }
+// ---- sessions: a session ends after 30 minutes without activity; time counts only gaps up to 5 min (reading) or 2 min (one question) ----
+const IDLE_MS = 30*60000;
+function sess(){
+  const now = Date.now(); let s = P.sess;
+  if(!s || now - s.last > IDLE_MS){
+    if(s && s.n) P.log = [...(P.log || []), {t0:s.t0, n:s.n, ms:s.ms, qms:s.qms, right:s.right, fin:s.fin}].slice(-30);
+    s = P.sess = {t0:now, last:now, ms:0, qms:0, n:0, right:0, fin:0};
+  }
+  return s;
+}
+function tick(){ const s = sess(), now = Date.now(); s.ms += Math.min(now - s.last, 300000); s.last = now; }
+const fmtMin = ms => { const m = Math.floor(ms/60000), r = Math.round((ms % 60000)/1000); return m + ':' + String(r).padStart(2, '0'); };
+function sessLine(){
+  const s = P.sess; if(!s || Date.now() - s.last > IDLE_MS || !s.n) return 'New session. It ends after 30 minutes without activity.';
+  return `This session: ${fmtMin(s.ms)} · ${s.n} question${s.n === 1 ? '' : 's'} · ${s.right} right the first time · about ${Math.round(s.qms/s.n/1000)} s per question · ${s.fin} reading${s.fin === 1 ? '' : 's'} finished`;
+}
+function persist(){ tick(); try { localStorage.setItem(KEY, JSON.stringify({version:2, settings:S, progress:P})); } catch(e){} }
 function setOpt(k,v){ S[k] = v; P.queue = null; persist(); }
 
 // ---- cards and scheduling ----
@@ -401,15 +417,15 @@ function goSec(s){ P.view = 'learn'; P.sec = s; persist(); render(); window.scro
 function goTest(){ ensureQ(); if(!testStarted()) P.qi = 0; goSec('test'); }
 function goQ(k){ ensureQ(); P.qi = Math.max(0, Math.min(P.queue.length, k)); goSec('test'); }
 function gotoDay(n){ P.day = Math.max(1, Math.min(DAYS.length, n)); P.queue = null; P.qi = 0; P.sec = 'test'; setView('read'); }
-function finishDay(){ if(!dayDone()) P.doneDays.push(P.day); if(P.day < DAYS.length) gotoDay(P.day+1); else goSec('progress'); }
+function finishDay(){ if(!dayDone()){ P.doneDays.push(P.day); sess().fin++; } if(P.day < DAYS.length) gotoDay(P.day+1); else goSec('progress'); }
 function nextQ(){ goQ(P.qi+1); }
-function pick(oi){ const {it} = cur(); if(P.qa[it.id] !== undefined) return; P.qa[it.id] = oi; schedule(it.id, oi === it.a); persist(); render(); }
+function pick(oi){ const {it} = cur(); if(P.qa[it.id] !== undefined) return; const s = sess(); s.qms += Math.min(Date.now() - s.last, 120000); s.n++; if(oi === it.a) s.right++; P.qa[it.id] = oi; schedule(it.id, oi === it.a); persist(); render(); }
 
 // ---- rendering ----
 function renderAct(){
   const a = $('#act'), box = a.firstElementChild; let h = '';
   const last = P.day >= DAYS.length, nd = P.day + 1;
-  const fin = `<button class="btn" onclick="finishDay()">${last ? 'Finish reading' : 'Finish and start Reading ' + nd + ' →'}</button>`;
+  const fin = `<button class="btn" onclick="finishDay()">${last ? 'Finish the last reading' : 'Done. Next reading (' + nd + ') →'}</button>`;
   if(P.view === 'read') h = `<button class="btn" onclick="goTest()">${testStarted() && !dayDone() ? 'Back to the test' : 'Start test'}</button>`;
   else if(P.sec === 'test'){
     ensureQ(); const n = P.queue.length;
@@ -419,7 +435,7 @@ function renderAct(){
       h = answered(it.id) ? nxt : '';
     }
   }
-  else if(P.sec === 'progress'){ if(dayDone() && !last) h = `<button class="btn" onclick="gotoDay(${nd})">Start Reading ${nd} →</button>`; else if(!dayDone() && testComplete()) h = fin; }
+  else if(P.sec === 'progress'){ if(dayDone() && !last) h = `<button class="btn" onclick="gotoDay(${nd})">Next reading (${nd}) →</button>`; else if(!dayDone() && testComplete()) h = fin; }
   box.innerHTML = h; a.classList.toggle('on', !!h);
 }
 function readHTML(){
@@ -434,7 +450,7 @@ function testPage(){
   P.qi = Math.max(0, Math.min(n, P.qi));
   const chips = P.queue.map((x,k) => { const it = item(x.id); return `<button class="chip${k===P.qi?' on':''}${answered(x.id)?' ans':''}${x.rv?' rv':''}" title="${x.rv?'review · ':''}${it.lvl}" onclick="goQ(${k})">${k+1}</button>`; }).join('')
     + `<button class="chip${P.qi===n?' on':''}${testComplete()?' ans':''}" onclick="goQ(${n})">Done</button>`;
-  return `<div class="chips"><button class="link" onclick="setView('read')">${d.ref} ↗</button>${chips}</div><div class="narrow">${P.qi >= n ? doneHTML() : testHTML()}<p class="meta" style="margin-top:32px;border-top:1px solid #eee;padding-top:12px"><button class="link" onclick="goSec('progress')">Progress →</button></p></div>`;
+  return `<div class="chips"><button class="link" onclick="setView('read')">${d.ref} ↗</button>${chips}</div><div class="narrow">${P.qi >= n ? doneHTML() : testHTML()}<p class="meta" style="margin-top:24px">${sessLine()}</p><p class="meta" style="margin-top:32px;border-top:1px solid #eee;padding-top:12px"><button class="link" onclick="goSec('progress')">Progress →</button></p></div>`;
 }
 let showTxt = false;
 function toggleTxt(){ showTxt = !showTxt; render(); }
@@ -457,8 +473,8 @@ function doneHTML(){
   const qs = P.queue || []; let right = 0, nAns = 0;
   qs.forEach(x => { const it = item(x.id); if(answered(x.id)){ nAns++; if(P.qa[it.id] === it.a) right++; } });
   const h = D().hook;
-  if(!testComplete()) return `<h2>Summary so far</h2><p>${nAns} of ${qs.length} answered, ${right} right the first time. Answer the rest to finish the reading; use the numbers above to jump to a question.</p>`;
-  return `<h2>Done for today</h2><p>${right} of ${qs.length} right the first time.</p>
+  if(!testComplete()) return `<h2>Summary so far</h2><p>${nAns} of ${qs.length} answered, ${right} right the first time. Answer the rest to finish this reading; use the numbers above to jump to a question.</p>`;
+  return `<h2>Done with this reading</h2><p>${right} of ${qs.length} right the first time.</p><p class="meta">${sessLine()}</p>
     <h3 class="sec">Remember</h3><p>${h.line}</p><p><em>${h.ref}</em> — ${h.text}</p>
     <p class="meta">Wrong answers come back for review on their own.</p>`;
 }
@@ -466,13 +482,18 @@ function progressHTML(){
   const ids = Object.keys(P.cards).filter(item);
   const rows = ids.map(id => { const it = item(id), c = P.cards[id], d = Math.ceil((c.due - Date.now())/DAY_MS); return `<tr><td>Reading ${it.day} · ${it.label}</td><td>${it.tr}</td><td>${c.box}</td><td>${c.due <= Date.now() ? 'due now' : 'in ' + Math.max(d,1) + ' day(s)'}</td></tr>`; }).join('');
   return `<h2>Progress</h2><p>${P.doneDays.length} of ${DAYS.length} readings finished.` + (P.day >= DAYS.length && dayDone() ? ' That is every reading written so far.' : '') + `</p>${daysHTML()}<h3 class="sec">Cards</h3>` + (ids.length ? `<table><tr><th>Card</th><th>Translation</th><th>Box</th><th>Next</th></tr>${rows}</table>` : `<p class="meta">No cards yet.</p>`)
-    + `<p class="meta" style="margin-top:14px">Boxes use the intervals in Settings. A correct answer moves a card up a box; a miss sends it back to box 1.</p>`;
+    + sessionsHTML() + `<p class="meta" style="margin-top:14px">Boxes use the intervals in Settings. A correct answer moves a card up a box; a miss sends it back to box 1.</p>`;
+}
+function sessionsHTML(){
+  const all = [...(P.log || []), ...(P.sess && P.sess.n ? [P.sess] : [])].slice(-10); if(!all.length) return '';
+  const tot = all.reduce((a,x) => ({ms:a.ms + x.ms, n:a.n + x.n}), {ms:0, n:0});
+  return `<h3 class="sec">Sessions</h3><table><tr><th>Started</th><th>Active</th><th>Questions</th><th>Right first time</th><th>Readings finished</th></tr>${all.map(x => `<tr><td>${new Date(x.t0).toLocaleString([], {month:'short', day:'numeric', hour:'2-digit', minute:'2-digit'})}</td><td>${fmtMin(x.ms)}</td><td>${x.n}</td><td>${x.right}</td><td>${x.fin}</td></tr>`).join('')}</table><p class="meta">Average of the last ${all.length}: ${fmtMin(tot.ms/all.length)} per session, about ${Math.round(tot.ms/Math.max(1,tot.n)/1000)} s per question. The goal is about 10 minutes.</p>`;
 }
 function settingsHTML(){
   const sel = v => S.minLevel === v ? 'selected' : '';
-  return `<h2>Settings</h2><p class="meta">Saved in this browser. Changes apply the next time you start a test.</p>
+  return `<h2>Settings</h2><p class="meta">Saved in this browser. Changes apply the next time you start a test. A session ends after 30 minutes without activity; you can do as many readings in a session as you like.</p>
   <label class="set">Lowest difficulty <select onchange="setOpt('minLevel',this.value)"><option value="easy" ${sel('easy')}>Easy and up</option><option value="medium" ${sel('medium')}>Medium and up</option><option value="hard" ${sel('hard')}>Hard only</option></select></label>
-  <label class="set">Review cards per day <input type="number" min="0" max="20" value="${S.reviewsPerDay}" style="width:70px" onchange="setOpt('reviewsPerDay',Math.max(0,Math.min(20,+this.value||0)))"></label>
+  <label class="set">Review cards per session <input type="number" min="0" max="20" value="${S.reviewsPerDay}" style="width:70px" onchange="setOpt('reviewsPerDay',Math.max(0,Math.min(20,+this.value||0)))"></label>
   <label class="set">Review intervals, in days <input type="text" value="${S.intervals}" style="width:160px" onchange="setOpt('intervals',this.value)"></label>
   <label class="set"><input type="checkbox" ${S.previewDue?'checked':''} onchange="setOpt('previewDue',this.checked)"> Preview: treat answered cards as due now</label>
   <p class="meta">Anchor translation: KJV (stored in the page).</p>
