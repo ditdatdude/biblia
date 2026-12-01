@@ -99,42 +99,22 @@ const PILOT = [
 }
 ];
 
+// Notes moved out of the Test (2026-12-01): scenes, peak and summary now live on the notes pages.
+const PILOT_NOTES = {"g37_scenes": "Five scenes:<br>• v. 2-11: Jacob's household, where the dreams are told (the setting; Joseph speaks).<br>• v. 12-17: the road to Shechem and Dothan (new place; Jacob and Joseph, then a stranger).<br>• v. 18-24: the plot at Dothan (the brothers speak among themselves; Reuben breaks in).<br>• v. 25-28: the meal and the sale (new time; new characters, the traders).<br>• v. 29-36: the cover-up and Egypt (Reuben returns; the scene moves to Jacob; the last verse shifts to Egypt).<br>The turn is Judah's proposal and the sale (v. 26-28).", "g37_pk": "The peak is the sale, v. 25-28 (draft; peaks are debated).<br>• Pace: the story slows to a quiet meal (v. 25), then races through three actions in v. 28 (drew up, sold, brought).<br>• Speech: Judah's proposal (v. 26-27) is the one speech in the scene, and it decides Joseph's fate.<br>• Crowded stage: the brothers, Judah, the Ishmeelites and the Midianites all appear within four verses.<br>• Repetition: the Ishmeelites are named three times (v. 25, 27, 28), and \"Joseph\" three times in v. 28.<br>Before the peak is the build-up (v. 2-24); after it is the aftermath (v. 29-36).", "g37_model": "Jacob loves Joseph most, and his brothers hate him for his coat and his dreams. Jacob sends Joseph to Shechem, and he finds his brothers at Dothan. They plot to kill him but throw him into a pit instead. On Judah's proposal they sell him to traders for twenty pieces of silver. They deceive Jacob with the blood-stained coat, and Joseph is sold in Egypt to Potiphar.", "g38_scenes": "Five scenes:<br>• v. 1-5: Judah leaves his brothers and starts a family (new place, Adullam; the story now follows Judah, not Joseph).<br>• v. 6-11: Tamar's husbands die and Shelah is withheld (new characters: Tamar, Er, Onan; Judah speaks).<br>• v. 12-23: Tamar's plan and the pledge (time passes; new place, the road to Timnath; Tamar acts).<br>• v. 24-26: the discovery and the verdict (three months later; Judah and Tamar speak).<br>• v. 27-30: the birth (the scene moves to the delivery; the midwife speaks).<br>The turn is v. 26, where Judah admits he was wrong.", "g38_pk": "The peak is the discovery and verdict, v. 24-26 (draft; peaks are debated).<br>• Speech: the earlier scenes are mostly narrated; here three speeches come in three verses (Judah's order, Tamar's message, Judah's verdict).<br>• Reversal: \"Let her be burnt\" (v. 24) becomes \"She hath been more righteous than I\" (v. 26).<br>• Repetition: the pledge (signet, bracelets, staff) is named again (v. 18 and v. 25), and the verbs of recognizing pile up (\"Discern\", \"acknowledged\").<br>• Pace: months pass in a phrase (v. 24), then the story slows to a single moment.<br>Before the peak is the build-up (v. 1-23); after it is the aftermath (v. 27-30).", "g38_model": "Judah leaves his brothers, marries a Canaanite woman and has three sons. Er and Onan die, and Judah withholds his third son from their widow Tamar. Tamar disguises herself and takes Judah's signet, bracelets and staff as a pledge, and she conceives. When she is condemned she shows the pledge, and Judah admits she is more righteous than he. She bears the twins Pharez and Zarah."};
+PILOT.forEach((d,i) => { const g = i ? 'g38' : 'g37'; d.helps.text += '<h3>The scenes</h3><p>' + PILOT_NOTES[g+'_scenes'] + '</p><h3>In brief</h3><p>' + PILOT_NOTES[g+'_model'] + '</p>'; d.helps.peak = '<h3>Where is the peak (draft)</h3><p>' + PILOT_NOTES[g+'_pk'] + '</p>' + d.helps.peak; });
+
 const ITEMS = [
   // ---- day 1: Genesis 37 ----
-  {id:'g37-out', day:1, t:'scene', lvl:'medium', label:'Network: where this sits', tr:'any', ref:'the book outline', q:"Where does Genesis 37 sit in the outline of Genesis 37-50, and what comes next?", a:"It is the opening conflict: Joseph is hated, sold and taken to Egypt. Next is the interlude about Judah and Tamar (ch. 38), then Joseph's rise in Egypt (ch. 39-41)."},
-  {id:'g37-net', day:1, t:'scene', lvl:'medium', label:'Network: the people', tr:'any', ref:'people and connections', q:"Name the people in Genesis 37 and how each relates to Joseph. Which one should you watch as the story goes on, and why?", a:"Jacob is his father; the brothers hate him; Reuben tries to rescue him; Judah proposes the sale; Ishmeelites and Midianites carry him off; Potiphar buys him. Watch Judah: he proposes the sale here, and the next chapter follows him.", mark:"Reuben (v. 21-22) and Judah (v. 26-27) are the two brothers who speak in the plot."},
-  {id:'g37-s0', day:1, t:'scene', lvl:'medium', label:'Structure: find the scenes', tr:'any', ref:'the whole passage', q:"Read for changes of place, characters, speaker and time. Where does Genesis 37 break into scenes, and what changes at each break?", a:"Five scenes:<br>• v. 2-11: Jacob's household, where the dreams are told (the setting; Joseph speaks).<br>• v. 12-17: the road to Shechem and Dothan (new place; Jacob and Joseph, then a stranger).<br>• v. 18-24: the plot at Dothan (the brothers speak among themselves; Reuben breaks in).<br>• v. 25-28: the meal and the sale (new time; new characters, the traders).<br>• v. 29-36: the cover-up and Egypt (Reuben returns; the scene moves to Jacob; the last verse shifts to Egypt).<br>The turn is Judah's proposal and the sale (v. 26-28)."},
-  {id:'g37-pk', day:1, t:'scene', lvl:'medium', label:'Peak: the sale', tr:'any', ref:'the whole passage', q:"Where does the tension in Genesis 37 build to its peak, and what marks it? Look for a change of pace, direct speech, repetition and a crowded stage.", a:"The peak is the sale, v. 25-28 (draft; peaks are debated).<br>• Pace: the story slows to a quiet meal (v. 25), then races through three actions in v. 28 (drew up, sold, brought).<br>• Speech: Judah's proposal (v. 26-27) is the one speech in the scene, and it decides Joseph's fate.<br>• Crowded stage: the brothers, Judah, the Ishmeelites and the Midianites all appear within four verses.<br>• Repetition: the Ishmeelites are named three times (v. 25, 27, 28), and \"Joseph\" three times in v. 28.<br>Before the peak is the build-up (v. 2-24); after it is the aftermath (v. 29-36)."},
-  {id:'g37-s1', day:1, t:'scene', lvl:'medium', label:'Scene 1: the dreams', tr:'any', ref:'v. 2-11', q:"Scene 1 (v. 2-11): where is this, who is acting or speaking, and what happens?", a:"At home in Canaan, with Jacob and his sons. Jacob loves Joseph most and gives him a coat of many colours; Joseph tells two dreams in which his family bows to him, and his brothers hate him.", mark:"A new section opens at v. 2 (\"the generations of Jacob\"); the setting is home and Joseph speaks."},
-  {id:'g37-s2', day:1, t:'scene', lvl:'medium', label:'Scene 2: sent to Dothan', tr:'any', ref:'v. 12-17', q:"Scene 2 (v. 12-17): where is this, who is acting or speaking, and what happens?", a:"On the road from Hebron to Shechem, then Dothan. Jacob sends Joseph to check on his brothers; a man tells him they have gone to Dothan, and Joseph finds them there.", mark:"A new place (Shechem, then Dothan), a journey, and a new speaker, the stranger."},
-  {id:'g37-s3', day:1, t:'scene', lvl:'medium', label:'Scene 3: the plot', tr:'any', ref:'v. 18-24', q:"Scene 3 (v. 18-24): where is this, who is acting or speaking, and what happens?", a:"At Dothan, with the brothers and Reuben. They conspire to kill him and say a beast devoured him; Reuben says shed no blood and tells them to throw him into the pit, meaning to bring him back to his father. They strip him of his coat and throw him into the empty pit.", mark:"Joseph is now among the brothers; they speak among themselves, and Reuben breaks in."},
-  {id:'g37-s4', day:1, t:'scene', lvl:'medium', label:'Scene 4: the sale', tr:'any', ref:'v. 25-28', q:"Scene 4 (v. 25-28): where is this, who is acting or speaking, and what happens?", a:"Beside the pit, while the brothers eat. Ishmeelites pass on the way to Egypt; Judah proposes selling Joseph instead of killing him, and the brothers agree. Midianite merchants draw him out, and he is sold for twenty pieces of silver and taken to Egypt.", mark:"A new time (they sit down to eat) and new characters, the traders; Judah speaks for the first time."},
-  {id:'g37-s5', day:1, t:'scene', lvl:'medium', label:'Scene 5: the cover-up', tr:'any', ref:'v. 29-36', q:"Scene 5 (v. 29-36): where is this, who is acting or speaking, and what happens?", a:"At the pit, then at home with Jacob. Reuben finds the pit empty; the brothers dip the coat in goat's blood and show Jacob, who mourns for many days and refuses comfort. In Egypt, Joseph is sold to Potiphar.", mark:"Reuben returns, the scene moves to Jacob, and the last verse shifts to Egypt."},
-  {id:'g37-retell', day:1, t:'retell', lvl:'medium', label:'Summary of Genesis 37', tr:'any', heading:'Now summarize Genesis 37 in one sentence per scene, and make the peak clear.', scaffold:'Scenes: v. 2-11 · 12-17 · 18-24 · 25-28 · 29-36', model:"Jacob loves Joseph most, and his brothers hate him for his coat and his dreams. Jacob sends Joseph to Shechem, and he finds his brothers at Dothan. They plot to kill him but throw him into a pit instead. On Judah's proposal they sell him to traders for twenty pieces of silver. They deceive Jacob with the blood-stained coat, and Joseph is sold in Egypt to Potiphar."},
   {id:'g37-coat', day:1, t:'mc', lvl:'easy', label:'What was dipped in blood', tr:'any', q:"What did Joseph's brothers dip in blood to deceive their father?", o:["Joseph's coat of many colours","A sheaf of grain","A silver cup","A lamb's fleece"], a:0, f:["Correct (v. 31-32): they killed a kid of the goats and dipped the coat in the blood.","Sheaves belong to Joseph's first dream (v. 7), not the deception.","The silver cup belongs to a later scene (Gen 44), not this chapter.","No lamb appears here. The blood is from a kid of the goats (v. 31)."]},
   {id:'g37-proposer', day:1, t:'mc', lvl:'medium', label:'Who proposed the sale', tr:'any', q:"Who proposed selling Joseph to the Ishmeelites?", o:["Reuben","Judah","Simeon","Levi"], a:1, f:["Reuben spoke earlier (v. 21-22) to save Joseph, not to sell him.","Correct (v. 26-27): \"What profit is it if we slay our brother...? Come, and let us sell him.\"","Simeon is not mentioned in this chapter.","Levi is not mentioned in this chapter."]},
   {id:'g37-price', day:1, t:'mc', lvl:'medium', label:'The price of the sale', tr:'any', q:"For how much was Joseph sold?", o:["Ten pieces of silver","Twenty pieces of silver","Thirty pieces of silver","Fifty shekels of gold"], a:1, f:["Not ten. See v. 28.","Correct (v. 28): twenty pieces of silver.","Tempting, but thirty pieces is the price Judas is paid in Matthew 26:15, not the price here.","No gold is mentioned."]},
   {id:'g37-traders', day:1, t:'mc', lvl:'hard', label:'Who drew him out, who bought him', tr:'any', q:"According to v. 28, who drew Joseph up out of the pit, and to whom was he sold?", o:["Midianites drew him up and sold him to the Ishmeelites","Ishmeelites drew him up and sold him to the Midianites","Reuben drew him up and sold him to the Midianites","His brothers drew him up and gave him to Potiphar"], a:0, f:["Correct (v. 28). Note that v. 36 says the Midianites sold him in Egypt; the chapter names the traders both ways, a wrinkle readers have long noticed.","Reversed: v. 28 has the Midianites drawing him up and selling to the Ishmeelites.","Reuben was away; he returned and found the pit empty (v. 29).","Potiphar buys him only at the end (v. 36)."]},
   {id:'g37-motive', day:1, t:'mc', lvl:'hard', label:'Reuben versus Judah', tr:'any', q:"How do Reuben's and Judah's interventions differ?", o:["Reuben meant to rescue Joseph and return him to his father; Judah argued there was no profit in killing him and proposed a sale","Reuben proposed the sale; Judah wanted to return Joseph to his father","Both meant to rescue Joseph and return him to Jacob","Neither spoke; the Midianites made the decisions"], a:0, f:["Correct. Reuben's aim is stated in v. 22 (\"to deliver him to his father again\"). Judah's argument in v. 26-27 is about profit and not being guilty of blood.","Reversed. Judah, not Reuben, makes the sale proposal.","No: only Reuben's aim is stated as rescue. Judah's argument is about profit.","Both speak (v. 21-22, 26-27); the Midianites only act in v. 28."]},
-  {id:'g37-cloze', day:1, t:'cloze', lvl:'medium', label:'Verse 20 fill-in (beast / dreams)', tr:'KJV only', heading:'Genesis 37:20', text:'"Come now therefore, and let us slay him, and cast him into some pit, and we will say, Some evil {1} hath devoured him: and we shall see what will become of his {2}."', answers:['beast','dreams'], hints:['what kind of "evil" creature','what they mocked Joseph for (starts with "d")']},
-  {id:'g37-kw', day:1, t:'kw', lvl:'hard', label:'Keyword: "know now"', tr:'any', title:'"Know now" (v. 32)', q:"The brothers say, \"know now whether it be thy son's coat or no.\" Keep this phrase in mind for chapter 38, where the KJV has Tamar say \"Discern, I pray thee, whose are these.\" What is the shared idea, and why might it matter?", a:"Both scenes ask someone to identify a piece of evidence (a coat, then a signet, bracelets and staff), and the person who deceived is then confronted with a deception of their own. The KJV uses two English phrases, but I believe the Hebrew verb is the same in both places (verify against the Hebrew). This is the kind of repeated word that English translations can hide."},
   // ---- day 2: Genesis 38 ----
-  {id:'g38-out', day:2, t:'scene', lvl:'medium', label:'Network: where this sits', tr:'any', ref:'the book outline', q:"Where does Genesis 38 sit in the outline of Genesis 37-50, and why does it feel interrupted?", a:"It is an interlude between Joseph's sale (ch. 37) and his rise in Egypt (ch. 39-41). The story leaves Joseph and follows Judah, the brother who proposed the sale. Ask what it adds."},
-  {id:'g38-net', day:2, t:'scene', lvl:'medium', label:'Network: the people', tr:'any', ref:'people and connections', q:"Who are the people in Genesis 38 and how are they related to Judah? Which earlier scene does the chapter connect to, and where does the line lead later?", a:"Judah's sons are Er, Onan and Shelah; Tamar is his daughter-in-law; Hirah is his friend; Pharez and Zarah are his twin sons by Tamar. It connects back to ch. 37, where an object is shown and must be identified (37:32), and forward to Judah in ch. 44 (unchecked) and, through Pharez, to Ruth 4:18-22 and Matthew 1:3 (verify)."},
-  {id:'g38-s0', day:2, t:'scene', lvl:'medium', label:'Structure: find the scenes', tr:'any', ref:'the whole passage', q:"Read for changes of place, characters, speaker and time. Where does Genesis 38 break into scenes, and what changes at each break?", a:"Five scenes:<br>• v. 1-5: Judah leaves his brothers and starts a family (new place, Adullam; the story now follows Judah, not Joseph).<br>• v. 6-11: Tamar's husbands die and Shelah is withheld (new characters: Tamar, Er, Onan; Judah speaks).<br>• v. 12-23: Tamar's plan and the pledge (time passes; new place, the road to Timnath; Tamar acts).<br>• v. 24-26: the discovery and the verdict (three months later; Judah and Tamar speak).<br>• v. 27-30: the birth (the scene moves to the delivery; the midwife speaks).<br>The turn is v. 26, where Judah admits he was wrong."},
-  {id:'g38-pk', day:2, t:'scene', lvl:'medium', label:'Peak: the verdict', tr:'any', ref:'the whole passage', q:"Where does the tension in Genesis 38 build to its peak, and what marks it? Look for a change of pace, direct speech, repetition and a reversal.", a:"The peak is the discovery and verdict, v. 24-26 (draft; peaks are debated).<br>• Speech: the earlier scenes are mostly narrated; here three speeches come in three verses (Judah's order, Tamar's message, Judah's verdict).<br>• Reversal: \"Let her be burnt\" (v. 24) becomes \"She hath been more righteous than I\" (v. 26).<br>• Repetition: the pledge (signet, bracelets, staff) is named again (v. 18 and v. 25), and the verbs of recognizing pile up (\"Discern\", \"acknowledged\").<br>• Pace: months pass in a phrase (v. 24), then the story slows to a single moment.<br>Before the peak is the build-up (v. 1-23); after it is the aftermath (v. 27-30)."},
-  {id:'g38-s1', day:2, t:'scene', lvl:'medium', label:'Scene 1: Judah settles', tr:'any', ref:'v. 1-5', q:"Scene 1 (v. 1-5): where is this, who is acting or speaking, and what happens?", a:"Near Adullam, in Judah's household. Judah leaves his brothers, marries a Canaanite woman, Shuah's daughter, and has three sons: Er, Onan and Shelah.", mark:"The story leaves Joseph and follows Judah (\"at that time\", v. 1)."},
-  {id:'g38-s2', day:2, t:'scene', lvl:'medium', label:'Scene 2: two sons die', tr:'any', ref:'v. 6-11', q:"Scene 2 (v. 6-11): where is this, who is acting or speaking, and what happens?", a:"In Judah's household. Er, Tamar's husband, is wicked and the LORD slays him; Onan refuses to give his brother offspring and is slain too. Judah tells Tamar to remain a widow in her father's house until Shelah is grown, fearing he will die also.", mark:"New characters (Tamar, Er, Onan), and Judah speaks to Onan and Tamar."},
-  {id:'g38-s3', day:2, t:'scene', lvl:'medium', label:'Scene 3: the pledge', tr:'any', ref:'v. 12-23', q:"Scene 3 (v. 12-23): where is this, who is acting or speaking, and what happens?", a:"On the road to Timnath. Tamar sees that Shelah is grown but she has not been given to him, so she covers herself with a veil and sits by the road. Judah takes her for a prostitute, promises a kid and leaves his signet, bracelets and staff as a pledge, and she conceives. He sends the kid, but she cannot be found, and he lets her keep the pledge to avoid shame.", mark:"Time passes (Judah's wife has died, v. 12), the place changes to the road to Timnath, and Tamar acts."},
-  {id:'g38-s4', day:2, t:'scene', lvl:'medium', label:'Scene 4: the verdict', tr:'any', ref:'v. 24-26', q:"Scene 4 (v. 24-26): where is this, who is acting or speaking, and what happens?", a:"Three months later, where Judah is. He hears that Tamar is pregnant and orders her burnt; she sends him the signet, bracelets and staff with the words \"Discern, I pray thee, whose are these.\" Judah admits she is more righteous than he, because he did not give her to Shelah.", mark:"A time jump (\"about three months after\") and a change of speaker: Tamar's message answers Judah's order."},
-  {id:'g38-s5', day:2, t:'scene', lvl:'medium', label:'Scene 5: the twins', tr:'any', ref:'v. 27-30', q:"Scene 5 (v. 27-30): where is this, who is acting or speaking, and what happens?", a:"At the birth. Tamar bears twins; one puts out a hand and the midwife ties a scarlet thread on it, but his brother comes out first. He is named Pharez, and the one with the thread Zarah.", mark:"The scene moves to the delivery, and the midwife speaks."},
-  {id:'g38-retell', day:2, t:'retell', lvl:'medium', label:'Summary of Genesis 38', tr:'any', heading:'Now summarize Genesis 38 in one sentence per scene, and make the peak clear.', scaffold:'Scenes: v. 1-5 · 6-11 · 12-23 · 24-26 · 27-30', model:"Judah leaves his brothers, marries a Canaanite woman and has three sons. Er and Onan die, and Judah withholds his third son from their widow Tamar. Tamar disguises herself and takes Judah's signet, bracelets and staff as a pledge, and she conceives. When she is condemned she shows the pledge, and Judah admits she is more righteous than he. She bears the twins Pharez and Zarah."},
   {id:'g38-pledge', day:2, t:'mc', lvl:'medium', label:'What Tamar took as a pledge', tr:'any', q:"What did Tamar take from Judah as a pledge?", o:["His signet, bracelets and staff","His coat of many colours","A kid from the flock","Twenty pieces of silver"], a:0, f:["Correct (v. 18): \"Thy signet, and thy bracelets, and thy staff.\"","That is Joseph's coat from chapter 37, not Judah's pledge.","The kid was Judah's promised payment (v. 17), not the pledge.","Twenty pieces of silver was the price of Joseph (37:28)."]},
   {id:'g38-shelah', day:2, t:'mc', lvl:'medium', label:'Why Shelah was withheld', tr:'any', q:"Why did Judah keep Tamar from his son Shelah?", o:["He feared Shelah would die as his brothers had","Tamar had refused to marry again","Shelah had moved to Timnath","The LORD had forbidden it"], a:0, f:["Correct (v. 11): \"Lest peradventure he die also, as his brethren did.\" Verse 14 shows Tamar saw that Shelah was grown and she was not given to him.","Nothing in the chapter says Tamar refused.","Timnath is where Judah goes to shear sheep (v. 12-13), not where Shelah lives.","Nothing in the chapter says the LORD forbade it."]},
   {id:'g38-righteous', day:2, t:'mc', lvl:'hard', label:'Why "more righteous"', tr:'any', q:"On what ground does Judah say Tamar is more righteous than he?", o:["Because he had not given her to his son Shelah","Because she bore twins","Because she was not guilty of what she was accused of","Because Er had been wicked"], a:0, f:["Correct (v. 26): \"because that I gave her not to Shelah my son.\" His verdict is about his own failure, not her innocence.","The twins are mentioned only after the verdict (v. 27 onward).","She did what Judah accused her of; his verdict concerns his own fault, not her innocence.","Er's wickedness is v. 7; it is not the ground of Judah's verdict."]},
   {id:'g38-echo', day:2, t:'mc', lvl:'hard', label:'Which scene "Discern" echoes', tr:'any', q:"Which earlier scene does Tamar's \"Discern, I pray thee, whose are these\" echo?", o:["The brothers showing Jacob the coat: \"know now whether it be thy son's coat\"","Reuben finding the pit empty","Joseph telling his dreams","The sale to the Ishmeelites"], a:0, f:["Correct (37:32): an object is shown and must be identified, and the deceiver of chapter 37 is now the one exposed.","Reuben's discovery is v. 29 of chapter 37; no object is identified there.","The dreams are chapter 37:5-11; no object is identified there.","The sale is 37:25-28; no object is identified there."]},
-  {id:'g38-cloze', day:2, t:'cloze', lvl:'medium', label:'Verse 26 fill-in (acknowledged / righteous)', tr:'KJV only', heading:'Genesis 38:26', text:'"And Judah {1} them, and said, She hath been more {2} than I; because that I gave her not to Shelah my son."', answers:['acknowledged','righteous'], hints:['the verb for admitting the items were his','Judah\'s word for Tamar (starts with "r")']},
-  {id:'g38-kw', day:2, t:'kw', lvl:'hard', label:'Keyword: three words for "recognize"', tr:'any', title:'Three words for "recognize"', q:"In 37:32 the brothers say \"know now\"; in 38:25 Tamar says \"Discern\"; in 38:26 Judah \"acknowledged\" the items. What happens across these three moments, and who is doing the recognizing each time?", a:"Each time someone is shown an object and must identify it. In chapter 37 the brothers show Jacob the coat, and he is deceived. In chapter 38 Tamar shows Judah his own pledge, and he is forced to see the truth about himself. The deceiver of chapter 37 is now exposed by evidence. The KJV uses three English words; I believe the Hebrew uses the same verb root in all three (verify against the Hebrew)."}
 ];
 
 // ---- round-1 sequence: KJV text and notes for every reading (generated from the project's reading list; all notes and questions are drafts) ----
@@ -146,28 +126,12 @@ function mkDay(r){
   return {ref:r.ref, esv:r.gw, bw:r.v, rd:r, type:r.type, why:esc(r.w), paras:r.paras, hook:r.hook,
     story:'<p>' + esc(r.story) + '</p>', watch:esc(r.watch),
     helps:{
-      text:'<h3>Edges of the passage</h3><p><strong>Opens</strong> ' + esc(r.a) + '. <strong>Ends</strong> ' + esc(r.b) + '.</p>' + (r.x ? '<p class="meta">' + esc(r.x) + '</p>' : ''),
-      peak:'<h3>Why is this here?</h3><p>' + esc(r.nt) + '</p>',
+      text:'<h3>In brief</h3><p>' + esc(r.model) + '</p><h3>Edges of the passage</h3><p><strong>Opens</strong> ' + esc(r.a) + '. <strong>Ends</strong> ' + esc(r.b) + '.</p>' + (r.x ? '<p class="meta">' + esc(r.x) + '</p>' : ''),
+      peak:'<h3>Where is the peak (draft)</h3><p>' + esc(r.pk) + ' Peaks are debated.</p><h3>Why is this here?</h3><p>' + esc(r.nt) + '</p>',
       church:'<h3>Church voice</h3><p style="color:#8a6d1a">A short public-domain quote goes here (for example from Matthew Henry or Calvin on ' + esc(r.ref) + '). Not sourced yet; I will not invent one.</p>'}};
-}
-const PEAKQ = {
-  narrative: r => 'Where does the tension in ' + r + ' build to its peak, and what marks it? Look for a change of pace, direct speech, repetition and a crowded stage.',
-  didactic: r => 'Where does the teaching in ' + r + ' land, and what marks it? Look for a conclusion word, a purpose clause, a summary or a command.',
-  law: r => 'Which command or principle is the center of ' + r + ', and what marks it? Look for emphasis, repetition and a motive clause.',
-  poetry: r => 'Where is the turn or climax of ' + r + ', and what marks it? Look for a change of speaker, a refrain, the strongest image or the last line.',
-  prophecy: r => 'What is the central announcement or moment in ' + r + ', and what marks it? Look for “saith the LORD” or “I saw”, a change of speaker or image, and the key promise.'};
-function mkItems(r){
-  const n = r.n, id = s => 'r' + n + '-' + s, who = r.people.map(p => '<strong>' + esc(p[0]) + '</strong>: ' + esc(p[1])).join('<br>');
-  return [
-    {id:id('edges'), day:n, t:'scene', lvl:'medium', label:'Edges: where it starts and ends', tr:'any', ref:'the whole reading', q:'Where does ' + r.ref + ' start and end, and what marks each edge?', a:'<strong>Opens:</strong> ' + esc(r.a) + '<br><strong>Ends:</strong> ' + esc(r.b) + '<br>Edge markers: ' + esc(r.m) + '.', mark:esc(r.w)},
-    {id:id('pk'), day:n, t:'scene', lvl:'medium', label:'Peak', tr:'any', ref:'the whole reading', q:PEAKQ[r.type](r.ref), a:esc(r.pk) + ' (Draft; peaks are debated.)'},
-    {id:id('net'), day:n, t:'scene', lvl:'medium', label:'Network: people and links', tr:'any', ref:'people and connections', q:'Who or what are the key figures and ideas in ' + r.ref + ', and ' + (r.step === 0 ? 'what does it say about how to read the rest of the Bible?' : 'how does it link to the center (Luke 24:44-47 and Matthew 28:18-20)?'), a:who + '<br><br><strong>Link:</strong> ' + esc(r.l), mark:esc(r.nt)},
-    {id:id('cz'), day:n, t:'cloze', lvl:'medium', label:r.cz.ref + ' fill-in', tr:'KJV only', heading:r.cz.ref, text:r.cz.text, answers:r.cz.answers, hints:r.cz.hints},
-    {id:id('retell'), day:n, t:'retell', lvl:'medium', label:'Summary of ' + r.ref, tr:'any', heading:'Now summarize ' + r.ref + ' in a few sentences, and say what it does.', model:esc(r.model)}];
 }
 ITEMS.forEach(it => it.day += RD.length);
 const DAYS = [...RD.map(mkDay), ...PILOT];
-RD.forEach(r => ITEMS.push(...mkItems(r)));
 
 function networkNew(d){
   const r = d.rd;
@@ -178,7 +142,7 @@ function networkNew(d){
 
 // ---- genre question: asked only on the first reading and whenever the type changes from the previous day ----
 const TYPES = {
-  narrative:{n:'Narrative', method:'A narrative breaks into scenes where something changes: the place, the characters on stage, the speaker, or the time. A new episode often opens with a formula or a new heading. The Test asks you to find the scenes.', peak:'A narrative builds toward a peak, the point of greatest tension, and then settles. This follows Longacre’s discourse approach (from memory; check his book). The peak is usually marked by a change in how the story is told: a <strong>change of pace</strong> (the story slows to one moment, or speeds up), <strong>direct speech</strong> where the earlier scenes were narrated, a <strong>crowded stage</strong>, <strong>repetition</strong> of words or details, and a <strong>reversal</strong>. A shift in verb forms or style also marks it, though that is easier to see in Hebrew than in English. Before the peak is the setting and build-up; after it is the aftermath.', cue:'a story, with scenes, characters, places and time'},
+  narrative:{n:'Narrative', method:'A narrative breaks into scenes where something changes: the place, the characters on stage, the speaker, or the time. A new episode often opens with a formula or a new heading. Find the scenes yourself before reading the notes below.', peak:'A narrative builds toward a peak, the point of greatest tension, and then settles. This follows Longacre’s discourse approach (from memory; check his book). The peak is usually marked by a change in how the story is told: a <strong>change of pace</strong> (the story slows to one moment, or speeds up), <strong>direct speech</strong> where the earlier scenes were narrated, a <strong>crowded stage</strong>, <strong>repetition</strong> of words or details, and a <strong>reversal</strong>. A shift in verb forms or style also marks it, though that is easier to see in Hebrew than in English. Before the peak is the setting and build-up; after it is the aftermath.', cue:'a story, with scenes, characters, places and time'},
   didactic:{n:'Teaching or argument', method:'Follow the argument: claim, reasons, conclusion. Look for transition words (“therefore”, “for”, “wherefore”), a shift from statement to command, matching opening and closing phrases, and a summary statement. Never cut mid-argument.', peak:'In teaching or argument the peak is the point the reasoning is driving at: where the conclusion lands. Look for a conclusion marker (“therefore”, “so then”), a purpose clause (“that…”), a summary statement, the command the argument has been leading to, a change to direct address, and repetition or emphasis. What comes before is the support; what follows is application. (My gloss of Longacre’s hortatory and expository peak; check his book.)', cue:'a speech or reasoning, with claims, reasons, “therefore” and commands'},
   law:{n:'Law', method:'Look for introductory formulas (“the LORD said unto Moses”, “these are the commandments”), a change of topic, “if… then” cases, motive clauses and closing formulas (“I am the LORD”). Notice where God’s speech gives way to the narrator.', peak:'In law the peak is the central command or principle on which the rest depends. Look for the command stated most emphatically or first (“Hear, O Israel”; “I am the LORD thy God”), the center of a repeated pattern, a summary of the whole law, and the motive clause that gives the reason. What comes before is the setting (who speaks, to whom, why); what follows is the working out. (My gloss; check the sources.)', cue:'commands or cases, with formulas such as “the LORD said unto Moses” or “if… then”'},
   poetry:{n:'Poetry', method:'The whole poem is the unit. Look for an opening call and a closing prayer, stanzas marked by speaker or refrain, and parallel lines.', peak:'In a poem the peak is the turn or climax: where the poem changes direction or says its main thing. Look for a change of speaker, the center of a mirrored (chiastic) pattern, the strongest image, a refrain, or the final line that resolves the opening. Ask what the first and last lines have in common and what changes between them. (My gloss; poems are not usually analysed as peaks.)', cue:'a poem or song, with parallel lines, images and stanzas'},
@@ -192,6 +156,111 @@ DAYS.forEach((d,i) => {
     f:opts.map((k,j) => j === pos ? 'Correct: this is ' + TYPES[k].cue + '. That decides what marks its edges.' : 'Not this one. ' + TYPES[k].n + ' would be ' + TYPES[k].cue + '. Look at the passage again.')});
 });
 
+// ---- generated multiple-choice questions ----
+// Objective by construction: every question and every wrong option is cut from the stored KJV text, so spelling never matters
+// and the answer can be checked against the page. Seeded shuffles keep option order stable between visits.
+function hashStr(s){ let h = 2166136261; for(let i = 0; i < s.length; i++){ h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function rngFor(s){ let a = hashStr(s); return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function shuf(arr, rnd){ const a = arr.slice(); for(let i = a.length-1; i > 0; i--){ const j = Math.floor(rnd()*(i+1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const norm = t => ' ' + String(t).toLowerCase().replace(/[“”‘’"'.,;:!?()\[\]—–-]/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+const wc = t => t.trim().split(/\s+/).length;
+const firstWords = (t, n) => { const w = t.trim().split(/\s+/); return w.slice(0, n).join(' ') + (w.length > n ? '…' : ''); };
+function versesOf(r){
+  const m = r.ref.match(/^(.+?) (\d+)/), book = m[1]; let ch = +m[2], prev = 0; const out = [];
+  r.paras.forEach(pp => pp.forEach(v => { let n = String(v[0]); if(n.includes(':')){ const c = n.split(':'); ch = +c[0]; n = c[1]; } else if(+n < prev) ch++; n = +n; prev = n; out.push({r, ch, v:n, text:v[1], label:book + ' ' + ch + ':' + n}); }));
+  return out;
+}
+const VERSES = RD.map(versesOf);
+const READ_NORM = RD.map((r,i) => norm(VERSES[i].map(v => v.text).join(' ')));
+function splitVerse(t){
+  const L = t.length, cand = []; const re = /[,;:] /g; let m;
+  while((m = re.exec(t))){ const i = m.index + 2, head = t.slice(0, i).trim(), tail = t.slice(i).trim(); if(wc(head) >= 4 && wc(tail) >= 4 && i > L*0.25 && i < L*0.78) cand.push({head, tail, d:Math.abs(i - L/2)}); }
+  cand.sort((a,b) => a.d - b.d); if(cand[0]) return cand[0];
+  const w = t.trim().split(/\s+/), k = Math.round(w.length / 2); if(w.length < 8) return null;   // no clause break: cut at the middle word
+  return {head:w.slice(0, k).join(' '), tail:w.slice(k).join(' ')};
+}
+const uniq = (arr, f) => { const seen = new Set(); return arr.filter(x => { const k = f(x); if(seen.has(k)) return false; seen.add(k); return true; }); };
+function build(id, day, lvl, label, q, right, wrong, rnd, fRight, fWrong){
+  const opts = shuf([{t:right, ok:true, f:fRight}, ...wrong.map((w,i) => ({t:w, ok:false, f:fWrong[i]}))], rnd);
+  return {id, day, t:'mc', lvl, label, tr:'KJV only', q, o:opts.map(o => o.t), a:opts.findIndex(o => o.ok), f:opts.map(o => o.f)};
+}
+// readings ordered by closeness to reading i (same step first), used to find near-miss distractors
+const near = i => RD.map((r,k) => k).filter(k => k !== i).sort((a,b) => Math.abs(RD[a].step - RD[i].step) - Math.abs(RD[b].step - RD[i].step) || Math.abs(a-i) - Math.abs(b-i));
+function findHook(i){
+  const r = RD[i], z = r.cz.text.replace(/\{(\d)\}/g, (_,k) => r.cz.answers[k-1]), zn = norm(z), key = zn.trim().split(' ').slice(0, 5).join(' ');
+  return VERSES[i].find(v => norm(v.text).includes(key)) || VERSES[i].find(v => zn.includes(norm(v.text).trim()));
+}
+const fw = t => t.trim().split(/\s+/)[0].toLowerCase().replace(/[^a-z]/g, '');
+function qCompletion(i, v, tag, lvl){
+  const r = RD[i], sp = splitVerse(v.text); if(!sp) return null;
+  const pool = []; VERSES[i].filter(x => x !== v).forEach(x => { const s2 = splitVerse(x.text); if(s2) pool.push({v:x, s2}); });
+  if(pool.length < 3) near(i).slice(0, 4).forEach(k => VERSES[k].forEach(x => { const s2 = splitVerse(x.text); if(s2) pool.push({v:x, s2}); }));
+  const rnd = rngFor('c' + i + tag), tw = wc(sp.tail);
+  const ds = uniq(shuf(pool.filter(p => norm(p.s2.tail) !== norm(sp.tail)), rnd), p => norm(p.s2.tail)).sort((a,b) => (fw(a.s2.tail) === fw(sp.tail) ? 0 : 100) + Math.abs(wc(a.s2.tail) - tw) - ((fw(b.s2.tail) === fw(sp.tail) ? 0 : 100) + Math.abs(wc(b.s2.tail) - tw))).slice(0, 3);
+  if(ds.length < 3) return null;
+  return build('r' + r.n + '-' + tag, r.n, lvl, 'Finish ' + v.label, 'Finish ' + v.label + ' (' + r.ref + '): “' + sp.head + '”', sp.tail, ds.map(d => d.s2.tail), rnd,
+    'Correct. ' + v.label + ': “' + v.text + '”', ds.map(d => 'Not this ending. It belongs to ' + d.v.label + ': “' + d.v.text + '”'));
+}
+function qNext(i){
+  const r = RD[i], vs = VERSES[i], rnd = rngFor('n' + i); if(vs.length < 3) return null;
+  const k = Math.floor(rnd() * (vs.length - 1)), v = vs[k], nx = vs[k+1];
+  let pool = vs.filter((x,j) => j !== k && j !== k+1);
+  if(pool.length < 3) pool = pool.concat(shuf(near(i).slice(0, 3).flatMap(j => VERSES[j]), rnd));
+  const ds = uniq(shuf(pool, rnd).filter(x => firstWords(x.text, 12) !== firstWords(nx.text, 12)), x => firstWords(x.text, 12)).slice(0, 3);
+  if(ds.length < 3) return null;
+  return build('r' + r.n + '-next', r.n, 'hard', 'What comes next after ' + v.label, 'In ' + r.ref + ', which verse comes right after ' + v.label + ': “' + firstWords(v.text, 12) + '”?', firstWords(nx.text, 12), ds.map(d => firstWords(d.text, 12)), rnd,
+    'Correct. ' + nx.label + ': “' + nx.text + '”', ds.map(d => 'Not this one. That is ' + d.label + (d.r === r ? (d.v < nx.v ? ', which comes earlier.' : ', which comes later.') : ', from another reading (' + d.r.ref + ').')));
+}
+function qWhich(i){
+  const r = RD[i], rnd = rngFor('w' + i), vs = VERSES[i].filter(v => wc(v.text) >= 6), v = vs[Math.floor(rnd() * vs.length)];
+  if(!v) return null;
+  const key = norm(v.text).trim().split(' ').slice(0, 6).join(' ');
+  const ds = []; for(const k of shuf(near(i).slice(0, 10), rnd)){
+    if(ds.length === 3) break;
+    const c = VERSES[k].filter(x => wc(x.text) >= 6 && !READ_NORM[i].includes(norm(x.text).trim().split(' ').slice(0, 6).join(' ')) && !READ_NORM[k].includes(key));
+    if(c.length){ const pick = c[Math.floor(rnd() * c.length)]; if(!ds.some(d => firstWords(d.text, 14) === firstWords(pick.text, 14))) ds.push(pick); }
+  }
+  if(ds.length < 3) return null;
+  return build('r' + r.n + '-which', r.n, 'medium', 'Which verse is in ' + r.ref, 'Which of these verses is in ' + r.ref + '?', '“' + firstWords(v.text, 14) + '”', ds.map(d => '“' + firstWords(d.text, 14) + '”'), rnd,
+    'Correct. It is ' + v.label + ': “' + v.text + '”', ds.map(d => 'No. That is ' + d.label + ', not ' + r.ref + '.'));
+}
+// quoted phrases from the "watch for" notes, kept only if they really occur in the stored text
+function phrasesOf(k){
+  const out = []; (RD[k].watch.match(/“[^”]+”/g) || []).forEach(q => {
+    const t = q.slice(1, -1), parts = t.split('…').map(x => norm(x).trim()).filter(Boolean);
+    if(wc(t.replace('…', ' ')) >= 2 && parts.length && parts.every(x => READ_NORM[k].includes(' ' + x + ' '))) out.push({t, parts, k});
+  });
+  return out;
+}
+const PHR = RD.map((r,k) => phrasesOf(k));
+function qPhrase(i){
+  const r = RD[i], rnd = rngFor('p' + i); if(!PHR[i].length) return null;
+  const ph = PHR[i][Math.floor(rnd() * PHR[i].length)];
+  const occurs = (c, k) => c.parts.every(x => READ_NORM[k].includes(' ' + x + ' '));
+  const ds = []; for(const k of near(i).slice(0, 12)){ if(ds.length === 3) break; const c = PHR[k].filter(x => !occurs(x, i)); if(c.length) ds.push(c[Math.floor(rnd() * c.length)]); }
+  if(ds.length < 3) return null;
+  const at = VERSES[i].find(v => norm(v.text).includes(' ' + ph.parts[0] + ' '));
+  return build('r' + r.n + '-phrase', r.n, 'medium', 'A phrase from ' + r.ref, 'Which of these phrases occurs in ' + r.ref + '?', '“' + ph.t + '”', ds.map(d => '“' + d.t + '”'), rnd,
+    'Correct. It is in ' + (at ? at.label : r.ref) + '.', ds.map(d => 'No. “' + d.t + '” is from ' + RD[d.k].ref + ', not ' + r.ref + '.'));
+}
+function qWho(i){
+  const r = RD[i], rnd = rngFor('h' + i), ok = r.people.filter(p => !/later|text itself|read as/.test(p[1]));
+  const tokens = n => n.toLowerCase().replace(/[^a-z ]/g, ' ').split(' ').filter(x => x.length > 3);
+  const cand = ok.filter(p => !tokens(p[0]).some(t => p[1].toLowerCase().includes(t)));
+  if(!cand.length) return null;
+  const p = cand[Math.floor(rnd() * cand.length)];
+  const pool = r.people.filter(x => x !== p).map(x => ({n:x[0], k:i}));
+  near(i).slice(0, 6).forEach(k => RD[k].people.forEach(x => { const tk = tokens(x[0]); if(!pool.some(y => y.n === x[0]) && x[0] !== p[0] && tk.length && !tk.some(t => READ_NORM[i].includes(' ' + t))) pool.push({n:x[0], k}); }));
+  const ds = shuf(pool.filter(x => x.k === i), rnd).slice(0, 3).concat(shuf(pool.filter(x => x.k !== i), rnd)).slice(0, 3);
+  if(ds.length < 3) return null;
+  return build('r' + r.n + '-who', r.n, 'medium', 'Who or what: ' + r.ref, 'In ' + r.ref + ', who or what is this? “' + p[1] + '”', p[0], ds.map(d => d.n), rnd,
+    'Correct. ' + p[1] + '.', ds.map(d => d.k === i ? 'No. ' + d.n + ' is in this reading, but is described differently: ' + r.people.find(x => x[0] === d.n)[1] + '.' : 'No. ' + d.n + ' belongs to ' + RD[d.k].ref + '.'));
+}
+RD.forEach((r,i) => {
+  const hk = findHook(i), others = VERSES[i].filter(v => v !== hk && wc(v.text) >= 8), rnd = rngFor('o' + i), v2 = others[Math.floor(rnd() * others.length)];
+  [hk && qCompletion(i, hk, 'hook', 'hard'), v2 && qCompletion(i, v2, 'finish', 'hard'), qNext(i), qWhich(i), qPhrase(i), qWho(i)].forEach(q => { if(q) ITEMS.push(q); });
+});
+
 // ---- sections ----
 const D = () => DAYS[P.day-1];
 function passageHTML(d){ d = d || D(); if(d.paras) return d.paras.map(pp => '<p>' + pp.map(v => `<sup>${v[0]}</sup>${v[1]} `).join('') + '</p>').join(''); return d.B.map((s,i) => { const e = (d.B[i+1] || d.V.length+1) - 1; let h = '<p>'; for(let n = s; n <= e; n++) h += `<sup>${n}</sup>${d.V[n-1]} `; return h + '</p>'; }).join(''); }
@@ -199,7 +268,7 @@ const HELP_SECS = [['text','Text & edges'],['peak','Peak'],['network','Network']
 
 function peakHTML(){
   const d = D(), T = TYPES[d.type];
-  return `<h3>How to find the peak (${T.n.toLowerCase()})</h3><p>${T.peak}</p><p class="meta">The Test asks where the peak is.</p>${d.helps.peak}`;
+  return `<h3>How to find the peak (${T.n.toLowerCase()})</h3><p>${T.peak}</p><p class="meta">The peak is a note, not a test question: peaks are debated, so it is not scored.</p>${d.helps.peak}`;
 }
 function textHTML(){
   const d = D(), T = TYPES[d.type], edges = d.helps.text;
@@ -209,15 +278,16 @@ function networkHTML(){
   const d = D(), here = OUTLINE.findIndex(o => o.id === d.at);
   const outline = OUTLINE.map((o,i) => `<li${i===here?' style="font-weight:600"':''}>ch. ${o.r}: ${o.t}${i===here?' &larr; you are here':''}</li>`).join('');
   const ppl = PEOPLE.filter(p => p.day <= P.day).map(p => `<tr><td><strong>${p.n}</strong>${p.day===P.day?' <span class="meta">new today</span>':''}</td><td>${p.w}${p.link?'<br><span class="meta">'+p.link+'</span>':''}</td></tr>`).join('');
-  return `<h3>Book outline: Genesis 37-50</h3><ol style="padding-left:20px">${outline}</ol><p class="meta">The outline is a draft; check it.</p><h3>People so far</h3><table>${ppl}</table><p class="meta">The list grows each reading. The Test asks how the people and passages connect.</p>`;
+  return `<h3>Book outline: Genesis 37-50</h3><ol style="padding-left:20px">${outline}</ol><p class="meta">The outline is a draft; check it.</p><h3>People so far</h3><table>${ppl}</table><p class="meta">The list grows each reading. The Test asks which person or phrase belongs to which reading.</p>`;
 }
 
 // ---- state, settings, persistence ----
 const KEY = 'dailyReading.min.v3', DAY_MS = 86400000, RANK = {easy:0, medium:1, hard:2};
-const DEF = {minLevel:'medium', cloze:true, scenes:true, keyword:true, reviewsPerDay:4, intervals:'1,3,7,21,60', previewDue:false};
+const DEF = {minLevel:'medium', reviewsPerDay:4, intervals:'1,3,7,21,60', previewDue:false};
 const P0 = () => ({view:'read', sec:'test', day:1, doneDays:[], qDay:0, qi:0, queue:null, qa:{}, cz:{}, rt:{}, kw:{}, cards:{}});
 let S = {...DEF}, P = P0();
 try { const j = JSON.parse(localStorage.getItem(KEY) || 'null'); if(j && j.settings && j.progress){ S = {...DEF, ...j.settings}; P = {...P0(), ...j.progress}; } } catch(e){}
+if(P.queue && P.queue.some(x => !item(x.id))) P.queue = null;
 if(!['read','learn'].includes(P.view)) P.view = 'read';
 if(!P.sec || !['test','progress','settings',...HELP_SECS.map(x => x[0])].includes(P.sec)) P.sec = 'test';
 function persist(){ try { localStorage.setItem(KEY, JSON.stringify({version:2, settings:S, progress:P})); } catch(e){} }
@@ -228,22 +298,19 @@ const item = id => ITEMS.find(x => x.id === id);
 function ivals(){ const a = String(S.intervals).split(',').map(parseFloat).filter(x => x > 0); return a.length ? a : [1,3,7,21,60]; }
 function schedule(id, correct){ const iv = ivals(), c = P.cards[id]; const box = !c ? 1 : correct ? Math.min(c.box + 1, iv.length) : 1; P.cards[id] = {box, due: Date.now() + iv[box-1]*DAY_MS, ok: correct}; }
 const isDue = c => S.previewDue || c.due <= Date.now();
-const rtS = id => P.rt[id] || (P.rt[id] = {text:'', shown:false, grade:null});
-const kwS = id => P.kw[id] || (P.kw[id] = {text:'', shown:false});
-function answered(id){ const it = item(id); if(it.t==='mc') return P.qa[id] !== undefined; if(it.t==='cloze') return !!(P.cz[id] && P.cz[id].checked); if(it.t==='retell') return !!(P.rt[id] && P.rt[id].grade); return !!(P.kw[id] && P.kw[id].shown); }
-function wanted(it){ if(it.t==='kw') return S.keyword; if(it.t==='scene') return S.scenes; if(it.t==='retell') return true; if(it.t==='cloze' && !S.cloze) return false; return RANK[it.lvl] >= RANK[S.minLevel]; }
-const ORDER = {scene:0, mc:1, cloze:2, kw:3, retell:4};
+const answered = id => P.qa[id] !== undefined;
+const wanted = it => RANK[it.lvl] >= RANK[S.minLevel];
 function buildQ(){
   const d = P.day;
   const rev = Object.keys(P.cards).filter(id => item(id) && isDue(P.cards[id]) && (item(id).day !== d || S.previewDue)).sort((a,b) => P.cards[a].due - P.cards[b].due).slice(0, S.reviewsPerDay);
-  rev.forEach(id => { delete P.qa[id]; delete P.cz[id]; delete P.rt[id]; delete P.kw[id]; });
-  const fresh = ITEMS.filter(it => it.day === d && wanted(it) && !rev.includes(it.id) && (!P.cards[it.id] || answered(it.id))).sort((a,b) => (b.first?1:0) - (a.first?1:0) || ORDER[a.t] - ORDER[b.t]);
+  rev.forEach(id => { delete P.qa[id]; });
+  const fresh = ITEMS.filter(it => it.day === d && wanted(it) && !rev.includes(it.id) && (!P.cards[it.id] || answered(it.id))).sort((a,b) => (b.first?1:0) - (a.first?1:0));
   P.queue = [...rev.map(id => ({id, rv:1})), ...fresh.map(it => ({id:it.id}))]; P.qi = 0; P.qDay = d;
 }
 const ensureQ = () => { if(!P.queue || P.qDay !== P.day) buildQ(); };
 const cur = () => { const e = P.queue[P.qi]; return {e, it:item(e.id)}; };
 const testStarted = () => !!(P.queue && P.qDay === P.day && P.queue.some(x => answered(x.id)));
-const testComplete = () => !!(P.queue && P.qDay === P.day && P.queue.length && P.queue.filter(x => !['kw','scene'].includes(item(x.id).t)).every(x => answered(x.id)));
+const testComplete = () => !!(P.queue && P.qDay === P.day && P.queue.length && P.queue.every(x => answered(x.id)));
 const dayDone = () => P.doneDays.includes(P.day);
 
 // ---- actions ----
@@ -255,15 +322,6 @@ function gotoDay(n){ P.day = Math.max(1, Math.min(DAYS.length, n)); P.queue = nu
 function finishDay(){ if(!dayDone()) P.doneDays.push(P.day); if(P.day < DAYS.length) gotoDay(P.day+1); else goSec('progress'); }
 function nextQ(){ goQ(P.qi+1); }
 function pick(oi){ const {it} = cur(); if(P.qa[it.id] !== undefined) return; P.qa[it.id] = oi; schedule(it.id, oi === it.a); persist(); render(); }
-function cl(gave){
-  const {it} = cur(), v = it.answers.map((_,i) => $('#cz'+i).value), ok = v.map((x,i) => x.trim().toLowerCase() === it.answers[i]);
-  P.cz[it.id] = {v: gave ? it.answers : v, checked:true, gave:!!gave, ok: gave ? it.answers.map(() => false) : ok}; schedule(it.id, !gave && ok.every(Boolean)); persist(); render();
-}
-function rtInput(v){ rtS(cur().it.id).text = v; renderAct(); }
-function rtShow(){ rtS(cur().it.id).shown = true; persist(); render(); }
-function rtGrade(g){ const id = cur().it.id; rtS(id).grade = g; schedule(id, g === 'got'); persist(); nextQ(); }
-function kwInput(v){ kwS(cur().it.id).text = v; renderAct(); }
-function kwShow(){ kwS(cur().it.id).shown = true; persist(); render(); }
 
 // ---- rendering ----
 function renderAct(){
@@ -275,15 +333,8 @@ function renderAct(){
     ensureQ(); const n = P.queue.length;
     if(P.qi >= n) h = testComplete() ? `<button class="btn ghost" onclick="goSec('progress')">See progress</button>` + fin : '';
     else {
-      const {it} = cur(), isLast = P.qi === n-1, nxt = `<button class="btn" onclick="nextQ()">${isLast ? 'Summary' : 'Next'} →</button>`;
-      if(it.t === 'mc') h = answered(it.id) ? nxt : '';
-      else if(it.t === 'cloze'){ const z = P.cz[it.id];
-        if(!z || !z.checked){ const any = it.answers.some((_,i) => $('#cz'+i) && $('#cz'+i).value); h = any ? `<button class="btn" onclick="cl()">Check</button>` : ''; }
-        else h = ((!z.gave && !z.ok.every(Boolean)) ? `<button class="btn ghost" onclick="cl(true)">Show answer</button>` : '') + nxt; }
-      else if(it.t === 'retell'){ const r = rtS(it.id);
-        if(!r.shown) h = r.text.trim() ? `<button class="btn" onclick="rtShow()">Show model answer</button>` : '';
-        else h = r.grade ? nxt : `<button class="btn ghost" onclick="rtGrade('miss')">Missed</button><button class="btn ghost" onclick="rtGrade('part')">Partial</button><button class="btn" onclick="rtGrade('got')">Got it</button>`; }
-      else { const k = kwS(it.id); h = !k.shown ? (k.text.trim() ? `<button class="btn" onclick="kwShow()">Show model answer</button>` : '') : nxt; }
+      const {it} = cur(), isLast = P.qi === n-1, nxt = `<button class="btn" onclick="nextQ()">${isLast ? 'Finish' : 'Next'} →</button>`;
+      h = answered(it.id) ? nxt : '';
     }
   }
   else if(P.sec === 'progress'){ if(dayDone() && !last) h = `<button class="btn" onclick="gotoDay(${nd})">Start Reading ${nd} →</button>`; else if(!dayDone() && testComplete()) h = fin; }
@@ -299,7 +350,7 @@ function readHTML(){
 function testPage(){
   ensureQ(); const n = P.queue.length, d = D();
   P.qi = Math.max(0, Math.min(n, P.qi));
-  const chips = P.queue.map((x,k) => { const it = item(x.id); return `<button class="chip${k===P.qi?' on':''}${answered(x.id)?' ans':''}${x.rv?' rv':''}" title="${x.rv?'review · ':''}${it.t === 'mc' ? it.lvl : it.t}" onclick="goQ(${k})">${k+1}</button>`; }).join('')
+  const chips = P.queue.map((x,k) => { const it = item(x.id); return `<button class="chip${k===P.qi?' on':''}${answered(x.id)?' ans':''}${x.rv?' rv':''}" title="${x.rv?'review · ':''}${it.lvl}" onclick="goQ(${k})">${k+1}</button>`; }).join('')
     + `<button class="chip${P.qi===n?' on':''}${testComplete()?' ans':''}" onclick="goQ(${n})">Done</button>`;
   return `<div class="chips"><button class="link" onclick="setView('read')">${d.ref} ↗</button>${chips}</div><div class="narrow">${P.qi >= n ? doneHTML() : testHTML()}<p class="meta" style="margin-top:32px;border-top:1px solid #eee;padding-top:12px"><button class="link" onclick="goSec('progress')">Progress →</button></p></div>`;
 }
@@ -314,37 +365,20 @@ function testBody(){
   if(!n) return `<p>No questions match your settings. Change them in Settings.</p>`;
   P.qi = Math.max(0, Math.min(n-1, P.qi));
   const {e, it} = cur(), iv = ivals(), c = P.cards[it.id];
-  const tag = `<div class="tag">${e.rv ? 'review · ' : ''}${it.t === 'retell' ? 'summary' : it.t === 'kw' ? 'keyword' : it.t === 'scene' ? 'question on ' + it.ref : it.lvl}${it.t === 'cloze' ? ' · KJV wording' : ''}</div>`;
-  const sched = answered(it.id) && c && it.t !== 'kw' ? `<div class="meta" style="margin-top:8px">Box ${c.box} · next review in ${iv[c.box-1]} day(s)</div>` : '';
-  if(it.t === 'mc'){
+  const tag = `<div class="tag">${e.rv ? 'review · ' : ''}${it.lvl}</div>`;
+  const sched = answered(it.id) && c ? `<div class="meta" style="margin-top:8px">Box ${c.box} · next review in ${iv[c.box-1]} day(s)</div>` : '';
     const sel = P.qa[it.id];
     return tag + `<h2>${it.q}</h2>` + it.o.map((o,oi) => `<div class="opt${sel===undefined?'':(oi===it.a?' right':(oi===sel?' wrong':''))}" onclick="pick(${oi})"><span class="dot${sel===oi?' on':''}"></span><span>${o}</span></div>`).join('')
       + (sel === undefined ? '' : `<div class="fb">${sel===it.a?'✓ ':'✗ '}${it.f[sel]}</div>${sched}`);
-  }
-  if(it.t === 'cloze'){
-    const z = P.cz[it.id] || {v:it.answers.map(() => ''), checked:false, ok:it.answers.map(() => false), gave:false};
-    const cf = !z.checked ? '' : z.gave ? 'Answers: ' + it.answers.map(a => `<strong>${a}</strong>`).join(', ') + '.' : z.ok.every(Boolean) ? '<span class="ok">✓ All correct</span>' : '<span class="bad">✗ Not quite.</span> ' + z.ok.map((o,i) => o ? '' : `Blank ${i+1}: ${it.hints[i]}. `).join('');
-    return tag + `<h2>${it.heading}</h2><p>${it.text.replace(/\{(\d)\}/g, '<b>($1)</b>')}</p>
-      <div class="two">${it.answers.map((_,i) => `<input type="text" id="cz${i}" value="${z.v[i]}" placeholder="(${i+1})" oninput="renderAct()">`).join('')}</div><div class="fb">${cf}</div>${sched}`;
-  }
-  if(it.t === 'retell'){
-    const r = rtS(it.id);
-    return tag + `<h2>${it.heading}</h2>${it.scaffold ? `<p class="meta">${it.scaffold}</p>` : ''}<textarea id="rt" placeholder="Type it, or say it aloud..." oninput="rtInput(this.value)">${r.text}</textarea>`
-      + (r.shown ? `<div class="model"><p>${it.model}</p></div>${sched}` : `<p class="meta"><button class="link" onclick="rtShow()">I said it aloud, show the answer</button></p>`);
-  }
-  if(it.t === 'scene'){ const k = kwS(it.id); return tag + `<h2>${it.q}</h2><textarea oninput="kwInput(this.value)" placeholder="Look back at the text and answer...">${k.text}</textarea>` + (k.shown ? `<div class="model">${it.a}${it.mark ? `<p class="meta" style="margin:8px 0 0">What marks it: ${it.mark}</p>` : ''}</div>` : `<p class="meta"><button class="link" onclick="kwShow()">Show the answer without writing</button></p>`); }
-  const k = kwS(it.id);
-  return tag + `<h2>${it.title}</h2><p>${it.q}</p><textarea oninput="kwInput(this.value)" placeholder="Your thoughts...">${k.text}</textarea>`
-    + (k.shown ? `<div class="model">${it.a}</div>` : `<p class="meta"><button class="link" onclick="kwShow()">Show the answer without writing</button></p>`);
 }
 function doneHTML(){
-  const qs = (P.queue || []).filter(x => !['kw','scene'].includes(item(x.id).t)); let right = 0, nAns = 0;
-  qs.forEach(x => { const it = item(x.id); if(answered(x.id)) nAns++; if(it.t==='mc' && P.qa[it.id]===it.a) right++; else if(it.t==='cloze' && P.cz[it.id] && !P.cz[it.id].gave && P.cz[it.id].ok.every(Boolean)) right++; else if(it.t==='retell' && P.rt[it.id] && P.rt[it.id].grade==='got') right++; });
+  const qs = P.queue || []; let right = 0, nAns = 0;
+  qs.forEach(x => { const it = item(x.id); if(answered(x.id)){ nAns++; if(P.qa[it.id] === it.a) right++; } });
   const h = D().hook;
   if(!testComplete()) return `<h2>Summary so far</h2><p>${nAns} of ${qs.length} answered, ${right} right the first time. Answer the rest to finish the reading; use the numbers above to jump to a question.</p>`;
   return `<h2>Done for today</h2><p>${right} of ${qs.length} right the first time.</p>
     <h3 class="sec">Remember</h3><p>${h.line}</p><p><em>${h.ref}</em> — ${h.text}</p>
-    <p class="meta">The key verse is already a fill-in card, so it will come back for review on its own.</p>`;
+    <p class="meta">Wrong answers come back for review on their own.</p>`;
 }
 function progressHTML(){
   const ids = Object.keys(P.cards).filter(item);
@@ -356,9 +390,6 @@ function settingsHTML(){
   const sel = v => S.minLevel === v ? 'selected' : '';
   return `<h2>Settings</h2><p class="meta">Saved in this browser. Changes apply the next time you start a test.</p>
   <label class="set">Lowest difficulty <select onchange="setOpt('minLevel',this.value)"><option value="easy" ${sel('easy')}>Easy and up</option><option value="medium" ${sel('medium')}>Medium and up</option><option value="hard" ${sel('hard')}>Hard only</option></select></label>
-  <label class="set"><input type="checkbox" ${S.scenes?'checked':''} onchange="setOpt('scenes',this.checked)"> Scene, peak and network questions (guided questions before the summary)</label>
-  <label class="set"><input type="checkbox" ${S.cloze?'checked':''} onchange="setOpt('cloze',this.checked)"> Fill-in cards (depend on KJV wording)</label>
-  <label class="set"><input type="checkbox" ${S.keyword?'checked':''} onchange="setOpt('keyword',this.checked)"> Keyword cards</label>
   <label class="set">Review cards per day <input type="number" min="0" max="20" value="${S.reviewsPerDay}" style="width:70px" onchange="setOpt('reviewsPerDay',Math.max(0,Math.min(20,+this.value||0)))"></label>
   <label class="set">Review intervals, in days <input type="text" value="${S.intervals}" style="width:160px" onchange="setOpt('intervals',this.value)"></label>
   <label class="set"><input type="checkbox" ${S.previewDue?'checked':''} onchange="setOpt('previewDue',this.checked)"> Preview: treat answered cards as due now</label>
