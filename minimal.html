@@ -385,7 +385,7 @@ document.addEventListener('keydown', e => { if(e.key === 'Escape') closeMenu(); 
 function render(){
   const v = P.view, d = D(); let pct = 0;
   if(v === 'learn' && P.sec === 'test'){ ensureQ(); pct = Math.min(P.qi+1, P.queue.length)/Math.max(P.queue.length,1)*100; }
-  $('#hdr').innerHTML = `<span class="where"><span class="menuwrap"><button class="link${v==='read'?' on':''}" onclick="toggleMenu(event)">${d.ref} \u25be</button><div class="menu" id="menu">${menuHTML()}</div></span><button class="link${v==='learn'?' on':''}" onclick="goTest()">Learn</button></span><button class="link${v==='learn'&&P.sec==='settings'?' on':''}" onclick="goSec('settings')">Settings</button>`;
+  $('#hdr').innerHTML = `<span class="where"><button class="link${v==='read'?' on':''}" onclick="setView('read')">${d.ref}</button><span class="menuwrap"><button class="link${v==='learn'?' on':''}" onclick="goTest()">Learn</button><button class="link" title="Choose the lesson" onclick="toggleMenu(event)">\u25be</button><div class="menu" id="menu">${menuHTML()}</div></span></span><button class="link${v==='learn'&&P.sec==='settings'?' on':''}" onclick="goSec('settings')">Settings</button>`;
   $('#progBar').style.width = pct + '%';
   $('#main').innerHTML = v === 'read' ? readHTML() : `<div class="learn">${sideHTML()}<div class="pane">${paneHTML()}</div></div>`;
   renderAct();
